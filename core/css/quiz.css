@@ -223,8 +223,8 @@ body.quiz-exam .dstat-pct{flex-shrink:0;width:78px;text-align:right;font-weight:
 
 body.quiz-exam .feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:0.85rem;display:none;}
 body.quiz-exam .feedback.show{display:block;}
-body.quiz-exam .feedback.correct{background:var(--green-bg);border:1px solid var(--green);color:var(--feedback-correct-text);}
-body.quiz-exam .feedback.incorrect{background:var(--red-bg);border:1px solid var(--red);color:var(--feedback-incorrect-text);}
+body.quiz-exam .feedback.correct{background:var(--green-bg);border:1px solid var(--green);color:var(--ink);}
+body.quiz-exam .feedback.incorrect{background:var(--red-bg);border:1px solid var(--red);color:var(--ink);}
 body.quiz-exam .feedback .verdict{font-weight:800;margin-bottom:4px;font-size:0.85rem;}
 body.quiz-exam .feedback .explain{color:var(--ink);opacity:0.92;}
 body.quiz-exam .feedback .explain b{font-weight:700;}
@@ -272,8 +272,8 @@ body.quiz-exam .match-choices{display:flex;flex-wrap:wrap;gap:6px;}
 body.quiz-exam .match-choice{font:inherit;font-size:0.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;}
 body.quiz-exam .match-choice:hover{background:var(--surface-hover);}
 body.quiz-exam .match-choice.selected-pending{border-color:var(--accent);background:var(--highlight);font-weight:600;}
-body.quiz-exam .match-choice.correct-pick{border-color:var(--green);background:var(--green-bg);color:var(--feedback-correct-text);font-weight:600;}
-body.quiz-exam .match-choice.wrong-pick{border-color:var(--red);background:var(--red-bg);color:var(--feedback-incorrect-text);font-weight:600;}
+body.quiz-exam .match-choice.correct-pick{border-color:var(--green);background:var(--green-bg);color:var(--ink);font-weight:600;}
+body.quiz-exam .match-choice.wrong-pick{border-color:var(--red);background:var(--red-bg);color:var(--ink);font-weight:600;}
 body.quiz-exam .match-choice.reveal-correct{border-color:var(--green);border-style:dashed;}
 body.quiz-exam.quiz-exam .qcard.answered .match-choice{cursor:default;}
 
@@ -337,10 +337,10 @@ body.quiz-exam .match-choices{align-items:center;}
 body.quiz-exam .match-select{font:inherit;font-size:0.92rem;font-weight:600;min-width:190px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;}
 body.quiz-exam .match-select:focus{outline:none;border-color:var(--accent);}
 body.quiz-exam .match-select.selected-pending{border-color:var(--accent);background:var(--highlight);}
-body.quiz-exam .match-select.correct-pick{border-color:var(--green);background:var(--green-bg);color:var(--feedback-correct-text);opacity:1;}
-body.quiz-exam .match-select.wrong-pick{border-color:var(--red);background:var(--red-bg);color:var(--feedback-incorrect-text);opacity:1;}
+body.quiz-exam .match-select.correct-pick{border-color:var(--green);background:var(--green-bg);color:var(--ink);opacity:1;}
+body.quiz-exam .match-select.wrong-pick{border-color:var(--red);background:var(--red-bg);color:var(--ink);opacity:1;}
 body.quiz-exam .match-select:disabled{cursor:default;}
-body.quiz-exam .match-fix{font-size:0.82rem;font-weight:700;color:var(--green);}
+body.quiz-exam .match-fix{font-size:0.82rem;font-weight:700;color:var(--ink);}
 @media (max-width:700px){body.quiz-exam .match-select{min-width:0;width:100%;}body.quiz-exam .match-choices{width:100%;}}
 
 /* ============ Exam setup screen (choose set + options) ============ */
@@ -430,3 +430,7 @@ body.quiz-exam .match-fix{font-size:0.82rem;font-weight:700;color:var(--green);}
 body.quiz-map .vi-wrap.q-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 10px;}
 body.quiz-map .vi-wrap.q-tools .vi-btn,body.quiz-map .vi-wrap.q-tools .copy-btn{margin:0;}
 body.quiz-map .vi-wrap.q-tools .vi-box{flex:0 0 100%;margin:0;}
+
+/* Answer text keeps the same colour as the question text, whatever its state */
+body.quiz-exam .opt,body.quiz-exam .opt .otext,body.quiz-exam .match-label .otext{color:var(--ink);}
+body.quiz-exam .opt.correct-pick .otext,body.quiz-exam .opt.wrong-pick .otext,body.quiz-exam .opt.reveal-correct .otext{color:var(--ink);}

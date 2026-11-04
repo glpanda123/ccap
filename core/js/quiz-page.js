@@ -69,7 +69,7 @@
 
   var PREF_KEY = 'cert-exam-setup';
   function loadPrefs(){
-    var d = { set: 0, shuffle: false, autoSubmit: true, examMode: false };
+    var d = { set: 0, shuffle: false, timed: true, examMode: false };
     try{ var v = JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); for (var k in v) if (k in d) d[k] = v[k]; }catch(e){}
     return d;
   }
@@ -81,10 +81,9 @@
       .then(function(questions){
         var run = Object.assign({}, quiz, {
           title: quiz.title + ' · ' + set.label,
-          timeLimitMinutes: set.timeLimitMinutes,
+          timeLimitMinutes: prefs.timed ? set.timeLimitMinutes : 0,
           shuffle: prefs.shuffle,
           shuffleOptions: prefs.examMode,
-          autoSubmit: prefs.autoSubmit,
           examMode: prefs.examMode,
           hasSetup: true
         });
@@ -120,7 +119,7 @@
       '<section class="setup-card"><div class="setup-head"><span class="setup-ico">⚙</span><div><h2>2. Tùy chọn bài thi</h2><p>Điều chỉnh cách luyện tập trước khi bắt đầu</p></div></div>' +
         '<div class="setup-body"><div class="opt-grid">' +
         toggle('shuffle', '⇄', 'Shuffle Questions', 'Randomise question order every session', prefs.shuffle) +
-        toggle('autoSubmit', '➤', 'Auto-Submit', 'Submit automatically when time runs out', prefs.autoSubmit) +
+        toggle('timed', '⏱', 'Timer', 'Count down the set\'s time limit and submit automatically when time is up', prefs.timed) +
         toggle('examMode', '🙈', 'Exam Mode', 'Hide answers &amp; explanations until you submit, and shuffle answer order', prefs.examMode) +
       '</div></div></section>' +
       '<div class="setup-actions"><button type="button" class="setup-start" id="setupStart">Start exam →</button></div>' +
