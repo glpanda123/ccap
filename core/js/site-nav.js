@@ -9,6 +9,9 @@
   // A cert can opt in to the hidden study tabs with CERT_NAV.tabs = ['learn','lesson','quiz','tip'].
   var OPT_IN = window.CERT_NAV && window.CERT_NAV.tabs;
   var VISIBLE_TABS = FIXED_TABS.filter(function(t){ return OPT_IN ? OPT_IN.indexOf(t.id) !== -1 : !t.hidden; });
+  // Optional per-cert tab labels, e.g. CERT_NAV.tabLabels = { quiz: 'Practice Exam' }.
+  var LABELS = (window.CERT_NAV && window.CERT_NAV.tabLabels) || {};
+  VISIBLE_TABS.forEach(function(t){ if (LABELS[t.id]) { t.label = LABELS[t.id]; delete t.dataLabel; } });
   window.certTabVisible = function(id){
     return VISIBLE_TABS.some(function(t){ return t.id === id; });
   };

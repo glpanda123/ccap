@@ -8,6 +8,30 @@
   },
   "quizzes": [
     {
+      "id": "exam",
+      "mode": "exam",
+      "title": "Practice Exam",
+      "badge": "113 questions · 2 sets",
+      "description": "Choose a set, then set your options (shuffle, auto-submit, exam mode). Question map, countdown timer and Confirm for instant checks; final score by domain with Vietnamese explanations.",
+      "layout": "map",
+      "sets": [
+        {
+          "label": "Set 1",
+          "range": "Q1–63",
+          "count": 63,
+          "timeLimitMinutes": 120,
+          "file": "exam.json"
+        },
+        {
+          "label": "Set 2",
+          "range": "Q64–113",
+          "count": 50,
+          "timeLimitMinutes": 90,
+          "file": "exam50.json"
+        }
+      ]
+    },
+    {
       "id": "exam63",
       "mode": "exam",
       "title": "Practice Exam 1",
@@ -16,7 +40,9 @@
       "file": "exam.json",
       "pageSize": 21,
       "layout": "map",
-      "timeLimitMinutes": 120
+      "timeLimitMinutes": 120,
+      "shuffle": false,
+      "hidden": true
     },
     {
       "id": "exam50",
@@ -27,7 +53,9 @@
       "file": "exam50.json",
       "pageSize": 25,
       "layout": "map",
-      "timeLimitMinutes": 90
+      "timeLimitMinutes": 90,
+      "shuffle": false,
+      "hidden": true
     }
   ]
 }

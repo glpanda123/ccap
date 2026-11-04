@@ -1,10 +1,12 @@
 // Client-side access-code gate (MVP). Deters casual visitors only: the site is
 // static, so anyone reading the repo/JS can bypass it. Not real security.
 //
-// To change the code:  printf 'NEW-CODE' | sha256sum   -> paste into CODE_HASH.
+// The code is case-insensitive: the hash is of the LOWERCASE code and input is lowercased before hashing.
+// To change the code:  printf 'new-code' | sha256sum   (use lowercase) -> paste into CODE_HASH.
 (function(){
-  var CODE_HASH = '7caf195ee161d8c61185ea4764f62320e5bd0c7d065bd22b53f46c30a83f23ee';
-  var STORE_KEY = 'cert-access:' + CODE_HASH.slice(0, 12);
+  var CODE_HASH = 'beb07bce80cefaa90525b1269465d51807ecbfe18a51a47f44d78749af2e60bc';
+  // Fixed key so visitors who already unlocked the site are not asked again.
+  var STORE_KEY = 'cert-access:7caf195ee161';
 
   function unlocked(){
     try{ return localStorage.getItem(STORE_KEY) === '1'; }catch(e){ return false; }
@@ -43,7 +45,7 @@
     gate.querySelector('form').addEventListener('submit', function(e){
       e.preventDefault();
       if (!window.crypto || !crypto.subtle) { err.textContent = 'Open this site over HTTPS to unlock.'; return; }
-      sha256Hex(input.value.trim()).then(function(hex){
+      sha256Hex(input.value.trim().toLowerCase()).then(function(hex){
         if (hex === CODE_HASH) {
           try{ localStorage.setItem(STORE_KEY, '1'); }catch(e){}
           hide.remove();

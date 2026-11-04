@@ -57,6 +57,8 @@ nav.toc a.active{background:var(--card);color:var(--accent);box-shadow:var(--sha
   .site-nav .inner{flex-wrap:wrap;align-items:flex-start;gap:8px;}
   .site-nav .inner>.nav-title{flex:1 1 auto;min-width:0;}
   .site-nav h1{font-size:0.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .nav-title,.nav-title-row{min-width:0;}
+  .nav-title-row h1{min-width:0;flex:0 1 auto;max-width:calc(100% - 34px);}
   .site-nav .sub{font-size:0.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
   .nav-toggle-group{display:flex;align-items:center;gap:8px;flex-shrink:0;}

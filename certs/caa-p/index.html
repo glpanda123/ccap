@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../core/css/style.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="content.css">
-<noscript><style>.tab-panel{display:block !important;}</style></noscript>
+<noscript><style>.tab-panel,.domain-block{display:block !important;}</style></noscript>
 <script src="../../core/js/access-gate.js"></script>
 </head>
 <body>
@@ -127,6 +127,7 @@
 </section>
 
 <section class="tab-panel" data-tab="lesson" id="tab-lesson">
+  <nav class="domain-nav" id="domainNav" aria-label="Domains"><button type="button" class="dpill" data-d="1" style="--c:var(--d1)">D1<span class="dname"> · Architecture & Patterns</span></button><button type="button" class="dpill" data-d="2" style="--c:var(--d2)">D2<span class="dname"> · Claude Code & MCP</span></button><button type="button" class="dpill" data-d="3" style="--c:var(--d3)">D3<span class="dname"> · Safety & Compliance</span></button><button type="button" class="dpill" data-d="4" style="--c:var(--d4)">D4<span class="dname"> · Evaluation & Ops</span></button><button type="button" class="dpill" data-d="5" style="--c:var(--d5)">D5<span class="dname"> · Stakeholders & Lifecycle</span></button></nav>
   <!-- DOMAIN 1 -->
   <div class="domain-block" id="d1">
     <div class="domain-head" style="border-left-color:var(--d1)">
@@ -135,6 +136,64 @@
       <div class="meta">Workflow vs. agent, RAG &amp; retrieval, chunking, protocol choice (API / MCP / handoff), Skill vs. MCP, prompting basics</div>
     </div>
     <div class="domain-body">
+      <div class="bigpic"><p class="cap">🗺️ <b>Big picture</b> — Pick the job → pick the simplest design → layer the steps → ground it → connect it. Click a number to jump to that principle below.</p>
+<svg width="100%" viewBox="0 0 700 546" role="img" aria-label="Domain 1 overview diagram">
+<defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--d1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="181.0" y1="88.0" x2="181.0" y2="117.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="519.0" y1="88.0" x2="519.0" y2="117.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="124.7" y1="206.0" x2="124.7" y2="235.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="350.0" y1="206.0" x2="350.0" y2="235.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="575.3" y1="206.0" x2="575.3" y2="235.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="350.0" y1="324.0" x2="350.0" y2="353.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="181.0" y1="428.0" x2="181.0" y2="457.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<line x1="519.0" y1="428.0" x2="519.0" y2="457.0" stroke="var(--d1)" stroke-width="1.4" marker-end="url(#arr1)"/>
+<rect x="20.0" y="14.0" width="660.0" height="74.0" rx="12" fill="var(--d1)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="350.0" y="36.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Is Claude the right primary tool?</text>
+<text x="350.0" y="52.0" text-anchor="middle" font-size="10.5" fill="#fff">Language + judgment: yes. Sub-50 ms scoring, replacing an index, exact math: no — go hybrid.</text>
+<a href="#d1-p6" class="badge-link"><circle cx="350.0" cy="71.0" r="10" fill="#fff"/><text x="350.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d1)">6</text></a>
+<rect x="20.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="181.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Simplest pattern that fits</text>
+<text x="181.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Augmented LLM → workflow / chaining → routing → agent.</text>
+<text x="181.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Fixed steps = workflow.</text>
+<a href="#d1-p1" class="badge-link"><circle cx="167.0" cy="189.0" r="10" fill="var(--d1)"/><text x="167.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text></a>
+<a href="#d1-p10" class="badge-link"><circle cx="195.0" cy="189.0" r="10" fill="var(--d1)"/><text x="195.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text></a>
+<rect x="358.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="519.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Prompt hygiene</text>
+<text x="519.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">No contradictory instructions; zero-shot first; few-</text>
+<text x="519.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">shot fixes format.</text>
+<a href="#d1-p9" class="badge-link"><circle cx="519.0" cy="189.0" r="10" fill="var(--d1)"/><text x="519.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text></a>
+<rect x="20.0" y="236.0" width="209.3" height="88.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="124.7" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Pre-processing</text>
+<text x="124.7" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">OCR, PII redaction before the</text>
+<text x="124.7" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">model.</text>
+<a href="#d1-p5" class="badge-link"><circle cx="124.7" cy="307.0" r="10" fill="var(--d1)"/><text x="124.7" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<rect x="245.3" y="236.0" width="209.3" height="88.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="350.0" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Model stage</text>
+<text x="350.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Claude classifies, extracts,</text>
+<text x="350.0" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">answers.</text>
+<a href="#d1-p5" class="badge-link"><circle cx="350.0" cy="307.0" r="10" fill="var(--d1)"/><text x="350.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<rect x="470.7" y="236.0" width="209.3" height="88.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="575.3" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Post-processing</text>
+<text x="575.3" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Schema validation, persist to</text>
+<text x="575.3" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">system of record.</text>
+<a href="#d1-p5" class="badge-link"><circle cx="575.3" cy="307.0" r="10" fill="var(--d1)"/><text x="575.3" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<rect x="20.0" y="354.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="350.0" y="376.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Retrieval (RAG)</text>
+<text x="350.0" y="392.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Chunk by corpus type · dense / sparse / hybrid / SQL by data shape · cite every answer.</text>
+<a href="#d1-p2" class="badge-link"><circle cx="322.0" cy="411.0" r="10" fill="var(--d1)"/><text x="322.0" y="414.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text></a>
+<a href="#d1-p3" class="badge-link"><circle cx="350.0" cy="411.0" r="10" fill="var(--d1)"/><text x="350.0" y="414.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text></a>
+<a href="#d1-p4" class="badge-link"><circle cx="378.0" cy="411.0" r="10" fill="var(--d1)"/><text x="378.0" y="414.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text></a>
+<rect x="20.0" y="458.0" width="322.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="181.0" y="480.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Integrate</text>
+<text x="181.0" y="496.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Direct API · MCP · agent handoff · Skill.</text>
+<a href="#d1-p7" class="badge-link"><circle cx="167.0" cy="515.0" r="10" fill="var(--d1)"/><text x="167.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text></a>
+<a href="#d1-p8" class="badge-link"><circle cx="195.0" cy="515.0" r="10" fill="var(--d1)"/><text x="195.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text></a>
+<rect x="358.0" y="458.0" width="322.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d1)" stroke-width="1.3"/>
+<text x="519.0" y="480.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Host</text>
+<text x="519.0" y="496.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Managed vs self-hosted: data boundary decides first.</text>
+<a href="#d1-p11" class="badge-link"><circle cx="519.0" cy="515.0" r="10" fill="var(--d1)"/><text x="519.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text></a>
+</svg>
+      </div>
       <div class="principle" id="d1-p1"><span class="num" style="background:var(--d1)">1</span><h4>Workflow vs. agent: fixed steps → workflow</h4><span class="vi-icon" data-vi="Khi các bước đã rõ và giống nhau ở mọi yêu cầu (trích xuất → phân loại → tóm tắt → lưu), hãy dùng workflow: chi phí token và hành vi dự đoán được. Agent dành cho công việc mở mà không biết trước các bước. Các câu kiểu &quot;agent luôn chính xác hơn&quot; hay &quot;agent không gọi được tool&quot; đều sai.">VI</span>
         <p class="glossary-zone">When the steps are well defined and identical on every request (extract → classify → summarize → persist), use a workflow: it gives predictable per-request token cost and behavior. Agents are for open-ended work where the steps cannot be known up front. "Agents are always more accurate" and "agents can't call tools" are both false.</p>
         <div class="qrefs"><span>Related questions:</span> <a class="qref" title="Exam 2 · Q3" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam50&amp;focus=3">B3</a></div>
@@ -189,6 +248,54 @@
       <div class="meta">Configuration scopes &amp; precedence, permissions, MCP servers, tool overhead, subagents, CLAUDE.md, team rollout</div>
     </div>
     <div class="domain-body">
+      <div class="bigpic"><p class="cap">🗺️ <b>Big picture</b> — Scope → permissions → context &amp; tools → subagents → operate → roll out. Click a number to jump to that principle below.</p>
+<svg width="100%" viewBox="0 0 700 546" role="img" aria-label="Domain 2 overview diagram">
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--d2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="124.7" y1="88.0" x2="124.7" y2="117.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<line x1="350.0" y1="88.0" x2="350.0" y2="117.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<line x1="575.3" y1="88.0" x2="575.3" y2="117.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<line x1="350.0" y1="220.0" x2="350.0" y2="249.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<line x1="350.0" y1="324.0" x2="350.0" y2="353.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<line x1="350.0" y1="428.0" x2="350.0" y2="457.0" stroke="var(--d2)" stroke-width="1.4" marker-end="url(#arr2)"/>
+<rect x="20.0" y="14.0" width="660.0" height="74.0" rx="12" fill="var(--d2)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="350.0" y="36.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Configuration scopes</text>
+<text x="350.0" y="52.0" text-anchor="middle" font-size="10.5" fill="#fff">managed &gt; command-line &gt; local &gt; project &gt; user. Put each setting in the scope that matches its purpose.</text>
+<a href="#d2-p1" class="badge-link"><circle cx="336.0" cy="71.0" r="10" fill="#fff"/><text x="336.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d2)">1</text></a>
+<a href="#d2-p2" class="badge-link"><circle cx="364.0" cy="71.0" r="10" fill="#fff"/><text x="364.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d2)">2</text></a>
+<rect x="20.0" y="118.0" width="209.3" height="102.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="124.7" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Permissions</text>
+<text x="124.7" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Narrow allow patterns + explicit</text>
+<text x="124.7" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">deny. Inspect all scopes on a</text>
+<text x="124.7" y="184.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">denial.</text>
+<a href="#d2-p3" class="badge-link"><circle cx="110.7" cy="203.0" r="10" fill="var(--d2)"/><text x="110.7" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text></a>
+<a href="#d2-p4" class="badge-link"><circle cx="138.7" cy="203.0" r="10" fill="var(--d2)"/><text x="138.7" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text></a>
+<rect x="245.3" y="118.0" width="209.3" height="102.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="350.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">CLAUDE.md</text>
+<text x="350.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Persistent project context</text>
+<text x="350.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">committed to the repo.</text>
+<a href="#d2-p8" class="badge-link"><circle cx="350.0" cy="203.0" r="10" fill="var(--d2)"/><text x="350.0" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text></a>
+<rect x="470.7" y="118.0" width="209.3" height="102.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="575.3" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">MCP &amp; tools</text>
+<text x="575.3" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Register, restart session, Tool</text>
+<text x="575.3" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Search; keep only task-mapped</text>
+<text x="575.3" y="184.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">tools.</text>
+<a href="#d2-p5" class="badge-link"><circle cx="547.3" cy="203.0" r="10" fill="var(--d2)"/><text x="547.3" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<a href="#d2-p6" class="badge-link"><circle cx="575.3" cy="203.0" r="10" fill="var(--d2)"/><text x="575.3" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text></a>
+<a href="#d2-p7" class="badge-link"><circle cx="603.3" cy="203.0" r="10" fill="var(--d2)"/><text x="603.3" y="206.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text></a>
+<rect x="20.0" y="250.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="350.0" y="272.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Subagents &amp; review</text>
+<text x="350.0" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Focused prompt, narrow tools; Claude reviews the PR, a human approves.</text>
+<a href="#d2-p9" class="badge-link"><circle cx="350.0" cy="307.0" r="10" fill="var(--d2)"/><text x="350.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text></a>
+<rect x="20.0" y="354.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="350.0" y="376.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Operate</text>
+<text x="350.0" y="392.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Minimal reproduction, one variable at a time; list MCP servers and status.</text>
+<a href="#d2-p10" class="badge-link"><circle cx="350.0" cy="411.0" r="10" fill="var(--d2)"/><text x="350.0" y="414.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text></a>
+<rect x="20.0" y="458.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d2)" stroke-width="1.3"/>
+<text x="350.0" y="480.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Roll out</text>
+<text x="350.0" y="496.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Baseline → identify workflows → pilot → iterate → expand. Skills: federated authorship + review gate.</text>
+<a href="#d2-p11" class="badge-link"><circle cx="350.0" cy="515.0" r="10" fill="var(--d2)"/><text x="350.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text></a>
+</svg>
+      </div>
       <div class="principle" id="d2-p1"><span class="num" style="background:var(--d2)">1</span><h4>Configuration scope precedence</h4><span class="vi-icon" data-vi="Từ cao đến thấp: managed &gt; đối số dòng lệnh &gt; local &gt; project &gt; user. Phạm vi cao hơn ghi đè phạm vi thấp hơn, vì vậy các thiết lập quan trọng về bảo mật nên nằm ở managed configuration.">VI</span>
         <p class="glossary-zone">From highest to lowest: managed &gt; command-line arguments &gt; local &gt; project &gt; user. A higher scope overrides a lower one, which is why security-critical settings belong in managed configuration.</p>
         <div class="qrefs"><span>Related questions:</span> <a class="qref" title="Exam 2 · Q44" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam50&amp;focus=44">B44</a></div>
@@ -243,6 +350,55 @@
       <div class="meta">Guardrails, prompt injection, exfiltration, least privilege, RBAC, HIPAA/GDPR, bias &amp; fairness, human oversight</div>
     </div>
     <div class="domain-body">
+      <div class="bigpic"><p class="cap">🗺️ <b>Big picture</b> — Untrusted input in → controls at every layer → humans on high-impact → compliance around it. Click a number to jump to that principle below.</p>
+<svg width="100%" viewBox="0 0 700 546" role="img" aria-label="Domain 3 overview diagram">
+<defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--d3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="181.0" y1="88.0" x2="181.0" y2="117.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<line x1="519.0" y1="88.0" x2="519.0" y2="117.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<line x1="181.0" y1="206.0" x2="181.0" y2="235.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<line x1="519.0" y1="206.0" x2="519.0" y2="235.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<line x1="350.0" y1="324.0" x2="350.0" y2="353.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<line x1="350.0" y1="428.0" x2="350.0" y2="457.0" stroke="var(--d3)" stroke-width="1.4" marker-end="url(#arr3)"/>
+<rect x="20.0" y="14.0" width="660.0" height="74.0" rx="12" fill="var(--d3)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="350.0" y="36.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Input</text>
+<text x="350.0" y="52.0" text-anchor="middle" font-size="10.5" fill="#fff">Treat retrieved content as untrusted: classifiers + output validation. Prompt injection is the threat.</text>
+<a href="#d3-p3" class="badge-link"><circle cx="336.0" cy="71.0" r="10" fill="#fff"/><text x="336.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d3)">3</text></a>
+<a href="#d3-p5" class="badge-link"><circle cx="364.0" cy="71.0" r="10" fill="#fff"/><text x="364.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d3)">5</text></a>
+<rect x="20.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="181.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Access</text>
+<text x="181.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">RBAC at retrieval, per-user OAuth, secrets server-</text>
+<text x="181.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">side, actor in logs.</text>
+<a href="#d3-p1" class="badge-link"><circle cx="167.0" cy="189.0" r="10" fill="var(--d3)"/><text x="167.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text></a>
+<a href="#d3-p6" class="badge-link"><circle cx="195.0" cy="189.0" r="10" fill="var(--d3)"/><text x="195.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text></a>
+<rect x="358.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="519.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tools</text>
+<text x="519.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Least-privilege allow-list; read-only DB by default;</text>
+<text x="519.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">outbound allow-list.</text>
+<a href="#d3-p2" class="badge-link"><circle cx="505.0" cy="189.0" r="10" fill="var(--d3)"/><text x="505.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text></a>
+<a href="#d3-p12" class="badge-link"><circle cx="533.0" cy="189.0" r="10" fill="var(--d3)"/><text x="533.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">12</text></a>
+<rect x="20.0" y="236.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="181.0" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Output</text>
+<text x="181.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Output classifier, schema validation, grounding +</text>
+<text x="181.0" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">citations.</text>
+<a href="#d3-p5" class="badge-link"><circle cx="167.0" cy="307.0" r="10" fill="var(--d3)"/><text x="167.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<a href="#d3-p10" class="badge-link"><circle cx="195.0" cy="307.0" r="10" fill="var(--d3)"/><text x="195.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text></a>
+<rect x="358.0" y="236.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="519.0" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Match control ↔ risk</text>
+<text x="519.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Allow-list → exfiltration · eval set → drift ·</text>
+<text x="519.0" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">citations → hallucination.</text>
+<a href="#d3-p4" class="badge-link"><circle cx="519.0" cy="307.0" r="10" fill="var(--d3)"/><text x="519.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text></a>
+<rect x="20.0" y="354.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="350.0" y="376.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Human oversight</text>
+<text x="350.0" y="392.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Explicit escalation criteria; risk-stratified sampling; review before irreversible actions.</text>
+<a href="#d3-p11" class="badge-link"><circle cx="350.0" cy="411.0" r="10" fill="var(--d3)"/><text x="350.0" y="414.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text></a>
+<rect x="20.0" y="458.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d3)" stroke-width="1.3"/>
+<text x="350.0" y="480.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Compliance &amp; fairness</text>
+<text x="350.0" y="496.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Scope first (applicability, assets). HIPAA / GDPR via contracts + config. Test bias before launch.</text>
+<a href="#d3-p7" class="badge-link"><circle cx="322.0" cy="515.0" r="10" fill="var(--d3)"/><text x="322.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text></a>
+<a href="#d3-p8" class="badge-link"><circle cx="350.0" cy="515.0" r="10" fill="var(--d3)"/><text x="350.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text></a>
+<a href="#d3-p9" class="badge-link"><circle cx="378.0" cy="515.0" r="10" fill="var(--d3)"/><text x="378.0" y="518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text></a>
+</svg>
+      </div>
       <div class="principle" id="d3-p1"><span class="num" style="background:var(--d3)">1</span><h4>Enforce access control at the retrieval layer</h4><span class="vi-icon" data-vi="RBAC phải được thực thi TRƯỚC KHI nội dung bị hạn chế tới bước xây dựng prompt hoặc mô hình: xác thực/phân quyền chạy trước truy xuất để truy xuất lọc theo danh tính. Chỉ dẫn &quot;bỏ qua tài liệu trái phép&quot; bằng ngôn ngữ tự nhiên, dựa vào hành vi từ chối hay lọc hậu kỳ phản hồi đều không phải kiểm soát truy cập.">VI</span>
         <p class="glossary-zone">Role-based access control must be enforced BEFORE restricted content reaches prompt construction or the model: authentication/authorization run before retrieval so retrieval can filter by identity. A natural-language "ignore unauthorized docs" instruction, relying on refusal behavior, or post-filtering the response are not access control.</p>
         <div class="qrefs"><span>Related questions:</span> <a class="qref" title="Exam 1 · Q3" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=3">A3</a> <a class="qref" title="Exam 1 · Q20" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=20">A20</a> <a class="qref" title="Exam 1 · Q33" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=33">A33</a></div>
@@ -301,6 +457,47 @@
       <div class="meta">Model selection, cost &amp; latency tuning, testing types, evaluation design, observability, SLAs &amp; runbooks, troubleshooting</div>
     </div>
     <div class="domain-body">
+      <div class="bigpic"><p class="cap">🗺️ <b>Big picture</b> — Specify → choose → optimize → test → operate → diagnose. Click a number to jump to that principle below.</p>
+<svg width="100%" viewBox="0 0 700 532" role="img" aria-label="Domain 4 overview diagram">
+<defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--d4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="350.0" y1="88.0" x2="350.0" y2="117.0" stroke="var(--d4)" stroke-width="1.4" marker-end="url(#arr4)"/>
+<line x1="181.0" y1="192.0" x2="181.0" y2="221.0" stroke="var(--d4)" stroke-width="1.4" marker-end="url(#arr4)"/>
+<line x1="519.0" y1="192.0" x2="519.0" y2="221.0" stroke="var(--d4)" stroke-width="1.4" marker-end="url(#arr4)"/>
+<line x1="350.0" y1="310.0" x2="350.0" y2="339.0" stroke="var(--d4)" stroke-width="1.4" marker-end="url(#arr4)"/>
+<line x1="350.0" y1="414.0" x2="350.0" y2="443.0" stroke="var(--d4)" stroke-width="1.4" marker-end="url(#arr4)"/>
+<rect x="20.0" y="14.0" width="660.0" height="74.0" rx="12" fill="var(--d4)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="350.0" y="36.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Specify first</text>
+<text x="350.0" y="52.0" text-anchor="middle" font-size="10.5" fill="#fff">Requirements, SLA, quality bar; metrics + slices that map to them.</text>
+<a href="#d4-p5" class="badge-link"><circle cx="322.0" cy="71.0" r="10" fill="#fff"/><text x="322.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d4)">5</text></a>
+<a href="#d4-p6" class="badge-link"><circle cx="350.0" cy="71.0" r="10" fill="#fff"/><text x="350.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d4)">6</text></a>
+<a href="#d4-p8" class="badge-link"><circle cx="378.0" cy="71.0" r="10" fill="#fff"/><text x="378.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d4)">8</text></a>
+<rect x="20.0" y="118.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="350.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Choose the model</text>
+<text x="350.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Quality bar → candidate → representative sample → lightest that passes.</text>
+<a href="#d4-p1" class="badge-link"><circle cx="350.0" cy="175.0" r="10" fill="var(--d4)"/><text x="350.0" y="178.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text></a>
+<rect x="20.0" y="222.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="181.0" y="244.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Optimize</text>
+<text x="181.0" y="260.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Cache the stable prefix · trim retrieval · route by</text>
+<text x="181.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">difficulty.</text>
+<a href="#d4-p2" class="badge-link"><circle cx="167.0" cy="293.0" r="10" fill="var(--d4)"/><text x="167.0" y="296.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text></a>
+<a href="#d4-p10" class="badge-link"><circle cx="195.0" cy="293.0" r="10" fill="var(--d4)"/><text x="195.0" y="296.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text></a>
+<rect x="358.0" y="222.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="519.0" y="244.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Test</text>
+<text x="519.0" y="260.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Regression · adversarial · integration · smoke; stable</text>
+<text x="519.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">eval set per version.</text>
+<a href="#d4-p3" class="badge-link"><circle cx="505.0" cy="293.0" r="10" fill="var(--d4)"/><text x="505.0" y="296.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text></a>
+<a href="#d4-p4" class="badge-link"><circle cx="533.0" cy="293.0" r="10" fill="var(--d4)"/><text x="533.0" y="296.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text></a>
+<rect x="20.0" y="340.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="350.0" y="362.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Operate</text>
+<text x="350.0" y="378.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">SLOs + error budgets, correlation IDs, model version per turn, measurable SLA, full runbook.</text>
+<a href="#d4-p7" class="badge-link"><circle cx="336.0" cy="397.0" r="10" fill="var(--d4)"/><text x="336.0" y="400.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text></a>
+<a href="#d4-p8" class="badge-link"><circle cx="364.0" cy="397.0" r="10" fill="var(--d4)"/><text x="364.0" y="400.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text></a>
+<rect x="20.0" y="444.0" width="660.0" height="74.0" rx="12" fill="var(--card)" stroke="var(--d4)" stroke-width="1.3"/>
+<text x="350.0" y="466.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Diagnose</text>
+<text x="350.0" y="482.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">What changed? Compare with last-known-good; reproduce; check grounding.</text>
+<a href="#d4-p9" class="badge-link"><circle cx="350.0" cy="501.0" r="10" fill="var(--d4)"/><text x="350.0" y="504.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text></a>
+</svg>
+      </div>
       <div class="principle" id="d4-p1"><span class="num" style="background:var(--d4)">1</span><h4>Choosing a model: requirements first, evidence second</h4><span class="vi-icon" data-vi="Thứ tự: xác định ngưỡng chất lượng, mức chịu độ trễ, khối lượng dự kiến → chọn ứng viên từ hồ sơ yêu cầu → chạy mẫu đại diện → chọn mô hình nhẹ nhất đạt ngưỡng ổn định → kiểm tra lại khi có phiên bản mới. Phân loại nhãn rõ, khối lượng lớn, độ trễ chặt → dòng Haiku. Mô hình mạnh nhất (hay mới nhất) không phải lúc nào cũng đúng; định tuyến phân tầng đưa lưu lượng thường quy sang mô hình nhẹ. Mô hình suy luận nặng tốn nhiều rate limit hơn và chạy chậm hơn.">VI</span>
         <p class="glossary-zone">Order: define the quality bar, latency tolerance, and expected volume → choose a candidate from the requirements profile → run a representative sample → pick the lightest model that consistently meets the bar → retest when a new version appears. High-volume, tight-latency, well-defined classification → Haiku-class. The most capable (or newest) model is not always right; tiered routing sends routine traffic to a lighter model. Heavier reasoning models use more rate limit and run slower.</p>
         <div class="qrefs"><span>Related questions:</span> <a class="qref" title="Exam 1 · Q4" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=4">A4</a> <a class="qref" title="Exam 1 · Q29" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=29">A29</a> <a class="qref" title="Exam 1 · Q37" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=37">A37</a></div>
@@ -351,6 +548,58 @@
       <div class="meta">Delegation / Discernment / Diligence, stakeholder alignment, business-value pillars, requirements, ADRs, handoff, iteration</div>
     </div>
     <div class="domain-body">
+      <div class="bigpic"><p class="cap">🗺️ <b>Big picture</b> — Delegate → discover → decide → communicate → hand off → iterate. Click a number to jump to that principle below.</p>
+<svg width="100%" viewBox="0 0 700 574" role="img" aria-label="Domain 5 overview diagram">
+<defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--d5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="181.0" y1="88.0" x2="181.0" y2="117.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="519.0" y1="88.0" x2="519.0" y2="117.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="181.0" y1="206.0" x2="181.0" y2="235.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="519.0" y1="206.0" x2="519.0" y2="235.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="181.0" y1="324.0" x2="181.0" y2="353.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="519.0" y1="324.0" x2="519.0" y2="353.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<line x1="350.0" y1="442.0" x2="350.0" y2="471.0" stroke="var(--d5)" stroke-width="1.4" marker-end="url(#arr5)"/>
+<rect x="20.0" y="14.0" width="660.0" height="74.0" rx="12" fill="var(--d5)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="350.0" y="36.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3 competencies</text>
+<text x="350.0" y="52.0" text-anchor="middle" font-size="10.5" fill="#fff">Delegation (scope by risk type) · Discernment (acceptance ≠ correct) · Diligence (keep verification).</text>
+<a href="#d5-p1" class="badge-link"><circle cx="350.0" cy="71.0" r="10" fill="#fff"/><text x="350.0" y="74.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--d5)">1</text></a>
+<rect x="20.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="181.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Discover</text>
+<text x="181.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Structured discovery; success criteria; functional vs</text>
+<text x="181.0" y="170.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">non-functional.</text>
+<a href="#d5-p2" class="badge-link"><circle cx="167.0" cy="189.0" r="10" fill="var(--d5)"/><text x="167.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text></a>
+<a href="#d5-p5" class="badge-link"><circle cx="195.0" cy="189.0" r="10" fill="var(--d5)"/><text x="195.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text></a>
+<rect x="358.0" y="118.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="519.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Align</text>
+<text x="519.0" y="156.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Show data; offer defer / descope / extend options.</text>
+<a href="#d5-p3" class="badge-link"><circle cx="519.0" cy="189.0" r="10" fill="var(--d5)"/><text x="519.0" y="192.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text></a>
+<rect x="20.0" y="236.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="181.0" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Decide</text>
+<text x="181.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Value pillars: efficiency · productivity ·</text>
+<text x="181.0" y="288.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">transformation · cost · SLA.</text>
+<a href="#d5-p4" class="badge-link"><circle cx="181.0" cy="307.0" r="10" fill="var(--d5)"/><text x="181.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text></a>
+<rect x="358.0" y="236.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="519.0" y="258.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Record</text>
+<text x="519.0" y="274.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">ADR: context, decision, alternatives, consequences.</text>
+<a href="#d5-p7" class="badge-link"><circle cx="519.0" cy="307.0" r="10" fill="var(--d5)"/><text x="519.0" y="310.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text></a>
+<rect x="20.0" y="354.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="181.0" y="376.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Communicate</text>
+<text x="181.0" y="392.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Decision + outcomes first; tailor to CFO / counsel /</text>
+<text x="181.0" y="406.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">CIO / security.</text>
+<a href="#d5-p6" class="badge-link"><circle cx="167.0" cy="425.0" r="10" fill="var(--d5)"/><text x="167.0" y="428.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text></a>
+<a href="#d5-p9" class="badge-link"><circle cx="195.0" cy="425.0" r="10" fill="var(--d5)"/><text x="195.0" y="428.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text></a>
+<rect x="358.0" y="354.0" width="322.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="519.0" y="376.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Hand off</text>
+<text x="519.0" y="392.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Overview, ADRs, contracts, eval set, runbooks,</text>
+<text x="519.0" y="406.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">limitations.</text>
+<a href="#d5-p8" class="badge-link"><circle cx="519.0" cy="425.0" r="10" fill="var(--d5)"/><text x="519.0" y="428.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text></a>
+<rect x="20.0" y="472.0" width="660.0" height="88.0" rx="12" fill="var(--card)" stroke="var(--d5)" stroke-width="1.3"/>
+<text x="350.0" y="494.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Iterate</text>
+<text x="350.0" y="510.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">Telemetry + evals + feedback; carry the eval set forward; re-enter design when contracts change. Sequence:</text>
+<text x="350.0" y="524.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">define → build → pilot → iterate.</text>
+<a href="#d5-p10" class="badge-link"><circle cx="336.0" cy="543.0" r="10" fill="var(--d5)"/><text x="336.0" y="546.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text></a>
+<a href="#d5-p11" class="badge-link"><circle cx="364.0" cy="543.0" r="10" fill="var(--d5)"/><text x="364.0" y="546.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text></a>
+</svg>
+      </div>
       <div class="principle" id="d5-p1"><span class="num" style="background:var(--d5)">1</span><h4>Delegation, Discernment, Diligence</h4><span class="vi-icon" data-vi="Delegation: quyết định giao gì cho AI — phạm vi ủy quyền phải theo LOẠI rủi ro, không chỉ quy mô giao dịch (quy tắc &quot;dưới 50 USD, không rà soát&quot; là chưa đủ), và chạy khám phá có cấu trúc khi yêu cầu mơ hồ. Discernment: đánh giá đầu ra AI một cách phê phán — tỷ lệ chấp nhận cao không chứng minh đúng, các chỉ số cân bằng không chứng minh công bằng. Diligence: giữ xác minh và trách nhiệm — không bỏ rà soát của con người chỉ vì thay đổi nhỏ; số dòng là chỉ báo kém cho rủi ro.">VI</span>
         <p class="glossary-zone">Delegation: decide what to hand to AI — scope delegation by the TYPE of risk, not just transaction size (a "under $50, no review" rule is not enough), and run structured discovery when the request is vague. Discernment: evaluate AI output critically — a high acceptance rate doesn't prove correctness, and parity metrics don't prove fairness. Diligence: keep verification and accountability — never remove human review just because a change is small; line count is a poor proxy for risk.</p>
         <div class="qrefs"><span>Related questions:</span> <a class="qref" title="Exam 1 · Q2" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=2">A2</a> <a class="qref" title="Exam 1 · Q23" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=23">A23</a> <a class="qref" title="Exam 2 · Q47" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam50&amp;focus=47">B47</a> <a class="qref" title="Exam 1 · Q40" href="../../core/quiz.html?cert=caa-p&amp;quiz=exam63&amp;focus=40">A40</a></div>
@@ -733,11 +982,12 @@
 </div>
 
 <script>window.CERT_ID = "caa-p"; window.CERT_INDEX_PATH = "";</script>
-<script src="data/nav.js?v=2"></script>
+<script src="data/nav.js?v=3"></script>
 <script src="data/glossary.js"></script>
-<script src="../../core/js/site-nav.js?v=2"></script>
+<script src="../../core/js/site-nav.js?v=3"></script>
 <script src="../../core/js/theme-toggle.js"></script>
 <script src="../../core/js/app.js"></script>
 <script src="../../core/js/quiz-cards.js"></script>
+<script src="domains.js?v=1"></script>
 </body>
 </html>

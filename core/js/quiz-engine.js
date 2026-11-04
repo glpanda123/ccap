@@ -389,7 +389,7 @@
 
     var state = {
       selectedDomains: new Set(DOMAIN_LIST),
-      shuffleEnabled: true,
+      shuffleEnabled: config.shuffle !== false,
       fullOrder: [],
       order: [],
       selections: {},
@@ -432,12 +432,12 @@
       };
     }
 
-    function buildShuffledSet(){
-      return shuffle(QUESTIONS_RAW).map(function(q){ q.correctCount = correctLetters(q).length; return buildOne(q, true); });
-    }
-
-    function buildOrderedSet(){
-      return QUESTIONS_RAW.map(function(q){ q.correctCount = correctLetters(q).length; return buildOne(q, false); });
+    // Question order follows the shuffle toggle; answer order follows config.shuffleOptions
+    // (falls back to the toggle for exams that don't set it, e.g. cca-f).
+    function buildQuestionSet(){
+      var optShuffle = config.shuffleOptions === undefined ? state.shuffleEnabled : !!config.shuffleOptions;
+      var src = state.shuffleEnabled ? shuffle(QUESTIONS_RAW) : QUESTIONS_RAW;
+      return src.map(function(q){ q.correctCount = correctLetters(q).length; return buildOne(q, optShuffle); });
     }
 
     // A pending selection is a letter (single), an array of letters (multi) or a
@@ -468,10 +468,6 @@
       var picked = pickedList(sel);
       var want = q.options.filter(function(o){ return o.isCorrect; }).map(function(o){ return o.display; });
       return picked.length === want.length && want.every(function(l){ return picked.indexOf(l) !== -1; });
-    }
-
-    function buildQuestionSet(){
-      return state.shuffleEnabled ? buildShuffledSet() : buildOrderedSet();
     }
 
     function filterOrder(){
@@ -692,7 +688,7 @@
         qCopyBtn.className = 'copy-btn';
         qCopyBtn.setAttribute('data-copy', q.question + '\n\n' + q.options.map(function(o){ return o.display + '. ' + o.text; }).join('\n'));
         qCopyBtn.textContent = '📋 Copy';
-        qhead.appendChild(qCopyBtn);
+        if (!MAP) qhead.appendChild(qCopyBtn);
         card.appendChild(qhead);
 
         if (q.question_vi) {
@@ -702,6 +698,14 @@
             '<button type="button" class="vi-btn" data-scope="question" data-target="vi-q-' + q.id + '"><svg class="flag-vn" viewBox="0 0 30 20" width="16" height="11" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.76,9.53 22.57,9.53 17.9,13 19.66,18.53 15,15.06 10.34,18.53 12.1,13 7.43,9.53 13.24,9.53" fill="#ffcd00"/></svg> VN</button>' +
             '<div class="vi-box" id="vi-q-' + q.id + '">' + escapeHtml(q.question_vi) + '</div>';
           card.appendChild(qViWrap);
+        }
+        if (MAP) {
+          // Map layout: VN and Copy share one row; the VN translation box drops below it.
+          var tools = card.querySelector('.vi-wrap');
+          if (!tools) { tools = document.createElement('div'); tools.className = 'vi-wrap'; card.appendChild(tools); }
+          tools.classList.add('q-tools');
+          var firstBtn = tools.querySelector('.vi-btn');
+          if (firstBtn) firstBtn.after(qCopyBtn); else tools.insertBefore(qCopyBtn, tools.firstChild);
         }
 
         var optsWrap = document.createElement('div');
@@ -720,12 +724,47 @@
             row.appendChild(label);
             var group = document.createElement('div');
             group.className = 'match-choices';
+            if (q.choices.length > 2) {
+              // Category questions: a compact dropdown on the right of the row.
+              var sel = document.createElement('select');
+              sel.className = 'match-select';
+              sel.setAttribute('aria-label', 'Choice for ' + opt.display);
+              var ph = document.createElement('option');
+              ph.value = ''; ph.textContent = '— Select —';
+              sel.appendChild(ph);
+              q.choices.forEach(function(choice){
+                var o = document.createElement('option');
+                o.value = choice; o.textContent = choice;
+                if (choice === rowSel) o.selected = true;
+                sel.appendChild(o);
+              });
+              if (state.submitted || revealed) {
+                sel.disabled = true;
+                if (rowSel && rowSel === opt.answer) sel.classList.add('correct-pick');
+                else sel.classList.add('wrong-pick');
+              } else {
+                if (rowSel) sel.classList.add('selected-pending');
+                sel.onchange = function(){
+                  var cur = Object.assign({}, state.selections[q.id] || {});
+                  if (sel.value) cur[opt.display] = sel.value; else delete cur[opt.display];
+                  if (Object.keys(cur).length) state.selections[q.id] = cur; else delete state.selections[q.id];
+                  render();
+                };
+              }
+              group.appendChild(sel);
+              if ((state.submitted || revealed) && rowSel !== opt.answer) {
+                var fix = document.createElement('span');
+                fix.className = 'match-fix';
+                fix.textContent = '✓ ' + opt.answer;
+                group.appendChild(fix);
+              }
+            } else {
             q.choices.forEach(function(choice){
               var cb = document.createElement('button');
               cb.type = 'button';
               cb.className = 'match-choice';
               cb.textContent = choice;
-              if (revealed) {
+              if (state.submitted) {
                 if (choice === rowSel && choice === opt.answer) cb.classList.add('correct-pick');
                 else if (choice === rowSel) cb.classList.add('wrong-pick');
                 else if (choice === opt.answer) cb.classList.add('reveal-correct');
@@ -735,6 +774,7 @@
               }
               group.appendChild(cb);
             });
+            }
             row.appendChild(group);
             optsWrap.appendChild(row);
             var rowVi = (q.options_vi || {})[opt.orig];
@@ -906,7 +946,14 @@
 
     // ---------- Map layout: timer, question map, confirm / prev / next ----------
     var timerId = null, deadline = 0;
-    var timerEl = null, mapEl = null, mapMain = null;
+    var timerEl = null, mapEl = null, mapMain = null, mapFab = null, mapBackdrop = null;
+    var isMobileMap = function(){ return window.matchMedia('(max-width: 899px)').matches; };
+    function setMapOpen(open){
+      if (!mapEl) return;
+      mapEl.classList.toggle('open', open);
+      if (mapBackdrop) mapBackdrop.classList.toggle('show', open);
+      document.body.classList.toggle('qmap-open', open);
+    }
 
     function fmtClock(ms){
       var t = Math.max(0, Math.ceil(ms / 1000));
@@ -926,7 +973,8 @@
         timerEl.classList.toggle('low', left <= 5 * 60000);
         if (left <= 0) {
           stopTimer();
-          if (!state.submitted) submitExam(true);
+          if (config.autoSubmit !== false) { if (!state.submitted) submitExam(true); }
+          else { timerEl.textContent = '⏱ 00:00 · time is up'; }
         }
       }
       tick();
@@ -945,6 +993,17 @@
       render();
     }
 
+    // Mobile: the header shrinks to one row (title, timer, map button); the map button opens a
+    // bottom sheet that also holds Reset / Setup, so those need no room in the header.
+    function makeMapFab(actions, timer){
+      mapFab = document.createElement('button');
+      mapFab.type = 'button';
+      mapFab.className = 'qmap-toggle';
+      mapFab.setAttribute('aria-label', 'Question map');
+      mapFab.onclick = function(){ setMapOpen(!mapEl.classList.contains('open')); };
+      actions.insertBefore(mapFab, timer.nextSibling);
+    }
+
     function setupMapLayout(){
       document.body.classList.add('quiz-map');
       var wrap = document.querySelector('.wrap');
@@ -957,12 +1016,33 @@
       wrap.appendChild(mapEl);
       wrap.appendChild(mapMain);
 
+      // Mobile: the map is a bottom sheet opened from a floating button.
+      mapBackdrop = document.createElement('div');
+      mapBackdrop.className = 'qmap-backdrop';
+      mapBackdrop.onclick = function(){ setMapOpen(false); };
+      document.body.appendChild(mapBackdrop);
+
       var actions = document.querySelector('.header-actions');
       timerEl = document.createElement('span');
       timerEl.className = 'exam-timer';
       timerEl.id = 'examTimer';
       timerEl.style.display = config.timeLimitMinutes ? '' : 'none';
       actions.insertBefore(timerEl, actions.firstChild);
+      makeMapFab(actions, timerEl);
+      if (config.hasSetup) {
+        var setupBtn = document.createElement('button');
+        setupBtn.type = 'button';
+        setupBtn.className = 'reset ghost';
+        setupBtn.id = 'setupBtn';
+        setupBtn.textContent = '⚙ Setup';
+        setupBtn.title = 'Back to set and option selection';
+        setupBtn.onclick = function(){
+          if (state.submitted || window.confirm('Leave this attempt and go back to the setup screen?')) {
+            var u = new URL(location.href); u.searchParams.delete('focus'); u.searchParams.delete('set'); location.href = u.toString();
+          }
+        };
+        actions.insertBefore(setupBtn, document.getElementById('resetBtn'));
+      }
     }
 
     function renderMap(){
@@ -980,6 +1060,7 @@
           '<span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span>' +
           '<span><i class="lg bad"></i>Wrong</span><span><i class="lg sel"></i>Answered</span>' +
           '<span><i class="lg"></i>Not done</span></div>' +
+        '<div class="qmap-extra"><button type="button" id="qmapSetup">⚙ Setup</button><button type="button" id="qmapReset">↻ Reset</button></div>' +
         '<button type="button" class="qmap-submit" id="qmapSubmit"' + (state.submitted || tot === 0 ? ' disabled' : '') + '>⚑ SUBMIT</button>' +
         '</div>';
       mapEl.innerHTML = html;
@@ -996,11 +1077,17 @@
         b.className = cls;
         b.textContent = i + 1;
         b.title = 'Question ' + (i + 1);
-        b.onclick = function(){ state.currentPage = i + 1; render(); };
+        b.onclick = function(){ state.currentPage = i + 1; if (isMobileMap()) setMapOpen(false); render(); };
         grid.appendChild(b);
       });
       document.getElementById('qmapSubmit').onclick = function(){ submitExam(); };
-      document.getElementById('qmapCollapse').onclick = function(){ mapEl.classList.toggle('collapsed'); };
+      var qs = document.getElementById('qmapSetup'), qr = document.getElementById('qmapReset');
+      if (qs) { var sb = document.getElementById('setupBtn'); if (sb) qs.onclick = function(){ sb.click(); }; else qs.style.display = 'none'; }
+      if (qr) qr.onclick = function(){ setMapOpen(false); document.getElementById('resetBtn').click(); };
+      document.getElementById('qmapCollapse').onclick = function(){
+        if (isMobileMap()) setMapOpen(false); else mapEl.classList.toggle('collapsed');
+      };
+      if (mapFab) mapFab.innerHTML = '▦ <b>' + state.currentPage + '</b>/' + tot + ' <span class="tg-done">' + done + '✓</span>';
       var cur = grid.querySelector('.cur');
       if (cur && grid.scrollHeight > grid.clientHeight) cur.scrollIntoView({ block: 'nearest' });
     }
@@ -1020,8 +1107,17 @@
       next.disabled = state.currentPage === totalPages();
       next.onclick = function(){ state.currentPage++; render(); };
       bar.appendChild(prev);
-      bar.appendChild(next);
-      if (!state.submitted && !state.confirmed[q.id]) {
+      var isLast = state.currentPage === totalPages();
+      if (isLast && !state.submitted) {
+        var sub = document.createElement('button');
+        sub.type = 'button'; sub.className = 'ma-btn submit'; sub.textContent = '⚑ Submit exam';
+        sub.title = 'Finish the exam and see your score';
+        sub.onclick = function(){ submitExam(); };
+        bar.appendChild(sub);
+      } else {
+        bar.appendChild(next);
+      }
+      if (!state.submitted && !state.confirmed[q.id] && !config.examMode) {
         var c = document.createElement('button');
         c.type = 'button'; c.className = 'ma-btn confirm'; c.textContent = '✓ Confirm';
         c.disabled = !hasSelection(state.selections[q.id]);
@@ -1047,6 +1143,7 @@
 
     document.getElementById('submitExamBtn').addEventListener('click', submitExam);
 
+    document.getElementById('shuffleToggle').checked = state.shuffleEnabled;
     document.getElementById('shuffleToggle').addEventListener('change', function(e){
       state.shuffleEnabled = e.target.checked;
     });

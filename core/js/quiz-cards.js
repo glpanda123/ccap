@@ -56,7 +56,7 @@
 
   function render(manifest, host){
     host.innerHTML = '';
-    var quizzes = manifest.quizzes || [];
+    var quizzes = (manifest.quizzes || []).filter(function(q){ return !q.hidden; });
     GROUPS.forEach(function(group){
       var matching = quizzes.filter(function(q){ return (q.mode === 'exam') === (group.mode === 'exam'); });
       renderGroup(group, matching, host);
