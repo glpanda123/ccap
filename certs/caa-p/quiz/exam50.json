@@ -1,0 +1,1160 @@
+[
+ {
+  "number": 1,
+  "question": "An architect is reviewing a set of architecture documentation packages before handing off a Claude-based pipeline to an implementation team. Which two characteristics indicate that a documentation package is sufficient to support implementation without ongoing architect involvement? (Select two.)",
+  "options": {
+   "A": "The document specifies integration contracts, configuration schemas, and expected input/output shapes for each component.",
+   "B": "The document includes a decision log that records the rationale for key architectural choices and the alternatives rejected.",
+   "C": "The document provides a high-level narrative description of the system without component-level detail.",
+   "D": "The document includes the architect's contact information for questions during implementation.",
+   "E": "The document lists all Claude models that were evaluated but does not specify which was selected or why."
+  },
+  "domain": "D1",
+  "correct": "A,B",
+  "explanation": "Đáp án đúng: A, B.\nGiải thích chi tiết:\nĐáp án A (Đúng): Rõ ràng và chính xác ở cấp độ kỹ thuật. Để đội ngũ kỹ thuật có thể tự triển khai mà không cần hỏi lại kiến trúc sư, họ cần biết chi tiết về hợp đồng giao tiếp (APIs/contracts), định dạng tệp cấu hình, và cấu trúc dữ liệu vào/ra (input/output schemas).\nĐáp án B (Đúng): Việc lưu lại nhật ký quyết định (Architecture Decision Record - ADR) giúp đội ngũ triển khai hiểu tại sao hệ thống lại được thiết kế như vậy. Điều này ngăn họ vô tình đi ngược lại các quyết định kiến trúc ban đầu khi gặp khó khăn hoặc phát sinh vấn đề.\nCác đáp án sai (C, D, E):\nC sai vì chỉ mô tả tổng quan sẽ thiếu thông tin kỹ thuật chi tiết để lập trình.\nD sai vì việc vẫn phải liên hệ kiến trúc sư để hỏi đáp chứng tỏ tài liệu chưa đủ độc lập/tự giải thích.\nE sai vì không đưa ra quyết định chọn mô hình cụ thể sẽ khiến đội ngũ triển khai bị hoang mang, không biết sử dụng mô hình nào.",
+  "vi": {
+   "q": "Một kiến trúc sư đang rà soát một tập các gói tài liệu kiến trúc trước khi bàn giao một pipeline dựa trên Claude cho nhóm triển khai. Hai đặc điểm nào cho thấy một gói tài liệu đủ để hỗ trợ triển khai mà không cần kiến trúc sư tiếp tục tham gia? (Chọn hai.)",
+   "o": {
+    "A": "Tài liệu chỉ rõ các hợp đồng tích hợp, schema cấu hình và hình dạng đầu vào/đầu ra mong đợi của từng thành phần.",
+    "B": "Tài liệu có nhật ký quyết định (decision log) ghi lại lý do của các lựa chọn kiến trúc chính và các phương án đã bị loại.",
+    "C": "Tài liệu cung cấp mô tả tường thuật ở mức cao về hệ thống mà không có chi tiết cấp thành phần.",
+    "D": "Tài liệu có thông tin liên hệ của kiến trúc sư để hỏi trong quá trình triển khai.",
+    "E": "Tài liệu liệt kê tất cả các mô hình Claude đã được đánh giá nhưng không nêu mô hình nào được chọn hay vì sao."
+   }
+  }
+ },
+ {
+  "number": 2,
+  "question": "You are reviewing a peer's draft system prompt that contains contradictory instructions: one section says never to speculate beyond the supplied source, while another says to confidently fill in any gaps. Which response is most appropriate?",
+  "options": {
+   "A": "Add a priority instruction directing the model to evaluate all instructions and apply whichever appears most contextually appropriate on each request.",
+   "B": "Remove or rewrite the gap-filling instruction so the prompt consistently constrains the model to source-supported content.",
+   "C": "Increase temperature so output randomness masks the contradiction.",
+   "D": "Keep both instructions and rely on the model to decide which one to follow on each request."
+  },
+  "domain": "D1",
+  "correct": "B",
+  "explanation": "Đáp án đúng: B.\nGiải thích chi tiết:\nĐáp án B (Đúng): Mâu thuẫn trong system prompt làm giảm tính ổn định và độ tin cậy của mô hình AI. Cách giải quyết triệt để và chuẩn xác nhất là loại bỏ hoặc sửa lại các chỉ dẫn xung đột nhau, đảm bảo toàn bộ prompt đi theo một định hướng nhất quán (ngăn ngừa việc mô hình tự bịa thông tin / hallucination).\nCác đáp án sai:\nA sai vì việc bắt mô hình tự đánh giá mâu thuẫn trong ngữ cảnh chỉ làm tăng rủi ro hành vi không dự đoán được (unpredictable behavior).\nC sai vì tăng temperature chỉ làm tăng tính ngẫu nhiên của câu trả lời, không giải quyết được mâu thuẫn logic trong prompt.\nD sai vì giao việc quyết định cho mô hình sẽ dẫn đến kết quả bất định, lúc thì mô hình tuân thủ nguồn, lúc thì tự do suy đoán.",
+  "vi": {
+   "q": "Bạn đang rà soát bản nháp system prompt của một đồng nghiệp chứa các chỉ dẫn mâu thuẫn: một phần nói không bao giờ được suy đoán ngoài nguồn được cung cấp, trong khi một phần khác nói hãy tự tin lấp đầy mọi khoảng trống. Phản hồi nào phù hợp nhất?",
+   "o": {
+    "A": "Thêm một chỉ dẫn ưu tiên yêu cầu mô hình đánh giá mọi chỉ dẫn và áp dụng chỉ dẫn nào có vẻ phù hợp ngữ cảnh nhất ở mỗi yêu cầu.",
+    "B": "Gỡ bỏ hoặc viết lại chỉ dẫn lấp đầy khoảng trống để prompt nhất quán ràng buộc mô hình vào nội dung được nguồn hỗ trợ.",
+    "C": "Tăng temperature để tính ngẫu nhiên của đầu ra che lấp sự mâu thuẫn.",
+    "D": "Giữ cả hai chỉ dẫn và dựa vào mô hình để quyết định theo chỉ dẫn nào ở mỗi yêu cầu."
+   }
+  }
+ },
+ {
+  "number": 3,
+  "question": "You are comparing patterns for a batch document-classification job that follows fixed steps: extract metadata, classify, summarize, and persist. Which pattern is the best fit and why?",
+  "options": {
+   "A": "A workflow pattern, because agentic patterns do not support tool invocations and therefore cannot execute the persist step that writes results to the downstream store.",
+   "B": "An agentic pattern, because the open-ended planning capability of agents produces more consistent structured outputs than a fixed workflow graph on classification tasks.",
+   "C": "An agentic pattern, because agents are categorically more accurate than workflows and therefore always preferable regardless of step predictability.",
+   "D": "A workflow pattern, because the steps are well-defined and predictable per-request token cost is preferred over flexibility."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D.\nGiải thích chi tiết:\nĐáp án D (Đúng): Bài toán mô tả một quy trình tuyến tính với các bước cố định, xác định rõ từ trước (deterministic steps). Khi các bước đã cố định, việc sử dụng Workflow pattern (dạng chuỗi các bước được lập trình sẵn) sẽ giúp tối ưu chi phí, thời gian phản hồi và đảm bảo tính ổn định, vì không cần tốn token cho việc suy luận/lập kế hoạch vòng lặp như Agentic pattern.\nCác đáp án sai:\nA sai vì các mô hình agentic vẫn hoàn toàn hỗ trợ gọi công cụ (tool invocations) trong xử lý hàng loạt.\nB & C sai vì công việc ở đây đã có các bước cố định, không cần đến sự linh hoạt hay lập kế hoạch mở của Agent. Việc dùng Agent trong trường hợp này chỉ làm gia tăng chi phí token không cần thiết và tiềm ẩn rủi ro chạy sai quy trình.",
+  "vi": {
+   "q": "Bạn đang so sánh các pattern cho một tác vụ phân loại tài liệu theo lô (batch) gồm các bước cố định: trích xuất metadata, phân loại, tóm tắt và lưu trữ. Pattern nào phù hợp nhất và vì sao?",
+   "o": {
+    "A": "Workflow pattern, vì các agentic pattern không hỗ trợ gọi công cụ nên không thể thực hiện bước lưu trữ ghi kết quả vào kho hạ nguồn.",
+    "B": "Agentic pattern, vì khả năng lập kế hoạch mở của agent tạo đầu ra có cấu trúc nhất quán hơn đồ thị workflow cố định trong các tác vụ phân loại.",
+    "C": "Agentic pattern, vì agent luôn chính xác hơn workflow nên luôn được ưu tiên bất kể các bước có dự đoán được hay không.",
+    "D": "Workflow pattern, vì các bước được định nghĩa rõ và chi phí token dự đoán được cho mỗi yêu cầu được ưu tiên hơn tính linh hoạt."
+   }
+  }
+ },
+ {
+  "number": 4,
+  "question": "A managed agent deployment for claims triage has grown from 6 tools to 34 tools over 18 months as product teams added capabilities. Triage accuracy has declined from 91 percent to 78 percent, and average tool-selection latency has increased by 2.3 seconds. A junior engineer has proposed adding a tool-router agent in front of the current agent to filter the tool list per request.\nWhich two findings should you present to justify capability decomposition before adding the router?\n(Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Tool descriptions overlap across multiple claim categories within the agent's tool set.",
+   "B": "Several tools have not been invoked across the most recent 90 days of traffic.",
+   "C": "The 34 tools serve four distinct claim-workflow domains within the triage scope.",
+   "D": "The router pattern is well documented in the team's internal architecture guide.",
+   "E": "The proposed router introduces an additional model call on every incoming request."
+  },
+  "domain": "D1",
+  "correct": "A,C",
+  "explanation": "Đáp án đúng: A, C.\nGiải thích chi tiết:\nĐáp án A (Đúng): Khi số lượng công cụ tăng lên quá nhiều (34 tools), sự trùng lặp trong mô tả khiến LLM bị nhầm lẫn khi lựa chọn công cụ phù hợp. Việc phân rã các công cụ thành các nhóm chức năng riêng biệt sẽ loại bỏ sự mơ hồ này.\nĐáp án C (Đúng): Việc các công cụ tự nhiên chia thành 4 miền quy trình (domains) rõ rệt là bằng chứng kiến trúc lý tưởng để chia nhỏ (decompose) hệ thống thành 4 nhóm/agent chuyên biệt trước khi dùng Router để điều hướng request đến đúng miền.\nCác đáp án sai:\nB sai vì các công cụ không được sử dụng chỉ cần được loại bỏ hoặc lưu trữ lại (cleanup), không phải là lý do để tái cấu trúc/phân rã kiến trúc.\nD sai vì việc có tài liệu hướng dẫn chỉ là điều kiện hỗ trợ triển khai, không phải lý do kỹ thuật để biện minh cho việc phân rã hệ thống.\nE sai vì việc phát sinh thêm một lượt gọi mô hình là một sự đánh đổi/chi phí (trade-off) của mô hình Router, chứ không phải lý do để biện minh cho việc áp dụng nó.",
+  "vi": {
+   "q": "Một triển khai managed agent cho việc phân loại hồ sơ bồi thường (claims triage) đã tăng từ 6 công cụ lên 34 công cụ trong 18 tháng khi các nhóm sản phẩm thêm khả năng mới. Độ chính xác triage giảm từ 91 phần trăm xuống 78 phần trăm, và độ trễ chọn công cụ trung bình tăng 2,3 giây. Một kỹ sư junior đề xuất thêm một tool-router agent phía trước agent hiện tại để lọc danh sách công cụ cho mỗi yêu cầu.\nHai phát hiện nào bạn nên trình bày để biện minh cho việc phân rã khả năng (capability decomposition) trước khi thêm router?\n(Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Mô tả công cụ trùng lặp giữa nhiều nhóm hồ sơ bồi thường trong bộ công cụ của agent.",
+    "B": "Một số công cụ không được gọi trong 90 ngày lưu lượng gần nhất.",
+    "C": "34 công cụ phục vụ bốn miền workflow hồ sơ bồi thường riêng biệt trong phạm vi triage.",
+    "D": "Pattern router được ghi chép tốt trong hướng dẫn kiến trúc nội bộ của nhóm.",
+    "E": "Router được đề xuất đưa thêm một lệnh gọi mô hình vào mọi yêu cầu đến."
+   }
+  }
+ },
+ {
+  "number": 5,
+  "question": "A Claude architect needs to ensure that a security-hardening flag cannot be disabled by any individual engineer after it is set. Which configuration scope correctly enforces this requirement?",
+  "options": {
+   "A": "User scope (~/.claude/settings.json) on each engineer's machine.",
+   "B": "Environment variable defined in the CI/CD pipeline only.",
+   "C": "Managed configuration applied centrally and marked as non-overridable.",
+   "D": "Project scope (.claude/settings.json) committed to the repository."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nGiải thích chi tiết:\nĐáp án C (Đúng): Để ngăn chặn việc cá nhân kỹ sư tự ý ghi đè hoặc tắt các thiết lập bảo mật ở máy cục bộ hay dự án, hệ thống cần một cơ chế Managed configuration áp dụng tập trung (chẳng hạn qua policy của tổ chức) và có thuộc tính khóa/không thể ghi đè (non-overridable).\nCác đáp án sai:\nA & D sai vì file cấu hình ở User scope (~/.claude/settings.json) hoặc Project scope trong repository đều có thể bị kỹ sư dễ dàng chỉnh sửa hoặc sửa đổi cục bộ trên máy của họ.\nB sai vì chỉ cấu hình trong CI/CD pipeline thì không bảo vệ hoặc bắt buộc được các thao tác/môi trường phát triển cục bộ (local development environment) của kỹ sư.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude cần đảm bảo rằng một cờ tăng cường bảo mật (security-hardening flag) không thể bị bất kỳ kỹ sư nào tắt sau khi được đặt. Phạm vi cấu hình nào thực thi đúng yêu cầu này?",
+   "o": {
+    "A": "Phạm vi user (~/.claude/settings.json) trên máy của từng kỹ sư.",
+    "B": "Biến môi trường chỉ được định nghĩa trong pipeline CI/CD.",
+    "C": "Cấu hình được quản lý (managed) áp dụng tập trung và đánh dấu là không thể ghi đè.",
+    "D": "Phạm vi project (.claude/settings.json) được commit vào repository."
+   }
+  }
+ },
+ {
+  "number": 6,
+  "question": "A Claude architect is auditing configuration scope assignments. Which two statements correctly identify an appropriate use of user-scope configuration versus other scopes? (Select two.)",
+  "options": {
+   "A": "Persisting personal editor theme preferences that follow an engineer across projects.",
+   "B": "Saving a preferred Claude response language that applies to all repositories the engineer uses.",
+   "C": "Enforcing a company-wide policy that must not be overridden by individual engineers.",
+   "D": "Defining MCP server endpoints shared by all contributors to a specific repository.",
+   "E": "Storing API authentication keys so they are not committed to version control."
+  },
+  "domain": "D1",
+  "correct": "A,B",
+  "explanation": "Đáp án đúng: A, B.\nA. Persisting personal editor theme preferences that follow an engineer across projects.\n(Lưu trữ cấu hình giao diện người dùng cá nhân để áp dụng cho kỹ sư đó trên tất cả các dự án.)\nĐúng: Phạm vi cấp người dùng (User-scope) được thiết kế cho các tùy chọn cá nhân hóa có hiệu lực trên toàn bộ môi trường làm việc của một cá nhân, độc lập với từng dự án cụ thể.\nB. Saving a preferred Claude response language that applies to all repositories the engineer uses.\n(Lưu ngôn ngữ phản hồi ưu thích của Claude áp dụng cho tất cả các kho lưu trữ mà kỹ sư đó sử dụng.)\nĐúng: Tương tự giao diện, ưu đãi ngôn ngữ giao tiếp cá nhân là một thiết lập toàn cục của người dùng (user-level), không nên ràng buộc vào cấu hình dự án hay dự án cụ thể.\nC. Enforcing a company-wide policy that must not be overridden by individual engineers.\n(Thực thi chính sách toàn công ty mà kỹ sư cá nhân không thể ghi đè.)\nSai: Đây thuộc phạm vi chính sách cấp tổ chức/doanh nghiệp (Managed/Organization scope), không phải cấu hình do cá nhân người dùng quản lý.\nD. Defining MCP server endpoints shared by all contributors to a specific repository.\n(Định nghĩa các điểm cuối MCP server chia sẻ cho tất cả người đóng góp trong một kho lưu trữ cụ thể.)\nSai: Cấu hình dùng chung cho dự án/kho lưu trữ phải thuộc phạm vi dự án (Project/Repository scope) và được lưu vào phiên bản mã nguồn (commit vào VCS) để cả team cùng sử dụng.\nE. Storing API authentication keys so they are not committed to version control.\n(Lưu trữ khóa xác thực API để tránh bị lưu vào quản lý phiên bản.)\nSai: Các khóa xác thực bí mật nên được quản lý qua biến môi trường (Environment variables) hoặc trình quản lý bí mật (Secrets manager) an toàn, thay vì lưu trữ dạng plain configuration ở user-scope.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude đang kiểm toán việc gán phạm vi cấu hình. Hai phát biểu nào xác định đúng cách dùng phù hợp của cấu hình phạm vi user so với các phạm vi khác? (Chọn hai.)",
+   "o": {
+    "A": "Lưu các tùy chọn giao diện trình soạn thảo cá nhân đi theo kỹ sư qua các project.",
+    "B": "Lưu ngôn ngữ phản hồi Claude ưa thích áp dụng cho mọi repository mà kỹ sư sử dụng.",
+    "C": "Thực thi chính sách toàn công ty không được kỹ sư cá nhân ghi đè.",
+    "D": "Định nghĩa các endpoint MCP server dùng chung cho mọi người đóng góp vào một repository cụ thể.",
+    "E": "Lưu API key xác thực để chúng không bị commit vào quản lý phiên bản."
+   }
+  }
+ },
+ {
+  "number": 7,
+  "question": "You are compiling factors that should drive the choice between Model Context Protocol (MCP), direct API integration, and agent-to-agent handoff. Which two factors belong on the list? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Whether the vendor publishes detailed reference documentation for each candidate protocol.",
+   "B": "Whether the team has prior implementation experience with any of the candidate protocols.",
+   "C": "Whether the underlying transport supports encryption in transit between the integrated services.",
+   "D": "Whether the integration must be portable across multiple AI clients in the ecosystem.",
+   "E": "Whether the interaction is stateless and latency-sensitive or stateful and longer-running."
+  },
+  "domain": "D1",
+  "correct": "D,E",
+  "explanation": "Đáp án đúng: D, E.\nD. Whether the integration must be portable across multiple AI clients in the ecosystem.\n(Liệu tích hợp có cần tính linh hoạt/khả năng di trú cao trên nhiều AI client khác nhau trong hệ sinh thái hay không.)\nĐúng: Đây là lợi thế chính của MCP (Model Context Protocol). MCP đóng vai trò như một chuẩn giao tiếp chung (tương tự USB-C), giúp một server dữ liệu/công cụ có thể kết nối dễ dàng với nhiều AI client khác nhau mà không cần viết lại mã tích hợp cho từng client.\nE. Whether the interaction is stateless and latency-sensitive or stateful and longer-running.\n(Liệu tương tác là phi trạng thái (stateless) và nhạy cảm với độ trễ hay có trạng thái (stateful) và chạy trong thời gian dài.)\nĐúng: Lựa chọn này giúp phân biệt rõ giữa Tích hợp API trực tiếp (thường thích hợp cho các lời gọi hàm ngắn, phi trạng thái, tối ưu độ trễ thấp) với Agent-to-agent handoff (thích hợp cho các quy trình phức tạp, có giữ trạng thái ngữ cảnh và chạy qua nhiều bước xử lý kéo dài).\nA. Whether the vendor publishes detailed reference documentation for the integration.\n(Liệu nhà cung cấp có xuất bản tài liệu tham khảo chi tiết cho việc tích hợp hay không.)\nSai: Tài liệu tham khảo là yếu tố hỗ trợ kỹ thuật chung, không phải là tiêu chí kiến trúc nền tảng để lựa chọn mô hình tích hợp.\nB. Whether the team has prior implementation experience with the integration pattern.\n(Liệu đội ngũ có kinh nghiệm triển khai trước đó với mô hình tích hợp này hay không.)\nSai: Kinh nghiệm của team ảnh hưởng đến tiến độ thực hiện nhưng không phải yếu tố kỹ thuật mang tính quyết định bản chất giải pháp phù hợp với bài toán.\nC. Whether the underlying transport supports encryption in transit.\n(Liệu lớp truyền tải bên dưới có hỗ trợ mã hóa khi truyền dữ liệu hay không.)\nSai: Mã hóa khi truyền dữ liệu (TLS/HTTPS) là yêu cầu bảo mật tiêu chuẩn bắt buộc cho cả 3 phương thức tích hợp trên, không phải tiêu chí so sánh phân loại.",
+  "vi": {
+   "q": "Bạn đang tổng hợp các yếu tố nên chi phối việc lựa chọn giữa Model Context Protocol (MCP), tích hợp API trực tiếp và chuyển giao agent-to-agent. Hai yếu tố nào thuộc danh sách? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Liệu nhà cung cấp có công bố tài liệu tham chiếu chi tiết cho từng giao thức ứng viên hay không.",
+    "B": "Liệu nhóm đã có kinh nghiệm triển khai trước đó với bất kỳ giao thức ứng viên nào hay không.",
+    "C": "Liệu lớp truyền tải bên dưới có hỗ trợ mã hóa khi truyền giữa các dịch vụ được tích hợp hay không.",
+    "D": "Liệu tích hợp có phải khả chuyển (portable) giữa nhiều AI client trong hệ sinh thái hay không.",
+    "E": "Liệu tương tác là phi trạng thái và nhạy cảm với độ trễ hay có trạng thái và chạy lâu hơn."
+   }
+  }
+ },
+ {
+  "number": 8,
+  "question": "You are selecting a protocol for a single low-latency stateless tool call from a Claude-based assistant to an internal pricing service that already exposes a stable HTTP API. Which integration mechanism is the most appropriate?",
+  "options": {
+   "A": "A direct API call to the existing endpoint with the appropriate scoped credentials.",
+   "B": "A long-lived stateful session protocol for a stateless single-call interaction.",
+   "C": "A bespoke streaming protocol layered over an unrelated asynchronous message bus.",
+   "D": "An agent-to-agent handoff that introduces another Claude-based agent in front of the pricing service."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nA. A direct API call to the existing endpoint with the appropriate scoped credentials.\n(Một cuộc gọi API trực tiếp đến endpoint hiện có với quyền truy cập (credentials) được giới hạn phù hợp.)\nĐúng: Đối với một tác vụ đơn lẻ (single call), phi trạng thái (stateless), yêu cầu độ trễ thấp và dịch vụ mục tiêu đã có sẵn một HTTP API ổn định, việc gọi trực tiếp API (direct API call/tool call) là phương án tối ưu, đơn giản và hiệu quả nhất.\nB. A long-lived stateful session protocol designed for multi-turn agent interactions.\n(Giao thức phiên có giữ trạng thái tồn tại lâu dài được thiết kế cho các tương tác đa lượt giữa agent.)\nSai: Đề bài yêu cầu cuộc gọi phi trạng thái (stateless) và đơn lẻ (single call), nên việc tạo một giao thức phiên giữ trạng thái (stateful) lâu dài sẽ gây phức tạp hóa hệ thống và tăng chi phí tài nguyên không cần thiết.\nC. A bespoke streaming protocol built specifically for this pricing service.\n(Một giao thức truyền dòng (streaming) tùy chỉnh được xây dựng riêng cho dịch vụ định giá này.)\nSai: Việc tự phát triển một giao thức streaming tùy chỉnh sẽ làm gia tăng chi phí kỹ thuật không cần thiết khi hệ thống đã có sẵn HTTP API ổn định để trả về dữ liệu giá đơn giản.\nD. An agent-to-agent handoff that delegates the pricing lookup to a dedicated pricing agent.\n(Chuyển giao giữa các agent để giao nhiệm vụ tra cứu giá cho một pricing agent chuyên biệt.)\nSai: Chuyển giao agent (agent handoff) phù hợp cho các quy trình phức tạp đòi hỏi ra quyết định đa bước. Đối với một tra cứu dữ liệu đơn giản, việc tạo thêm một agent chỉ làm tăng đáng kể độ trễ (latency) và chi phí xử lý.",
+  "vi": {
+   "q": "Bạn đang chọn giao thức cho một lệnh gọi công cụ đơn lẻ, phi trạng thái, độ trễ thấp từ trợ lý dựa trên Claude đến một dịch vụ định giá nội bộ vốn đã có HTTP API ổn định. Cơ chế tích hợp nào phù hợp nhất?",
+   "o": {
+    "A": "Một lệnh gọi API trực tiếp đến endpoint hiện có với thông tin xác thực có phạm vi phù hợp.",
+    "B": "Một giao thức phiên có trạng thái tồn tại lâu dài cho tương tác một lệnh gọi phi trạng thái.",
+    "C": "Một giao thức streaming tự xây dựng đặt trên một message bus bất đồng bộ không liên quan.",
+    "D": "Một chuyển giao agent-to-agent đưa thêm một agent dựa trên Claude vào phía trước dịch vụ định giá."
+   }
+  }
+ },
+ {
+  "number": 9,
+  "question": "A Claude architect observes that after a recent model-version upgrade, grounded responses began including claims not supported by the retrieved source documents. Which mitigation is most directly targeted at this failure mode?",
+  "options": {
+   "A": "Constrain responses to source-supported content, require citations, and add a verification step.",
+   "B": "Score each new model version against a stable adversarial evaluation set.",
+   "C": "Replace the shared API key with per-user OAuth tokens to improve access control.",
+   "D": "Treat retrieved data as untrusted and apply input classifiers at ingestion time."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nA. Constrain responses to source-supported content, require citations, and add a verification step.\n(Ràng buộc các câu trả lời chỉ nằm trong nội dung được hỗ trợ bởi nguồn, yêu cầu dẫn nguồn (citations), và thêm một bước xác minh.)\nĐúng: Hiện tượng mô hình đưa ra thông tin không có trong tài liệu nguồn gọi là ảo giác (hallucination) hoặc mất tính căn cứ (loss of groundedness). Để khắc phục trực tiếp dạng lỗi này, giải pháp hiệu quả nhất là siết chặt prompt (yêu cầu mô hình chỉ trả lời dựa trên context và phải trích dẫn nguồn) kết hợp với một bước kiểm tra/đánh giá (verification step/evaluator) để lọc bỏ các tuyên bố không có trong tài liệu.\nB. Score each new model version against a stable adversarial evaluation set.\n(Đánh giá từng phiên bản mô hình mới dựa trên một tập kiểm thử tấn công giả định (adversarial evaluation set) ổn định.)\nSai: Việc kiểm thử này giúp phát hiện lỗ hổng bảo mật hoặc độ bền của mô hình trước các câu lệnh cố tình chơi xỏ (prompt injection/adversarial attacks), không phải là giải pháp trực tiếp để ngăn chặn lỗi ảo giác khi truy xuất tài liệu thông thường.\nC. Replace the shared API key with per-user OAuth tokens to improve access control.\n(Thay thế API key dùng chung bằng OAuth token theo từng người dùng để cải thiện kiểm soát truy cập.)\nSai: Đây là biện pháp quản lý quyền truy cập và bảo mật danh tính (authentication/authorization), hoàn toàn không liên quan đến chất lượng hay độ chính xác của câu trả lời do mô hình tạo ra.\nD. Treat retrieved data as untrusted and apply input classifiers at ingestion time.\n(Coi dữ liệu truy xuất được là không đáng tin cậy và áp dụng các bộ phân loại đầu vào tại thời điểm nạp dữ liệu.)\nSai: Phương pháp này dùng để phòng chống rủi ro dữ liệu bị độc hại hoặc bị chèn mã độc (Indirect Prompt Injection) trong tài liệu nguồn, chứ không giải quyết được việc mô hình tự bịa thêm thông tin ngoài tài liệu lành nghề.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude quan sát thấy rằng sau lần nâng cấp phiên bản mô hình gần đây, các phản hồi có căn cứ (grounded) bắt đầu chứa các khẳng định không được các tài liệu nguồn truy xuất hỗ trợ. Biện pháp giảm thiểu nào nhắm trực tiếp nhất vào chế độ lỗi này?",
+   "o": {
+    "A": "Ràng buộc phản hồi vào nội dung được nguồn hỗ trợ, yêu cầu trích dẫn và thêm bước xác minh.",
+    "B": "Chấm điểm mỗi phiên bản mô hình mới trên một bộ đánh giá đối kháng ổn định.",
+    "C": "Thay API key dùng chung bằng token OAuth theo từng người dùng để cải thiện kiểm soát truy cập.",
+    "D": "Coi dữ liệu truy xuất là không đáng tin và áp dụng bộ phân loại đầu vào tại thời điểm nạp dữ liệu (ingestion)."
+   }
+  }
+ },
+ {
+  "number": 10,
+  "question": "You are defining escalation criteria for ambiguous cases in an automated workflow. Which set of criteria best supports consistent escalation?",
+  "options": {
+   "A": "No escalation criteria; the model decides independently on every turn whether to escalate, without explicit confidence thresholds, impact categories, or classifier-based ambiguity flags.",
+   "B": "Escalation only after an affected customer has contacted support to complain, after the automated workflow has already completed without human review.",
+   "C": "Escalation at the discretion of whoever is available when the team's on-call engineer has spare capacity, without a defined threshold, category, or ambiguity criterion.",
+   "D": "A confidence score below a defined threshold, presence of high-impact decision categories, ambiguity flags raised by content classifiers, and the user's explicit request for review."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
+  "vi": {
+   "q": "Bạn đang định nghĩa tiêu chí leo thang (escalation) cho các trường hợp mơ hồ trong một workflow tự động. Bộ tiêu chí nào hỗ trợ leo thang nhất quán tốt nhất?",
+   "o": {
+    "A": "Không có tiêu chí leo thang; mô hình tự quyết định độc lập ở mỗi lượt có leo thang hay không, không có ngưỡng độ tin cậy, nhóm tác động hay cờ mơ hồ dựa trên bộ phân loại tường minh.",
+    "B": "Chỉ leo thang sau khi khách hàng bị ảnh hưởng đã liên hệ hỗ trợ để phàn nàn, sau khi workflow tự động đã hoàn tất mà không có người rà soát.",
+    "C": "Leo thang tùy ý của bất kỳ ai rảnh khi kỹ sư on-call của nhóm có thời gian, không có ngưỡng, nhóm hay tiêu chí mơ hồ được định nghĩa.",
+    "D": "Điểm tin cậy dưới ngưỡng đã định, sự hiện diện của các nhóm quyết định tác động cao, cờ mơ hồ do bộ phân loại nội dung nêu ra, và yêu cầu rà soát tường minh của người dùng."
+   }
+  }
+ },
+ {
+  "number": 11,
+  "question": "After a prompt-template update, several previously passing test cases now produce unexpected outputs. Which test type is specifically designed to detect this category of failure?",
+  "options": {
+   "A": "Integration tests that verify end-to-end behavior across pipeline components.",
+   "B": "Adversarial tests designed to probe for safety and injection vulnerabilities.",
+   "C": "Regression tests scored against a stable reference set of known-good behavior.",
+   "D": "Smoke tests that verify core paths are reachable after each deployment."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nC. Regression tests scored against a stable reference set of known-good behavior.\n(Kiểm thử hồi quy (regression tests) được chấm điểm dựa trên một tập tham chiếu ổn định gồm các hành vi đã biết là đúng/tốt.)\nĐúng: Kiểm thử hồi quy được thiết kế chính xác để phát hiện xem những thay đổi mới trong mã nguồn hoặc prompt có làm hỏng các tính năng hay kết quả vốn đang hoạt động bình thường trước đó hay không.\nA. Integration tests that verify end-to-end behavior across pipeline components.\n(Kiểm thử tích hợp để xác minh hành vi đầu-cuối giữa các thành phần trong đường ống xử lý.)\nSai: Kiểm thử tích hợp nhằm đảm bảo các thành phần (modules/APIs) tương tác và giao tiếp với nhau trơn tru, không tập trung vào việc phát hiện sự thoái hóa/suy giảm chất lượng đầu ra sau khi chỉnh sửa prompt.\nB. Adversarial tests designed to probe for safety and injection vulnerabilities.\n(Kiểm thử tấn công giả định được thiết kế để dò tìm các lỗ hổng an toàn và tấn công chèn lệnh - prompt injection.)\nSai: Loại kiểm thử này dùng để đánh giá khả năng bảo mật và độ an toàn của mô hình trước các đầu vào độc hại, không dùng để kiểm tra logic đầu ra thông thường.\nD. Smoke tests that verify core paths are reachable after each deployment.\n(Kiểm thử khói (smoke tests) để xác minh các luồng chính có thể truy cập được sau mỗi lần triển khai.)\nSai: Smoke test chỉ kiểm tra nhanh xem hệ thống có chạy được không (không bị sập/lỗi nghiêm trọng) chứ không đánh giá chi tiết chất lượng hay sự thay đổi độ chính xác của kết quả đầu ra.",
+  "vi": {
+   "q": "Sau khi cập nhật prompt template, một số test case trước đây đạt giờ cho ra đầu ra không mong đợi. Loại kiểm thử nào được thiết kế riêng để phát hiện loại lỗi này?",
+   "o": {
+    "A": "Kiểm thử tích hợp xác minh hành vi end-to-end giữa các thành phần pipeline.",
+    "B": "Kiểm thử đối kháng được thiết kế để dò các lỗ hổng an toàn và injection.",
+    "C": "Kiểm thử hồi quy (regression) được chấm điểm dựa trên một bộ tham chiếu ổn định gồm các hành vi tốt đã biết.",
+    "D": "Smoke test xác minh các luồng cốt lõi truy cập được sau mỗi lần triển khai."
+   }
+  }
+ },
+ {
+  "number": 12,
+  "question": "A Claude architect at a health services organization is defining evaluation metrics for a clinical-summary pipeline. The pipeline must remain within a per-query cost ceiling and must never surface patient data to unauthorized roles. Which two metrics directly address these requirements? (Select two.)",
+  "options": {
+   "A": "BLEU score computed against a human-annotated reference summary set.",
+   "B": "Role-based access-control enforcement rate measured on a red-team dataset.",
+   "C": "Throughput measured as successful requests processed per minute.",
+   "D": "Per-query token cost measured against the defined cost ceiling.",
+   "E": "Response latency at the 95th percentile across a one-week sample window."
+  },
+  "domain": "D1",
+  "correct": "B,D",
+  "explanation": "Đáp án đúng: B, D.\nB. Role-based access-control enforcement rate measured on a red-team dataset.\n(Tỷ lệ thực thi kiểm soát truy cập dựa trên vai trò (RBAC) được đo lường trên tập dữ liệu red-team.)\nĐúng: Đáp ứng trực tiếp yêu cầu bảo mật/quyền truy cập (\"không bao giờ tiết lộ dữ liệu bệnh nhân cho các vai trò không được cấp phép\"). Việc kiểm thử red-team giúp đo lường chính xác khả năng ngăn chặn rò rỉ dữ liệu của hệ thống.\nD. Per-query token cost measured against the defined cost ceiling.\n(Chi phí token trên mỗi truy vấn được đo lường so với mức chi phí trần đã xác định.)\nĐúng: Đáp ứng trực tiếp yêu cầu chi phí (\"nằm trong mức chi phí trần cho mỗi truy vấn\").\nA. BLEU score computed against a human-annotated reference summary set.\n(Điểm BLEU được tính toán dựa trên tập tóm tắt tham chiếu do con người gán nhãn.)\nSai: Điểm BLEU dùng để đánh giá chất lượng/độ tương đồng ngôn ngữ của bản tóm tắt, không đo lường chi phí hay kiểm soát truy cập dữ liệu.\nC. Throughput measured as successful requests processed per minute.\n(Sản lượng xử lý được đo bằng số yêu cầu thành công trên mỗi phút.)\nSai: Chỉ số này đo lường hiệu năng/tải của hệ thống (performance/throughput), không giải quyết yêu cầu về trần chi phí hay bảo mật thông tin bệnh nhân.\nE. Response latency at the 95th percentile across a one-week sample window.\n(Độ trễ phản hồi ở bách phân vị thứ 95 trong cửa sổ mẫu một tuần.)\nSai: Đây là chỉ số đo lường độ trễ (latency), không liên quan đến chi phí token hay quyền truy cập dữ liệu.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude tại một tổ chức dịch vụ y tế đang định nghĩa các chỉ số đánh giá cho một pipeline tóm tắt lâm sàng. Pipeline phải nằm trong mức chi phí trần cho mỗi truy vấn và không bao giờ được hiển thị dữ liệu bệnh nhân cho các vai trò không được phép. Hai chỉ số nào đáp ứng trực tiếp các yêu cầu này? (Chọn hai.)",
+   "o": {
+    "A": "Điểm BLEU được tính so với một bộ bản tóm tắt tham chiếu do con người gán nhãn.",
+    "B": "Tỷ lệ thực thi kiểm soát truy cập theo vai trò được đo trên bộ dữ liệu red-team.",
+    "C": "Thông lượng đo bằng số yêu cầu thành công được xử lý mỗi phút.",
+    "D": "Chi phí token mỗi truy vấn đo so với mức chi phí trần đã định.",
+    "E": "Độ trễ phản hồi ở bách phân vị thứ 95 trong cửa sổ mẫu một tuần."
+   }
+  }
+ },
+ {
+  "number": 13,
+  "question": "You are choosing the level of detail for an implementation guide. The audience is a delivery team that will build the deployment. Which guidance composition best serves them?",
+  "options": {
+   "A": "Component responsibilities, contracts between components, sequence diagrams of the dominant flows, configuration parameters with defaults, and operational runbooks.",
+   "B": "Component responsibilities and interface contracts only, without sequence diagrams of the dominant flows, configuration parameters with defaults, or runbooks to guide operational tasks.",
+   "C": "An architecture overview and sequence diagrams for the dominant flows, without interface contracts, configuration-parameter tables, or operational runbooks for the delivery team to follow.",
+   "D": "An architecture overview and a list of known limitations, without component-level diagrams, interface contracts, configuration parameters, or operational runbooks to support implementation."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nA. Component responsibilities, contracts between components, sequence diagrams of the dominant flows, configuration parameters with defaults, and operational runbooks.\n(Trách nhiệm của từng thành phần, hợp đồng giao tiếp (contracts) giữa các thành phần, biểu đồ tuần tự (sequence diagrams) của các luồng chính, các tham số cấu hình kèm giá trị mặc định, và tài liệu hướng dẫn vận hành (runbooks).)\nĐúng: Đội ngũ thực thi/triển khai (delivery team) cần một tài liệu kỹ thuật toàn diện, có tính thực tiễn cao để vừa viết code, tích hợp các thành phần, vừa triển khai và vận hành được hệ thống. Tất cả các chi tiết về giao tiếp, tham số cấu hình và runbook đều cần thiết cho công việc của họ.\nB. Component responsibilities and interface contracts only, without sequence diagrams or operational runbooks.\n(Chỉ gồm trách nhiệm thành phần và hợp đồng giao diện, không có biểu đồ tuần tự hay tài liệu vận hành.)\nSai: Thiếu thông tin về luồng thực thi (sequence diagrams) và các hướng dẫn vận hành/cấu hình cần thiết cho quá trình triển khai thực tế.\nC. An architecture overview and sequence diagrams for the dominant flows, without configuration parameters or runbooks.\n(Tổng quan kiến trúc và biểu đồ tuần tự cho các luồng chính, không có tham số cấu hình hay tài liệu vận hành.)\nSai: Tài liệu tổng quan quá sơ lược, thiếu chi tiết về tham số cấu hình và runbook để đội ngũ delivery có thể cài đặt và duy trì hệ thống.\nD. An architecture overview and a list of known limitations, without implementation details.\n(Tổng quan kiến trúc và danh sách các hạn chế đã biết, không có chi tiết triển khai.)\nSai: Đây là dạng tài liệu tóm tắt dành cho cấp quản lý hoặc kiến trúc sư (high-level design/executive summary), hoàn toàn thiếu thông tin kỹ thuật chi tiết để đội ngũ delivery triển khai.",
+  "vi": {
+   "q": "Bạn đang chọn mức độ chi tiết cho một hướng dẫn triển khai. Đối tượng đọc là nhóm giao hàng (delivery team) sẽ xây dựng triển khai. Cách soạn nội dung hướng dẫn nào phục vụ họ tốt nhất?",
+   "o": {
+    "A": "Trách nhiệm của các thành phần, hợp đồng giữa các thành phần, sơ đồ tuần tự của các luồng chính, tham số cấu hình kèm giá trị mặc định và runbook vận hành.",
+    "B": "Chỉ trách nhiệm của các thành phần và hợp đồng giao diện, không có sơ đồ tuần tự của các luồng chính, tham số cấu hình kèm mặc định hay runbook hướng dẫn các tác vụ vận hành.",
+    "C": "Tổng quan kiến trúc và sơ đồ tuần tự cho các luồng chính, không có hợp đồng giao diện, bảng tham số cấu hình hay runbook vận hành để nhóm giao hàng tuân theo.",
+    "D": "Tổng quan kiến trúc và danh sách các hạn chế đã biết, không có sơ đồ cấp thành phần, hợp đồng giao diện, tham số cấu hình hay runbook vận hành để hỗ trợ triển khai."
+   }
+  }
+ },
+ {
+  "number": 14,
+  "question": "You are identifying the highest-impact optimization for a deployment whose token cost is dominated by a long, repeated system prompt and a large retrieved context per request. Which optimization most directly targets the dominant cost driver?",
+  "options": {
+   "A": "Increase retrieval depth on every request to maximize recall, worsening the dominant cost driver by adding more retrieved tokens per request rather than reducing them.",
+   "B": "Add additional repeated content to the system prompt to give the model more guidance.",
+   "C": "Move the long, repeated system prompt into a cacheable prefix and trim retrieved context to the spans relevant to each query.",
+   "D": "Switch every request to the heaviest available model to maximize output quality, accepting that higher per-request inference cost compounds rather than addresses the dominant cost driver."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nC. Move the long, repeated system prompt into a cacheable prefix and trim retrieved context to the spans relevant to each query.\n(Chuyển system prompt dài, lặp lại thành một tiền tố có thể lưu vào bộ nhớ đệm (prompt caching) và cắt gọt ngữ cảnh truy xuất chỉ còn lại các đoạn thực sự liên quan đến từng truy vấn.)\nĐúng: Phương án này giải quyết trực tiếp cả hai yếu tố gây tốn chi phí nhất:\nDùng Prompt Caching cho system prompt cố định giúp giảm mạnh chi phí input token cho các phần lặp lại.\nCắt gọt (trim) dữ liệu truy xuất giúp giảm bớt dung lượng context thừa gửi kèm trong mỗi request.\nA. Increase retrieval depth to surface more relevant documents per request.\n(Tăng độ sâu truy xuất để lấy ra nhiều tài liệu liên quan hơn cho mỗi truy vấn.)\nSai: Việc lấy thêm nhiều tài liệu sẽ làm tăng kích thước ngữ cảnh (context size), dẫn đến chi phí token tăng lên thay vì giảm đi.\nB. Add additional repeated content to the system prompt to improve grounding.\n(Thêm nội dung lặp lại vào system prompt để cải thiện tính căn cứ.)\nSai: Thêm nội dung vào system prompt càng làm tăng lượng token và chi phí xử lý.\nD. Switch every request to the heaviest available model for maximum quality.\n(Chuyển tất cả các truy vấn sang mô hình lớn nhất/mạnh nhất hiện có để đạt chất lượng tối đa.)\nSai: Chuyển sang mô hình lớn hơn sẽ làm chi phí token trên mỗi request tăng lên rất nhiều, đi ngược lại mục tiêu tối ưu hóa chi phí.",
+  "vi": {
+   "q": "Bạn đang xác định tối ưu hóa có tác động cao nhất cho một triển khai có chi phí token bị chi phối bởi system prompt dài lặp lại và ngữ cảnh truy xuất lớn ở mỗi yêu cầu. Tối ưu hóa nào nhắm trực tiếp nhất vào yếu tố chi phí chủ đạo?",
+   "o": {
+    "A": "Tăng độ sâu truy xuất ở mọi yêu cầu để tối đa hóa recall, làm trầm trọng thêm yếu tố chi phí chủ đạo bằng cách thêm token truy xuất mỗi yêu cầu thay vì giảm chúng.",
+    "B": "Thêm nội dung lặp lại vào system prompt để cho mô hình thêm hướng dẫn.",
+    "C": "Chuyển system prompt dài, lặp lại vào một tiền tố có thể cache và cắt ngữ cảnh truy xuất xuống các đoạn liên quan đến từng truy vấn.",
+    "D": "Chuyển mọi yêu cầu sang mô hình nặng nhất hiện có để tối đa hóa chất lượng đầu ra, chấp nhận việc chi phí suy luận cao hơn mỗi yêu cầu làm tăng thêm thay vì giải quyết yếu tố chi phí chủ đạo."
+   }
+  }
+ },
+ {
+  "number": 15,
+  "question": "You are defining transparency practices for a customer-facing assistant whose responses are materially shaped by AI. Which transparency practice most directly supports responsible deployment?",
+  "options": {
+   "A": "Misrepresent the AI's role in producing responses in order to make the assistant feel more trustworthy or more human, undermining informed user consent and organizational transparency.",
+   "B": "Refuse to answer any user question about how the responses were produced or whether AI was involved, treating the AI's role as confidential operational information.",
+   "C": "Disclose AI involvement to end users in line with the organization's transparency policy and provide a documented path to reach a human when needed.",
+   "D": "Disclose AI involvement only to internal staff and operators while withholding that information from the end users whose interactions are materially shaped by the AI system."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nC. Disclose AI involvement to end users in line with the organization's transparency policy and provide a documented path to reach a human when needed.\n(Công khai việc sử dụng AI cho người dùng cuối theo chính sách minh bạch của tổ chức và cung cấp một quy trình rõ ràng để kết nối với con người khi cần thiết.)\nĐúng: Triển khai AI có trách nhiệm đòi hỏi người dùng cuối phải được biết họ đang tương tác với AI và luôn có lựa chọn chuyển tiếp sang hỗ trợ từ con người (human-in-the-loop) khi AI không đáp ứng được yêu cầu hoặc khi phát sinh sự cố.\nA. Misrepresent the AI's role to avoid user skepticism about AI-generated content.\n(Bóp méo/giả mạo vai trò của AI để tránh sự hoài nghi của người dùng về nội dung do AI tạo ra.)\nSai: Đây là hành vi lừa dối người dùng, vi phạm nghiêm trọng các nguyên tắc đạo đức và tính minh bạch trong AI.\nB. Refuse to answer any user question about how the responses were produced.\n(Từ chối trả lời bất kỳ câu hỏi nào của người dùng về cách các phản hồi được tạo ra.)\nSai: Việc thiếu giải thích và thiếu giải trình đi ngược lại mục tiêu minh bạch thông tin.\nD. Disclose AI involvement only to internal staff and operators while withholding that information from the end users.\n(Chỉ tiết lộ việc sử dụng AI cho nhân viên nội bộ và người vận hành, đồng thời giấu thông tin đó đối với người dùng cuối.)\nSai: Giấu thông tin với người dùng cuối (end-users) không đáp ứng tiêu chuẩn minh bạch đối với dịch vụ hướng tới khách hàng (customer-facing).",
+  "vi": {
+   "q": "Bạn đang định nghĩa các thực hành minh bạch cho một trợ lý hướng đến khách hàng có phản hồi chịu ảnh hưởng đáng kể của AI. Thực hành minh bạch nào hỗ trợ trực tiếp nhất cho triển khai có trách nhiệm?",
+   "o": {
+    "A": "Trình bày sai vai trò của AI trong việc tạo phản hồi để trợ lý có vẻ đáng tin cậy hoặc giống người hơn, làm suy yếu sự đồng thuận có hiểu biết của người dùng và tính minh bạch của tổ chức.",
+    "B": "Từ chối trả lời mọi câu hỏi của người dùng về cách phản hồi được tạo ra hoặc liệu có AI tham gia hay không, coi vai trò của AI là thông tin vận hành bí mật.",
+    "C": "Công bố sự tham gia của AI cho người dùng cuối theo chính sách minh bạch của tổ chức và cung cấp một đường dẫn được ghi chép để tiếp cận con người khi cần.",
+    "D": "Chỉ công bố sự tham gia của AI cho nhân viên nội bộ và nhà vận hành trong khi giấu thông tin đó với người dùng cuối, những người có tương tác chịu ảnh hưởng đáng kể của hệ thống AI."
+   }
+  }
+ },
+ {
+  "number": 16,
+  "question": "An engineering organization is adopting Claude Code across 200 developers. A team lead proposes that AI-generated pull requests bypass standard code review for changes under 50 lines. Which two Diligence-competency objections should you raise? (Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Removing review eliminates the verification mechanism required for AI-generated output across the workflow.",
+   "B": "Code-review capacity should be expanded to handle every code change submitted across the team.",
+   "C": "The threshold should be increased to 200 lines to capture more changes.",
+   "D": "AI-generated pull requests should be rejected by default across the organization.",
+   "E": "Line count is a poor proxy for the actual risk introduced by a code change."
+  },
+  "domain": "D1",
+  "correct": "A,E",
+  "explanation": "Đáp án đúng: A, E.\nA. Removing review eliminates the verification mechanism required for AI-generated output across the workflow.\n(Việc loại bỏ quy trình review sẽ xóa bỏ cơ chế xác minh cần thiết đối với đầu ra do AI tạo ra trong toàn bộ quy trình làm việc.)\nĐúng: Nguyên tắc cẩn trọng (Diligence) trong việc triển khai AI yêu cầu mọi mã nguồn do AI tạo ra phải được kiểm chứng/xác minh trước khi đưa vào sản xuất. Loại bỏ hoàn toàn bước review đồng nghĩa với việc loại bỏ hàng rào bảo vệ và kiểm soát rủi ro quan trọng này.\nE. Line count is a poor proxy for the actual risk introduced by a code change.\n(Số lượng dòng code là một tiêu chí đại diện kém để đánh giá rủi ro thực sự mà một thay đổi mã nguồn mang lại.)\nĐúng: Một thay đổi chỉ tốn 1–2 dòng code (ví dụ: sửa tham số cấu hình bảo mật, đổi logic phân quyền, hay sửa đường dẫn API) vẫn có thể gây ra sự cố nghiêm trọng hoặc lỗ hổng bảo mật lớn. Do đó, dựa vào số dòng code (< 50 dòng) để bỏ qua review là hoàn toàn không hợp lý.\nB. Code-review capacity should be expanded to handle every code change submitted across the team.\n(Năng lực review code nên được mở rộng để xử lý mọi thay đổi mã nguồn được gửi lên trong toàn đội ngũ.)\nSai: Đây không phải là phản đối mang tính cốt lõi về mặt cẩn trọng đối với đề xuất, mà chỉ là một đề xuất quản lý nguồn lực.\nC. The threshold should be increased to 200 lines to make the bypass policy more useful.\n(Ngưỡng nên được tăng lên 200 dòng để chính sách bỏ qua trở nên hữu ích hơn.)\nSai: Tăng số dòng lên chỉ làm tăng thêm rủi ro và làm trầm trọng hơn vấn đề bỏ qua kiểm duyệt.\nD. AI-generated pull requests should be rejected by default regardless of size.\n(Các pull request do AI tạo ra nên bị từ chối theo mặc định bất kể kích thước.)\nSai: Quan điểm này quá cực đoan và phủ nhận hoàn toàn giá trị của công cụ AI. AI vẫn có thể hỗ trợ lập trình hiệu quả miễn là có quy trình kiểm duyệt (human-in-the-loop) phù hợp.",
+  "vi": {
+   "q": "Một tổ chức kỹ thuật đang áp dụng Claude Code cho 200 lập trình viên. Một trưởng nhóm đề xuất rằng các pull request do AI tạo ra được bỏ qua rà soát code tiêu chuẩn với các thay đổi dưới 50 dòng. Hai phản đối nào theo năng lực Diligence (thẩm định) bạn nên nêu? (Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Bỏ rà soát loại bỏ cơ chế xác minh cần thiết cho đầu ra do AI tạo ra trong toàn bộ quy trình.",
+    "B": "Năng lực rà soát code nên được mở rộng để xử lý mọi thay đổi code được nhóm gửi lên.",
+    "C": "Ngưỡng nên được tăng lên 200 dòng để bao phủ nhiều thay đổi hơn.",
+    "D": "Các pull request do AI tạo ra nên bị từ chối theo mặc định trong toàn tổ chức.",
+    "E": "Số dòng là một chỉ báo kém cho rủi ro thực tế mà một thay đổi code đưa vào."
+   }
+  }
+ },
+ {
+  "number": 17,
+  "question": "You are defining an SLA for a Claude-based assistant. Which SLA definition is most operationally meaningful?",
+  "options": {
+   "A": "A target tied to a stakeholder sentiment measure such as “the team feels satisfied,” which cannot be measured objectively or used to trigger a documented breach response.",
+   "B": "A measurable target with a defined metric, threshold, evaluation window, and consequence for breach—for example, 'p95 per-request latency under 800 ms over a 28-day window.'",
+   "C": "A qualitative commitment such as “the system will be fast and reliable,” which names no metric, threshold, or evaluation window.",
+   "D": "A target that names the metric and threshold but omits the evaluation window and breach consequence, leaving compliance periods and remediation triggers undefined."
+  },
+  "domain": "D1",
+  "correct": "B",
+  "explanation": "Đáp án đúng: B.\nB. A measurable target with a defined metric, threshold, evaluation window, and consequence for breach—for example, 'p95 per-request latency under 800 ms over a 28-day window.'\n(Một mục tiêu có thể đo lường được với chỉ số, ngưỡng, cửa sổ đánh giá và hậu quả vi phạm được xác định rõ ràng—ví dụ: 'độ trễ p95 cho mỗi yêu cầu dưới 800 ms trong khoảng thời gian 28 ngày'.)\nĐúng: Một SLA (Service Level Agreement) có ý nghĩa về mặt vận hành phải đáp ứng đầy đủ 4 yếu tố cấu thành bắt buộc: chỉ số đo lường (metric), ngưỡng định lượng (threshold), khung thời gian đánh giá (evaluation window) và chế tài/hậu quả khi vi phạm (consequence for breach).\nA. A target tied to a stakeholder sentiment measure with no defined threshold or evaluation window.\n(Một mục tiêu gắn liền với cảm nhận của các bên liên quan mà không có ngưỡng hoặc cửa sổ đánh giá được xác định.)\nSai: Cảm nhận là định tính, thiếu các chỉ số kỹ thuật và cửa sổ thời gian cụ thể nên không thể theo dõi hay đo lường chính xác.\nC. A qualitative commitment such as 'the system will be fast and reliable,' without measurable criteria.\n(Một cam kết định tính như 'hệ thống sẽ nhanh và đáng tin cậy,' mà không có tiêu chí đo lường.)\nSai: Đây chỉ là một tuyên bố nguyện vọng (slogan), không có giá trị kỹ thuật hay pháp lý đối với một SLA.\nD. A target that names the metric and threshold but omits the evaluation window and breach consequence.\n(Một mục tiêu gọi tên chỉ số và ngưỡng nhưng bỏ qua cửa sổ đánh giá và hậu quả vi phạm.)\nSai: Thiếu khung thời gian (ví dụ: tính theo ngày hay theo tháng) và chế tài xử lý thì không đủ điều kiện để thực thi và giám sát vận hành thực tế.",
+  "vi": {
+   "q": "Bạn đang định nghĩa SLA cho một trợ lý dựa trên Claude. Định nghĩa SLA nào có ý nghĩa vận hành nhất?",
+   "o": {
+    "A": "Một mục tiêu gắn với thước đo cảm nhận của stakeholder như \"nhóm cảm thấy hài lòng\", không thể đo lường khách quan hay dùng để kích hoạt phản ứng khi vi phạm đã được ghi chép.",
+    "B": "Một mục tiêu đo lường được với chỉ số, ngưỡng, cửa sổ đánh giá và hệ quả khi vi phạm được định nghĩa — ví dụ, 'độ trễ p95 mỗi yêu cầu dưới 800 ms trong cửa sổ 28 ngày.'",
+    "C": "Một cam kết định tính như \"hệ thống sẽ nhanh và đáng tin cậy\", không nêu chỉ số, ngưỡng hay cửa sổ đánh giá.",
+    "D": "Một mục tiêu nêu chỉ số và ngưỡng nhưng bỏ qua cửa sổ đánh giá và hệ quả khi vi phạm, để chu kỳ tuân thủ và điều kiện kích hoạt khắc phục không được định nghĩa."
+   }
+  }
+ },
+ {
+  "number": 18,
+  "question": "A Claude architect is designing a HIPAA-compliant pipeline that processes patient records. Which two design decisions directly support HIPAA compliance requirements? (Select two.)",
+  "options": {
+   "A": "Setting max_tokens to a low value to minimize the volume of text generated per request.",
+   "B": "Selecting the highest-capability Claude model to maximize diagnostic accuracy.",
+   "C": "Enforcing role-based access controls so that PHI is retrievable only by authorized personnel.",
+   "D": "Ensuring patient data is never included in training feedback loops sent to the model provider without a BAA in place.",
+   "E": "Using streaming responses to reduce perceived latency for clinical users."
+  },
+  "domain": "D1",
+  "correct": "C,D",
+  "explanation": "Đáp án đúng: C, D.\nC. Enforcing role-based access controls so that PHI is retrievable only by authorized personnel.\n(Thực thi kiểm soát truy cập dựa trên vai trò (RBAC) để thông tin sức khỏe cá nhân (PHI) chỉ có thể được truy xuất bởi nhân sự được cấp phép.)\nĐúng: Quy định bảo mật HIPAA (HIPAA Security Rule) bắt buộc phải có các biện pháp kiểm soát truy cập kỹ thuật (Access Control) để đảm bảo chỉ những người có thẩm quyền mới được xem hoặc xử lý thông tin sức khỏe được bảo vệ (PHI).\nD. Ensuring patient data is never included in training feedback loops sent to the model provider without a BAA in place.\n(Đảm bảo dữ liệu bệnh nhân không bao giờ bị đưa vào các vòng phản hồi huấn luyện (training feedback loops) gửi cho nhà cung cấp mô hình khi chưa có Thỏa thuận đối tác kinh doanh (BAA).)\nĐúng: Theo luật HIPAA, việc chia sẻ PHI với bên thứ ba (như nhà cung cấp AI) bắt buộc phải có một Thỏa thuận BAA (Business Associate Agreement) được ký kết legal để đảm bảo trách nhiệm bảo mật dữ liệu và ngăn chặn việc dùng dữ liệu đó để huấn luyện mô hình.\nA. Setting max_tokens to a low value to reduce the length of generated summaries.\n(Đặt max_tokens ở giá trị thấp để giảm độ dài của bản tóm tắt được tạo ra.)\nSai: Đây là kĩ thuật giới hạn độ dài đầu ra (output truncation) để tối ưu chi phí/hiệu năng, không có giá trị pháp lý hay bảo mật trong việc tuân thủ quy định HIPAA.\nB. Selecting the highest-capability Claude model to maximize summary quality.\n(Lựa chọn mô hình Claude có năng lực cao nhất để tối đa hóa chất lượng tóm tắt.)\nSai: Chọn mô hình mạnh hơn giúp cải thiện độ chính xác/chất lượng phản hồi, không liên quan đến việc đáp ứng các tiêu chuẩn an toàn thông tin của HIPAA.\nE. Using streaming responses to reduce perceived latency for clinical users.\n(Sử dụng phản hồi dạng truyền dòng (streaming) để giảm độ trễ cảm nhận cho người dùng lâm sàng.)\nSai: Đây là tối ưu hóa trải nghiệm người dùng (UX/latency), không phải tiêu chuẩn pháp lý hay bảo mật tuân thủ HIPAA.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude đang thiết kế một pipeline tuân thủ HIPAA xử lý hồ sơ bệnh nhân. Hai quyết định thiết kế nào hỗ trợ trực tiếp các yêu cầu tuân thủ HIPAA? (Chọn hai.)",
+   "o": {
+    "A": "Đặt max_tokens ở giá trị thấp để giảm thiểu lượng văn bản sinh ra mỗi yêu cầu.",
+    "B": "Chọn mô hình Claude có năng lực cao nhất để tối đa hóa độ chính xác chẩn đoán.",
+    "C": "Thực thi kiểm soát truy cập theo vai trò để PHI chỉ truy xuất được bởi nhân sự được phép.",
+    "D": "Đảm bảo dữ liệu bệnh nhân không bao giờ nằm trong các vòng phản hồi huấn luyện gửi cho nhà cung cấp mô hình khi chưa có BAA.",
+    "E": "Dùng phản hồi streaming để giảm độ trễ cảm nhận cho người dùng lâm sàng."
+   }
+  }
+ },
+ {
+  "number": 19,
+  "question": "You are designing a human-in-the-loop validation workflow for a new Claude-based deployment and must complete the design steps before piloting the workflow with a representative subset of traffic. Which two steps must be completed BEFORE piloting the workflow with a representative subset of traffic?\n(Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Define the sampling strategy and the escalation criteria at each oversight point in the pipeline.",
+   "B": "Iterate the workflow design based on observed pilot findings before broader rollout to production.",
+   "C": "Onboard the reviewer pool with role-specific training on the check criteria and escalation procedures.",
+   "D": "Document the workflow with check criteria, escalation paths, and service-level agreements (SLAs) for each step.",
+   "E": "Identify the decision points in the pipeline that require human oversight by impact and reversibility."
+  },
+  "domain": "D1",
+  "correct": "A,E",
+  "explanation": "Đáp án đúng: A, E.\nA. Define the sampling strategy and the escalation criteria at each oversight point in the pipeline.\n(Xác định chiến lược lấy mẫu và các tiêu chí leo thang tại mỗi điểm giám sát trong đường ống xử lý.)\nĐúng: Để bắt đầu chạy thử nghiệm (pilot), bạn phải biết chính xác sẽ chọn dữ liệu nào để gửi cho con người duyệt (sampling strategy) và điều kiện nào sẽ kích hoạt việc chuyển giao xử lý (escalation criteria). Thiếu hai tiêu chí này thì quy trình thử nghiệm không thể vận hành được.\nE. Identify the decision points in the pipeline that require human oversight by impact and reversibility.\n(Xác định các điểm ra quyết định trong đường ống xử lý cần có sự giám sát của con người dựa trên mức độ ảnh hưởng và khả năng đảo ngược.)\nĐúng: Đây là bước kiến trúc ban đầu quan trọng nhất: phân tích các điểm rủi ro trong hệ thống dựa trên tác động (impact) và khả năng sửa chữa/đảo ngược (reversibility) để biết vị trí nào bắt buộc phải gắn con người vào kiểm duyệt trước khi chạy thử.\nB. Iterate the workflow design based on observed pilot findings.\n(Lặp lại việc cải tiến thiết kế quy trình dựa trên các phát hiện quan sát được từ đợt thử nghiệm.)\nSai: Bước này diễn ra trong hoặc SAU quá trình thử nghiệm (pilot), không phải là bước chuẩn bị trước khi thử nghiệm.\nC. Onboard the reviewer pool with role-specific training before any traffic is routed.\n(Đào tạo đội ngũ người kiểm duyệt theo từng vai trò cụ thể trước khi điều hướng bất kỳ lưu lượng truy cập nào.)\nSai: Việc đào tạo đội ngũ là bước chuẩn bị triển khai thực tế (operational onboarding), không phải là một bước thuộc giai đoạn \"thiết kế quy trình\" (design steps) cốt lõi trước khi pilot.\nD. Document the workflow with check criteria and publish it to the team wiki.\n(Tạo tài liệu quy trình cùng các tiêu chí kiểm tra và xuất bản lên wiki của đội ngũ.)\nSai: Tài liệu hóa đầy đủ thường được hoàn thiện và cập nhật sau khi quy trình đã được thử nghiệm, tinh chỉnh và chốt phương án chính thức.",
+  "vi": {
+   "q": "Bạn đang thiết kế một workflow xác thực có con người trong vòng lặp (human-in-the-loop) cho một triển khai dựa trên Claude mới và phải hoàn thành các bước thiết kế trước khi chạy thử (pilot) workflow với một tập con lưu lượng đại diện. Hai bước nào phải hoàn thành TRƯỚC KHI chạy thử workflow với một tập con lưu lượng đại diện?\n(Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Xác định chiến lược lấy mẫu và tiêu chí leo thang tại mỗi điểm giám sát trong pipeline.",
+    "B": "Lặp lại thiết kế workflow dựa trên các phát hiện quan sát được từ pilot trước khi triển khai rộng ra production.",
+    "C": "Onboard nhóm người rà soát với đào tạo theo vai trò về tiêu chí kiểm tra và quy trình leo thang.",
+    "D": "Lập tài liệu workflow với tiêu chí kiểm tra, đường leo thang và thỏa thuận mức dịch vụ (SLA) cho mỗi bước.",
+    "E": "Xác định các điểm quyết định trong pipeline cần sự giám sát của con người theo mức tác động và khả năng đảo ngược."
+   }
+  }
+ },
+ {
+  "number": 20,
+  "question": "You are compiling team-setup practices for a Claude Code rollout across an engineering organization. Which two practices belong on the list? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Use project scope for team-shared Model Context Protocol (MCP) servers and permission rules under version control.",
+   "B": "Apply managed configuration centrally for security-critical settings that must not be overridden by individual engineers.",
+   "C": "Use local scope for security-critical permission rules so each engineer can adapt them to ongoing work.",
+   "D": "Use user scope for team-shared MCP servers so every engineer on the team has consistent access.",
+   "E": "Use project scope for personal editor preferences so the preferences apply consistently within the project."
+  },
+  "domain": "D1",
+  "correct": "A,B",
+  "explanation": "Đáp án đúng: A, B.\nA. Use project scope for team-shared Model Context Protocol (MCP) servers and permission rules under version control.\n(Sử dụng phạm vi dự án (project scope) cho các MCP server dùng chung trong team và các quy tắc phân quyền được lưu trữ trong hệ thống quản lý phiên bản - VCS.)\nĐúng: Phạm vi dự án (Project scope) được lưu trực tiếp vào tệp cấu hình của dự án (ví dụ: .claudecode/ hoặc các tệp cấu hình repo) và được commit vào VCS để tất cả các thành viên trong team khi clone repo về đều có chung các MCP server và quy tắc quyền giống nhau.\nB. Apply managed configuration centrally for security-critical settings that must not be overridden by individual engineers.\n(Áp dụng cấu hình quản trị trung tâm (managed configuration) cho các thiết lập quan trọng về bảo mật để đảm bảo kỹ sư cá nhân không thể ghi đè.)\nĐúng: Đối với các chính sách bảo mật bắt buộc toàn công ty (security policy), hệ thống cấu hình quản trị trung tâm (Managed/Organization configuration) được dùng để khóa các thiết lập, ngăn lập trình viên tự ý thay đổi hoặc vượt qua quy định an toàn.\nC. Use local scope for security-critical permission rules so each engineer can customize them.\n(Sử dụng phạm vi cục bộ (local scope) cho các quy tắc phân quyền quan trọng về bảo mật để mỗi kỹ sư có thể tự tùy chỉnh.)\nSai: Các quy tắc bảo mật quan trọng tuyệt đối không được để ở local scope cho cá nhân tự chỉnh sửa, vì sẽ gây ra lỗ hổng bảo mật và sự không nhất quán giữa các máy lập trình viên.\nD. Use user scope for team-shared MCP servers so the definitions are available everywhere.\n(Sử dụng phạm vi người dùng (user scope) cho các MCP server dùng chung trong team để các định nghĩa có sẵn ở mọi nơi.)\nSai: User scope chỉ áp dụng cho cá nhân người dùng đó trên máy họ. Nếu cấu hình MCP server dùng chung ở user scope thì các thành viên khác trong team sẽ không nhận được cấu hình này.\nE. Use project scope for personal editor preferences so the preferences apply consistently within the project.\n(Sử dụng phạm vi dự án (project scope) cho các tùy chọn trình biên soạn cá nhân để áp dụng nhất quán trong dự án.)\nSai: Các sở thích giao diện/trình biên soạn cá nhân (personal editor preferences) thuộc về User scope, không nên đưa vào Project scope vì mỗi lập trình viên có thói quen và giao diện làm việc khác nhau.",
+  "vi": {
+   "q": "Bạn đang tổng hợp các thực hành thiết lập nhóm cho đợt triển khai Claude Code trong một tổ chức kỹ thuật. Hai thực hành nào thuộc danh sách? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Dùng phạm vi project cho các MCP server dùng chung của nhóm và các quy tắc quyền được đặt dưới quản lý phiên bản.",
+    "B": "Áp dụng cấu hình managed tập trung cho các thiết lập quan trọng về bảo mật không được kỹ sư cá nhân ghi đè.",
+    "C": "Dùng phạm vi local cho các quy tắc quyền quan trọng về bảo mật để mỗi kỹ sư tự điều chỉnh theo công việc đang làm.",
+    "D": "Dùng phạm vi user cho các MCP server dùng chung của nhóm để mọi kỹ sư trong nhóm có quyền truy cập nhất quán.",
+    "E": "Dùng phạm vi project cho tùy chọn trình soạn thảo cá nhân để các tùy chọn áp dụng nhất quán trong project."
+   }
+  }
+ },
+ {
+  "number": 21,
+  "question": "You are reviewing a customer-support agent's configuration. Each candidate tool falls into one of four categories:\n(1) required to complete defined tasks,\n(2) frequently used and reduces handoffs,\n(3) occasionally useful for unrelated work,\n(4) speculative future utility.\nWhich categories should typically remain in the agent configuration?",
+  "options": {
+   "A": "Only category 3, because occasionally useful tools for unrelated work provide broader coverage and should take priority over tools required for the agent's defined tasks.",
+   "B": "Only category 4, because speculative future-utility tools provide the most flexibility and should be configured even when no defined task currently requires them.",
+   "C": "Categories 1 and 2 only, because they map to defined tasks and the agent's regular hand-offs.",
+   "D": "All four categories, because broader tool access is categorically better for agent performance regardless of whether the tools map to defined tasks or regular hand-offs."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “Only category 3, because occasional utility is the threshold for inclusion.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Only category 4, because speculative tools prepare the agent for future needs.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “Categories 1 and 2 only, because they map to defined tasks and the agent's regular hand-offs.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “All four categories, to ensure the agent has maximum flexibility.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
+  "vi": {
+   "q": "Bạn đang rà soát cấu hình của một agent hỗ trợ khách hàng. Mỗi công cụ ứng viên thuộc một trong bốn nhóm:\n(1) cần thiết để hoàn thành các tác vụ được định nghĩa,\n(2) được dùng thường xuyên và giảm số lần chuyển giao,\n(3) thỉnh thoảng hữu ích cho công việc không liên quan,\n(4) tiện ích tương lai mang tính suy đoán.\nCác nhóm nào thường nên được giữ lại trong cấu hình agent?",
+   "o": {
+    "A": "Chỉ nhóm 3, vì các công cụ thỉnh thoảng hữu ích cho công việc không liên quan cung cấp phạm vi bao phủ rộng hơn và nên được ưu tiên hơn các công cụ cần cho tác vụ được định nghĩa của agent.",
+    "B": "Chỉ nhóm 4, vì các công cụ tiện ích tương lai mang tính suy đoán mang lại nhiều linh hoạt nhất và nên được cấu hình ngay cả khi chưa có tác vụ được định nghĩa nào cần chúng.",
+    "C": "Chỉ nhóm 1 và 2, vì chúng ánh xạ tới các tác vụ được định nghĩa và các lần chuyển giao thường xuyên của agent.",
+    "D": "Cả bốn nhóm, vì quyền truy cập công cụ rộng hơn luôn tốt hơn cho hiệu năng agent bất kể công cụ có ánh xạ tới tác vụ được định nghĩa hay các lần chuyển giao thường xuyên hay không."
+   }
+  }
+ },
+ {
+  "number": 22,
+  "question": "You are documenting an architectural decision to support future audit and onboarding. Which artifact is the strongest fit?",
+  "options": {
+   "A": "A slide deck in a presentation folder with no accompanying written rationale.",
+   "B": "A code comment in a single file that contains an opinion of one engineer.",
+   "C": "An Architecture Decision Record that states the context, the decision, the alternatives considered, the consequences, and the date and authors.",
+   "D": "A short verbal note shared during a hallway conversation with no written record."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “A slide deck in a presentation folder with no accompanying written rationale.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “A code comment in a single file that contains an opinion of one engineer.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “An Architecture Decision Record that states the context, the decision, the alternatives considered, the consequences, and the date and authors.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “A short verbal note shared during a hallway conversation with no written record.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
+  "vi": {
+   "q": "Bạn đang ghi lại một quyết định kiến trúc để hỗ trợ kiểm toán và onboarding trong tương lai. Sản phẩm (artifact) nào phù hợp nhất?",
+   "o": {
+    "A": "Một bộ slide trong thư mục thuyết trình không có lý do viết đi kèm.",
+    "B": "Một comment code trong một file đơn lẻ chứa ý kiến của một kỹ sư.",
+    "C": "Một Architecture Decision Record (ADR) nêu bối cảnh, quyết định, các phương án đã cân nhắc, hệ quả, ngày tháng và tác giả.",
+    "D": "Một ghi chú miệng ngắn được chia sẻ trong cuộc trò chuyện ngoài hành lang, không có bản ghi nào."
+   }
+  }
+ },
+ {
+  "number": 23,
+  "question": "During an architectural review, the security team identifies a risk that adversarial content injected into retrieved documents could manipulate the model's behavior. Which mitigation most directly addresses this threat?",
+  "options": {
+   "A": "Treat all retrieved content as untrusted input and apply input classifiers with output validation.",
+   "B": "Require citations for each claim and constrain responses to source-supported content.",
+   "C": "Restrict outbound tool calls to an approved destination allow-list.",
+   "D": "Score outputs against a stable adversarial evaluation set on each model-version change."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nA — Đúng: Phương án “Treat all retrieved content as untrusted input and apply input classifiers with output validation.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Require citations for each claim and constrain responses to source-supported content.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Restrict outbound tool calls to an approved destination allow-list.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Score outputs against a stable adversarial evaluation set on each model-version change.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
+  "vi": {
+   "q": "Trong một buổi rà soát kiến trúc, nhóm bảo mật xác định một rủi ro rằng nội dung đối kháng được chèn vào các tài liệu truy xuất có thể thao túng hành vi của mô hình. Biện pháp giảm thiểu nào giải quyết trực tiếp nhất mối đe dọa này?",
+   "o": {
+    "A": "Coi mọi nội dung truy xuất là đầu vào không đáng tin và áp dụng bộ phân loại đầu vào cùng với xác thực đầu ra.",
+    "B": "Yêu cầu trích dẫn cho mỗi khẳng định và ràng buộc phản hồi vào nội dung được nguồn hỗ trợ.",
+    "C": "Hạn chế các lệnh gọi công cụ đi ra vào một allow-list các điểm đến đã được phê duyệt.",
+    "D": "Chấm điểm các đầu ra trên một bộ đánh giá đối kháng ổn định ở mỗi lần thay đổi phiên bản mô hình."
+   }
+  }
+ },
+ {
+  "number": 24,
+  "question": "You are evaluating an evaluation set used to score a Claude-based hiring-support tool. The set is drawn from one geographic region and one tenure band. Which response is most appropriate?",
+  "options": {
+   "A": "Discard all quantitative evaluation and replace it with qualitative impressions collected from a small, convenience-selected group that may not represent the tool's full user population.",
+   "B": "Expand the evaluation set to cover the geographic regions and tenure bands the tool will serve, and rescore the system on the expanded set before broader release.",
+   "C": "Reduce the evaluation set further to a single demographic subgroup to simplify score interpretation, narrowing coverage rather than expanding it to match the intended user population.",
+   "D": "Continue using the narrow evaluation set drawn from one region and one tenure band because the existing benchmark scores are already high on that subset."
+  },
+  "domain": "D1",
+  "correct": "B",
+  "explanation": "Đáp án đúng: B.\nA — Sai: Không chọn “Discard all quantitative evaluation and rely on qualitative expert judgment instead.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nB — Đúng: Phương án “Expand the evaluation set to cover the geographic regions and tenure bands the tool will serve, and rescore the system on the expanded set before broader release.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nC — Sai: Không chọn “Reduce the evaluation set further to focus on the most representative cases.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Continue using the narrow evaluation set because the model generalizes across regions and tenure bands.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
+  "vi": {
+   "q": "Bạn đang đánh giá một bộ đánh giá (evaluation set) dùng để chấm điểm một công cụ hỗ trợ tuyển dụng dựa trên Claude. Bộ này được lấy từ một khu vực địa lý và một nhóm thâm niên. Phản hồi nào phù hợp nhất?",
+   "o": {
+    "A": "Bỏ toàn bộ đánh giá định lượng và thay bằng các ấn tượng định tính thu thập từ một nhóm nhỏ chọn thuận tiện có thể không đại diện cho toàn bộ tập người dùng của công cụ.",
+    "B": "Mở rộng bộ đánh giá để bao phủ các khu vực địa lý và nhóm thâm niên mà công cụ sẽ phục vụ, và chấm lại hệ thống trên bộ đã mở rộng trước khi phát hành rộng hơn.",
+    "C": "Thu hẹp thêm bộ đánh giá xuống một nhóm nhân khẩu duy nhất để đơn giản hóa việc diễn giải điểm, thu hẹp thay vì mở rộng phạm vi bao phủ cho khớp với tập người dùng dự kiến.",
+    "D": "Tiếp tục dùng bộ đánh giá hẹp lấy từ một khu vực và một nhóm thâm niên vì điểm benchmark hiện có đã cao trên tập con đó."
+   }
+  }
+ },
+ {
+  "number": 25,
+  "question": "You must present an architectural recommendation to deploy a Claude-based contract review assistant to a steering committee that includes the CFO, the general counsel, and the CIO. Each stakeholder cares about different aspects of the decision. How should you structure the recommendation document?",
+  "options": {
+   "A": "Lead with the technical architecture diagram and the full component list before any other section.",
+   "B": "Lead with detailed cost projections across the full multi-year horizon before the rationale section.",
+   "C": "Present the same dense narrative throughout with no stakeholder differentiation in any section.",
+   "D": "Lead with the architectural decision, then address each stakeholder's primary concerns directly."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D.\nTại sao D đúng: Khi trình bày đề xuất cho cấp lãnh đạo (C-suite), phương pháp hiệu quả nhất là nêu ngay quyết định/khuyến nghị cốt lõi ở phần tóm tắt (Executive Summary). Sau đó, tài liệu cần đi vào chi tiết giải quyết trực tiếp các mối quan tâm trọng tâm của từng stakeholder:\nCFO: Chi phí, ROI, mô hình thanh toán token/API.\nGeneral Counsel: Bảo mật dữ liệu, quyền riêng tư, tuân thủ pháp lý và độ chính xác của hợp đồng.\nCIO: Bán hạ tầng, tích hợp hệ thống, khả năng mở rộng (scalability) và tính bảo mật kỹ thuật.\nTại sao các đáp án khác sai:\nA & B: Chỉ tập trung thiên vị mối quan tâm của một người (CIO hoặc CFO) và đẩy phần của những người khác xuống cuối, khiến tài liệu thiếu cân bằng.\nC: Bị thiếu tính cá nhân hóa và gây khó theo dõi cho người đọc.",
+  "vi": {
+   "q": "Bạn phải trình bày một khuyến nghị kiến trúc để triển khai một trợ lý rà soát hợp đồng dựa trên Claude cho một ủy ban chỉ đạo gồm CFO, tổng cố vấn pháp lý (general counsel) và CIO. Mỗi stakeholder quan tâm đến những khía cạnh khác nhau của quyết định. Bạn nên cấu trúc tài liệu khuyến nghị như thế nào?",
+   "o": {
+    "A": "Mở đầu bằng sơ đồ kiến trúc kỹ thuật và danh sách thành phần đầy đủ trước bất kỳ phần nào khác.",
+    "B": "Mở đầu bằng dự báo chi phí chi tiết cho toàn bộ chân trời nhiều năm trước phần cơ sở lý do.",
+    "C": "Trình bày cùng một mạch kể dày đặc xuyên suốt, không phân biệt stakeholder ở bất kỳ phần nào.",
+    "D": "Mở đầu bằng quyết định kiến trúc, sau đó giải quyết trực tiếp các mối quan tâm chính của từng stakeholder."
+   }
+  }
+ },
+ {
+  "number": 26,
+  "question": "You are compiling a diagnostic toolkit for Claude Code operational issues. Which two diagnostic actions belong in the toolkit? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Increase the model sampling temperature so that intermittent issues surface more frequently for analysis.",
+   "B": "File a support ticket with vendor support before any local reproduction or evidence collection.",
+   "C": "Reproduce the issue with a minimal reproduction case that isolates one variable at a time.",
+   "D": "Roll back to the previous Claude Code version immediately to confirm whether the issue is version specific.",
+   "E": "List the configured Model Context Protocol (MCP) servers and inspect server status to identify connection failures."
+  },
+  "domain": "D1",
+  "correct": "C,E",
+  "explanation": "Đáp án đúng: C, E.\nGiải thích:\nTại sao C đúng: Phương pháp chuẩn để chẩn đoán lỗi kỹ thuật là tạo một trường hợp kiểm thử tối giản (minimal reproduction case) và cô lập từng biến số. Điều này giúp xác định chính xác nguyên nhân gây lỗi xuất phát từ đâu.\nTại sao E đúng: Claude Code phụ thuộc nhiều vào các máy chủ MCP để mở rộng tính năng và kết nối dữ liệu. Việc liệt kê và kiểm tra trạng thái của các MCP server giúp phát hiện nhanh các sự cố mất kết nối hoặc cấu hình sai.\nTại sao các đáp án khác sai:\nA: Tăng temperature làm tăng tính ngẫu nhiên (chủ quan/sáng tạo) của mô hình, gây khó khăn hơn cho việc chẩn đoán lỗi kỹ thuật vốn cần tính ổn định.\nB: Báo lỗi cho nhà cung cấp trước khi tự kiểm tra/tái hiện lỗi cục bộ là quy trình không tối ưu.\nD: Roll back ngay lập tức mà không tìm nguyên nhân gốc rễ sẽ làm gián đoạn việc khắc phục triệt để sự cố.",
+  "vi": {
+   "q": "Bạn đang tổng hợp một bộ công cụ chẩn đoán cho các sự cố vận hành Claude Code. Hai hành động chẩn đoán nào thuộc bộ công cụ? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Tăng sampling temperature của mô hình để các sự cố không thường xuyên xuất hiện thường hơn cho việc phân tích.",
+    "B": "Gửi ticket hỗ trợ cho nhà cung cấp trước khi có bất kỳ việc tái hiện cục bộ hay thu thập bằng chứng nào.",
+    "C": "Tái hiện sự cố bằng một trường hợp tái hiện tối thiểu, cô lập từng biến một.",
+    "D": "Rollback ngay về phiên bản Claude Code trước đó để xác nhận sự cố có phụ thuộc phiên bản hay không.",
+    "E": "Liệt kê các MCP server đã cấu hình và kiểm tra trạng thái server để xác định các lỗi kết nối."
+   }
+  }
+ },
+ {
+  "number": 27,
+  "question": "A Claude Architect is reviewing a post-deployment performance report for an AI-assisted legal-document summarization system. The report includes these observations:\nAverage summarization time decreased from 47 minutes to 6 minutes per document.\nAssociates spend less time on summaries, but overall billable output has not measurably changed.\nInfrastructure costs increased by 22% because redundant retry logic generated additional API calls.\nSome summaries require attorney correction, adding an average of 8 minutes of review per document.\nWhich analysis correctly attributes each observation to the appropriate business-value pillar?",
+  "options": {
+   "A": "Observations 1 and 2 both indicate efficiency gains; Observation 3 is a solution-cost issue; Observation 4 is a performance-SLA issue.",
+   "B": "Observation 1 is a transformation outcome; Observation 2 is an efficiency gain; Observation 3 is a performance-SLA degradation; Observation 4 is a solution-cost issue.",
+   "C": "Observations 1 and 4 together indicate a net performance-SLA improvement; Observation 2 is a transformation gap; Observation 3 is a productivity drain from over-engineering.",
+   "D": "Observation 1 indicates an efficiency gain; Observation 2 shows that productivity has not yet been realized; Observation 3 is a solution-cost issue; Observation 4 is an efficiency loss that partially offsets Observation 1."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D.\nA — Sai: Không chọn “Observations 1 and 2 both indicate efficiency gains from reduced manual effort.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Observation 1 is a transformation outcome; Observation 2 is an efficiency gain.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Observations 1 and 4 together indicate a net performance-SLA improvement.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “Observation 1 indicates an efficiency gain; Observation 2 shows that productivity has not yet been realized; Observation 3 is a solution-cost issue; Observation 4 is an efficiency loss that partially offsets Observation 1.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
+  "vi": {
+   "q": "Một Claude Architect đang rà soát báo cáo hiệu năng sau triển khai của một hệ thống tóm tắt tài liệu pháp lý có AI hỗ trợ. Báo cáo gồm các quan sát sau:\n1. Thời gian tóm tắt trung bình giảm từ 47 phút xuống 6 phút mỗi tài liệu.\n2. Các luật sư cộng sự (associate) dành ít thời gian hơn cho bản tóm tắt, nhưng đầu ra tính phí tổng thể không thay đổi đáng kể.\n3. Chi phí hạ tầng tăng 22% vì logic retry dư thừa tạo thêm các lệnh gọi API.\n4. Một số bản tóm tắt cần luật sư chỉnh sửa, thêm trung bình 8 phút rà soát mỗi tài liệu.\nPhân tích nào gán đúng từng quan sát cho trụ cột giá trị kinh doanh phù hợp?",
+   "o": {
+    "A": "Quan sát 1 và 2 đều chỉ ra lợi ích hiệu quả (efficiency); Quan sát 3 là vấn đề chi phí giải pháp; Quan sát 4 là vấn đề SLA hiệu năng.",
+    "B": "Quan sát 1 là kết quả chuyển đổi (transformation); Quan sát 2 là lợi ích hiệu quả; Quan sát 3 là suy giảm SLA hiệu năng; Quan sát 4 là vấn đề chi phí giải pháp.",
+    "C": "Quan sát 1 và 4 cùng chỉ ra cải thiện ròng về SLA hiệu năng; Quan sát 2 là khoảng trống chuyển đổi; Quan sát 3 là sự hao hụt năng suất do thiết kế quá mức (over-engineering).",
+    "D": "Quan sát 1 chỉ ra lợi ích hiệu quả; Quan sát 2 cho thấy năng suất (productivity) chưa được hiện thực hóa; Quan sát 3 là vấn đề chi phí giải pháp; Quan sát 4 là tổn thất hiệu quả bù trừ một phần Quan sát 1."
+   }
+  }
+ },
+ {
+  "number": 28,
+  "question": "You are supporting an engineer whose newly added MCP server does not appear in their Claude Code session. Which diagnostic step should be tried first?",
+  "options": {
+   "A": "Disable every MCP server in the configuration to isolate the issue, removing all tool access rather than confirming whether the new server is registered.",
+   "B": "Switch the team to a different Claude product family unrelated to the existing workflow, abandoning the current configuration rather than diagnosing the registration issue.",
+   "C": "Verify the MCP server is registered using the listing command, then reconnect the session if needed, since configuration changes typically require a restart to take effect.",
+   "D": "Reinstall the developer's operating system from scratch, discarding all local configuration and tool state before attempting any targeted diagnostic steps."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nGiải thích:\nTại sao C đúng: Kiểm tra xem máy chủ MCP đã được ghi nhận trong danh sách chưa (ví dụ: dùng lệnh /mcp hoặc lệnh liệt kê cấu hình) và khởi động lại/kết nối lại phiên làm việc (reconnect) là bước chẩn đoán nhẹ nhàng, trực tiếp và chính xác nhất. Hầu hết các ứng dụng CLI/IDE cần khởi động lại phiên làm việc để nhận cấu hình MCP mới.\nTại sao các đáp án khác sai:\nA: Tắt toàn bộ MCP server rồi bật lại từng cái là bước tốn thời gian và quá mức cần thiết đối với trường hợp mới thêm 1 server.\nB: Đổi dòng sản phẩm không giải quyết được vấn đề cấu hình máy chủ MCP cục bộ.\nD: Cài đặt lại hệ điều hành là hành động cực đoan, không phù hợp cho một lỗi cấu hình phần mềm đơn giản.",
+  "vi": {
+   "q": "Bạn đang hỗ trợ một kỹ sư có MCP server mới thêm không xuất hiện trong phiên Claude Code của họ. Bước chẩn đoán nào nên thử trước tiên?",
+   "o": {
+    "A": "Vô hiệu hóa mọi MCP server trong cấu hình để cô lập vấn đề, loại bỏ toàn bộ quyền truy cập công cụ thay vì xác nhận server mới đã được đăng ký hay chưa.",
+    "B": "Chuyển nhóm sang một dòng sản phẩm Claude khác không liên quan đến quy trình hiện tại, từ bỏ cấu hình hiện có thay vì chẩn đoán vấn đề đăng ký.",
+    "C": "Xác minh MCP server đã được đăng ký bằng lệnh liệt kê, rồi kết nối lại phiên nếu cần, vì các thay đổi cấu hình thường cần khởi động lại mới có hiệu lực.",
+    "D": "Cài lại hệ điều hành của lập trình viên từ đầu, bỏ toàn bộ cấu hình cục bộ và trạng thái công cụ trước khi thử bất kỳ bước chẩn đoán có mục tiêu nào."
+   }
+  }
+ },
+ {
+  "number": 29,
+  "question": "You are a solution architect designing a Claude-based assistant with access to 60 internal tools across multiple business domains. Loading every tool definition on every request increases token usage and time to first response. Which design pattern best addresses this issue without sacrificing capability breadth?",
+  "options": {
+   "A": "Apply progressive tool discovery so a curated initial subset is exposed and additional tools are loaded on demand based on the task.",
+   "B": "Use a separate model call to summarize all 60 tool definitions before each user turn.",
+   "C": "Increase the maximum context length and load all 60 tool definitions on every request, accepting the higher token cost and latency as necessary for full capability.",
+   "D": "Hard-code a fixed set of five tools per request to reduce token usage, regardless of whether those tools are relevant to the current task."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nGiải thích:\nTại sao A đúng: Mẫu thiết kế \"progressive tool discovery\" (hoặc dynamic tool loading/tool search) cho phép hệ thống chỉ nạp một tập hợp công cụ cơ bản hoặc nạp danh mục/công cụ theo nhu cầu thực tế của tác vụ. Điều này giúp tối ưu hóa đáng kể chi phí token và giảm độ trễ (latency) ban đầu mà vẫn giữ nguyên khả năng mở rộng truy cập 60 công cụ khi cần.\nTại sao các đáp án khác sai:\nB: Việc gọi mô hình riêng để tóm tắt định nghĩa công cụ trước mỗi request làm tăng thêm độ trễ và chi phí (thay vì giảm), đồng thời việc tóm tắt có thể làm mất thông tin quan trọng về tham số của công cụ.\nC: Nạp toàn bộ 60 công cụ mỗi lần không giải quyết được vấn đề tiêu tốn token và tăng độ trễ phản hồi ban đầu.\nD: Cố định cứng 5 công cụ cố định sẽ làm mất đi khả năng thực hiện các tác vụ thuộc các lĩnh vực kinh doanh khác (giảm phạm vi năng lực của trợ lý).",
+  "vi": {
+   "q": "Bạn là kiến trúc sư giải pháp đang thiết kế một trợ lý dựa trên Claude có quyền truy cập 60 công cụ nội bộ thuộc nhiều miền nghiệp vụ. Việc tải mọi định nghĩa công cụ ở mỗi yêu cầu làm tăng mức dùng token và thời gian đến phản hồi đầu tiên. Design pattern nào giải quyết tốt nhất vấn đề này mà không hy sinh độ rộng khả năng?",
+   "o": {
+    "A": "Áp dụng khám phá công cụ lũy tiến (progressive tool discovery): chỉ phơi bày một tập con ban đầu được tuyển chọn và tải thêm các công cụ theo yêu cầu dựa trên tác vụ.",
+    "B": "Dùng một lệnh gọi mô hình riêng để tóm tắt cả 60 định nghĩa công cụ trước mỗi lượt của người dùng.",
+    "C": "Tăng độ dài ngữ cảnh tối đa và tải cả 60 định nghĩa công cụ ở mỗi yêu cầu, chấp nhận chi phí token và độ trễ cao hơn như điều cần thiết cho đầy đủ khả năng.",
+    "D": "Cố định cứng một tập năm công cụ cho mỗi yêu cầu để giảm mức dùng token, bất kể các công cụ đó có liên quan đến tác vụ hiện tại hay không."
+   }
+  }
+ },
+ {
+  "number": 30,
+  "question": "The compliance team at a firm has approved a Claude Skill that generates client-facing investment summaries. The Skill includes the firm’s required disclaimers and prohibited-language list. A product manager has asked whether additional guardrails are needed at the application layer or whether the Skill alone is sufficient.\nWhich two guardrail responsibilities should remain at the application layer rather than the Skill? (Select two.)\nEach correct answer presents part of the solution.",
+  "options": {
+   "A": "Log every generated summary to the firm's compliance audit trail for retention.",
+   "B": "Verify the requesting user is authorized to generate investment summaries at all.",
+   "C": "Format output sections according to the firm's standardized house style guidelines.",
+   "D": "Apply the disclaimer template that the compliance team has standardized firm-wide.",
+   "E": "Apply the prohibited-language list that the compliance team maintains and updates."
+  },
+  "domain": "D1",
+  "correct": "A,B",
+  "explanation": "Đáp án đúng: A, B.\nGiải thích:\nTại sao A & B đúng: Các tác vụ kiểm soát truy cập (Authentication/Authorization) và kiểm toán (Auditing/Logging) bắt buộc phải do tầng ứng dụng (application layer) đảm nhận. Mô hình LLM hay Claude Skill không thể tự đảm bảo tính xác thực của quyền người dùng, cũng như không thể đảm bảo việc ghi log diễn ra đáng tin cậy 100% không bị bỏ sót hoặc can thiệp.\nTại sao các đáp án khác sai:\nC, D, E: Định dạng văn bản, thêm mẫu miễn trừ trách nhiệm (disclaimer) hoặc tuân thủ danh sách từ ngữ cấm/phong cách viết hoàn toàn có thể được định cấu hình trực tiếp bên trong prompt system hoặc quy tắc xử lý văn bản của Claude Skill.",
+  "vi": {
+   "q": "Nhóm tuân thủ của một công ty đã phê duyệt một Claude Skill tạo các bản tóm tắt đầu tư hướng đến khách hàng. Skill này bao gồm các tuyên bố miễn trừ (disclaimer) bắt buộc của công ty và danh sách ngôn ngữ bị cấm. Một product manager hỏi liệu cần thêm guardrail ở tầng ứng dụng hay chỉ Skill là đủ.\nHai trách nhiệm guardrail nào nên nằm ở tầng ứng dụng thay vì Skill? (Chọn hai.)\nMỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Ghi log mọi bản tóm tắt được tạo vào dấu vết kiểm toán tuân thủ của công ty để lưu giữ.",
+    "B": "Xác minh người dùng yêu cầu có được phép tạo bản tóm tắt đầu tư hay không.",
+    "C": "Định dạng các phần đầu ra theo hướng dẫn phong cách chuẩn hóa của công ty.",
+    "D": "Áp dụng mẫu disclaimer mà nhóm tuân thủ đã chuẩn hóa toàn công ty.",
+    "E": "Áp dụng danh sách ngôn ngữ bị cấm mà nhóm tuân thủ duy trì và cập nhật."
+   }
+  }
+ },
+ {
+  "number": 31,
+  "question": "You are supporting an EU-based deployment with GDPR obligations. Which combination of measures best supports the deployment's GDPR posture?",
+  "options": {
+   "A": "Enterprise-tier deployment with a signed Data Processing Addendum, defined data-retention configuration, redaction of personal data not needed for the task, and documented data-subject rights handling.",
+   "B": "Disabling all data-retention configuration, redaction controls, and data-subject-rights handling to simplify the deployment.",
+   "C": "Using a personal Claude account tier for processing EU personal data at scale, with no signed Data Processing Addendum and no documented data-subject-rights handling procedure.",
+   "D": "Pasting full EU personal data into every prompt to “give Claude complete context” without considering purpose limitation, data minimization, or the organization's Data Processing Addendum obligations."
+  },
+  "domain": "D1",
+  "correct": "A,B",
+  "explanation": "Đáp án đúng: A, B.\nGiải thích:\nTại sao A & B đúng: Các tác vụ kiểm soát truy cập (Authentication/Authorization) và kiểm toán (Auditing/Logging) bắt buộc phải do tầng ứng dụng (application layer) đảm nhận. Mô hình LLM hay Claude Skill không thể tự đảm bảo tính xác thực của quyền người dùng, cũng như không thể đảm bảo việc ghi log diễn ra đáng tin cậy 100% không bị bỏ sót hoặc can thiệp.\nTại sao các đáp án khác sai:\nC, D, E: Định dạng văn bản, thêm mẫu miễn trừ trách nhiệm (disclaimer) hoặc tuân thủ danh sách từ ngữ cấm/phong cách viết hoàn toàn có thể được định cấu hình trực tiếp bên trong prompt system hoặc quy tắc xử lý văn bản của Claude Skill.",
+  "vi": {
+   "q": "Bạn đang hỗ trợ một triển khai tại EU có nghĩa vụ GDPR. Tổ hợp biện pháp nào hỗ trợ tốt nhất tư thế GDPR của triển khai?",
+   "o": {
+    "A": "Triển khai gói Enterprise với Data Processing Addendum đã ký, cấu hình lưu giữ dữ liệu được định nghĩa, che dữ liệu cá nhân không cần cho tác vụ và quy trình xử lý quyền của chủ thể dữ liệu được lập tài liệu.",
+    "B": "Vô hiệu hóa mọi cấu hình lưu giữ dữ liệu, kiểm soát che giấu và xử lý quyền của chủ thể dữ liệu để đơn giản hóa triển khai.",
+    "C": "Dùng gói tài khoản Claude cá nhân để xử lý dữ liệu cá nhân EU ở quy mô lớn, không có Data Processing Addendum đã ký và không có quy trình xử lý quyền của chủ thể dữ liệu được lập tài liệu.",
+    "D": "Dán toàn bộ dữ liệu cá nhân EU vào mọi prompt để “cho Claude đầy đủ ngữ cảnh” mà không cân nhắc giới hạn mục đích, tối thiểu hóa dữ liệu hay nghĩa vụ trong Data Processing Addendum của tổ chức."
+   }
+  }
+ },
+ {
+  "number": 32,
+  "question": "You are reviewing instrumentation in a multi-agent system. Which two findings constitute valid observability gaps in the instrumentation? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Trace spans for each agent step are exported to the shared distributed-tracing backend.",
+   "B": "Latency and token usage on every span are emitted to the central metrics pipeline.",
+   "C": "Tool-call payloads and outcomes are recorded with redaction applied to known sensitive fields.",
+   "D": "Model identity and version on each turn are not recorded with the turn artifacts.",
+   "E": "Request-scoped correlation identifiers do not propagate across agent and tool calls."
+  },
+  "domain": "D1",
+  "correct": "D,E",
+  "explanation": "Đáp án đúng: D, E.\nTại sao D đúng: Việc không ghi lại danh tính và phiên bản mô hình (model identity & version) khiến bạn không thể tái hiện lại lỗi, so sánh hiệu năng giữa các phiên bản, hoặc kiểm tra xem sự thay đổi về hành vi của tác tử có xuất phát từ việc cập nhật mô hình hay không.\nTại sao E đúng: Trong hệ thống đa tác tử, định danh tương quan (correlation ID) là chìa khóa để xâu chuỗi toàn bộ luồng xử lý (trace) qua nhiều tác tử và công cụ khác nhau. Nếu không truyền correlation ID, hệ thống sẽ bị đứt gãy vết (trace continuity), gây khó khăn cho việc chẩn đoán sự cố end-to-end.\nTại sao các đáp án khác sai:\nA, B, C: Đều là các thực hành tốt (best practices) về observability (xuất trace span, theo dõi latency/tokens, và ghi log công cụ có bảo mật dữ liệu nhạy cảm) chứ không phải là \"lỗ hổng\" (gap).",
+  "vi": {
+   "q": "Bạn đang rà soát hệ thống đo lường (instrumentation) trong một hệ thống đa agent. Hai phát hiện nào là các khoảng trống observability hợp lệ trong instrumentation? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Các trace span cho mỗi bước của agent được xuất sang backend distributed tracing dùng chung.",
+    "B": "Độ trễ và mức dùng token trên mọi span được phát ra tới pipeline metrics trung tâm.",
+    "C": "Payload và kết quả của lệnh gọi công cụ được ghi lại với việc che (redaction) áp dụng cho các trường nhạy cảm đã biết.",
+    "D": "Danh tính và phiên bản mô hình ở mỗi lượt không được ghi cùng các artifact của lượt.",
+    "E": "Các định danh tương quan (correlation ID) theo phạm vi yêu cầu không được truyền qua các lệnh gọi agent và công cụ."
+   }
+  }
+ },
+ {
+  "number": 33,
+  "question": "When communicating an architectural decision to a security and compliance reviewer, which content set is most aligned with that audience's primary concerns?",
+  "options": {
+   "A": "Feature delivery schedule, roadmap dependencies, and scope boundaries for the product manager.",
+   "B": "Implementation timeline, component interfaces, and deployment sequence for the engineering team.",
+   "C": "Threat model, control mappings, residual-risk acceptance criteria, and audit traceability.",
+   "D": "Decision rationale, business outcomes, and high-level risk summary for executive review."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nGiải thích:\nTại sao C đúng: Đội ngũ an ninh và tuân thủ chuyên trách việc đánh giá mức độ an toàn và khả năng đáp ứng quy định pháp lý/tiêu chuẩn của hệ thống. Do đó, các tài liệu họ quan tâm trực tiếp nhất phải bao gồm:\nThreat model: Mô hình hóa các mối đe dọa tiềm ẩn.\nControl mappings: Các biện pháp kiểm soát an ninh tương ứng.\nResidual-risk criteria: Đánh giá rủi ro tồn dư có nằm trong mức chấp nhận được không.\nAudit traceability: Khả năng vết và kiểm toán khi có sự cố.\nTại sao các đáp án khác sai:\nA & B: Dành cho Quản lý dự án (Project Manager) hoặc Quản lý kỹ thuật (Engineering Lead) quan tâm đến tiến độ và nguồn lực.\nD: Dành cho cấp lãnh đạo (Executive Review) quan tâm đến bức tranh tổng thể và giá trị kinh doanh.",
+  "vi": {
+   "q": "Khi truyền đạt một quyết định kiến trúc cho người rà soát về bảo mật và tuân thủ, bộ nội dung nào phù hợp nhất với các mối quan tâm chính của đối tượng đó?",
+   "o": {
+    "A": "Lịch giao tính năng, các phụ thuộc lộ trình và ranh giới phạm vi dành cho product manager.",
+    "B": "Mốc thời gian triển khai, giao diện thành phần và trình tự triển khai dành cho nhóm kỹ thuật.",
+    "C": "Mô hình mối đe dọa (threat model), ánh xạ kiểm soát, tiêu chí chấp nhận rủi ro tồn dư và khả năng truy vết kiểm toán.",
+    "D": "Cơ sở quyết định, kết quả kinh doanh và tóm tắt rủi ro ở mức cao để lãnh đạo xem xét."
+   }
+  }
+ },
+ {
+  "number": 34,
+  "question": "You are defining when to introduce a project subagent versus relying on Claude Code's general capabilities. Which scenario most directly justifies a dedicated subagent?",
+  "options": {
+   "A": "The team has a recurring specialized task, such as database schema review, that requires a focused system prompt, narrow tool permissions, and a specific model selection across many sessions.",
+   "B": "The team has a one-time ad hoc question that will not recur and does not require a focused system prompt, narrow tool permissions, or dedicated model selection.",
+   "C": "The team has no recurring specialized tasks and uses Claude Code only for isolated general-purpose work that does not justify a dedicated system prompt or tool scope.",
+   "D": "The team wants every Claude Code interaction to use the same generic system prompt with no task-specific specialization, narrow tool permissions, or dedicated model selection."
+  },
+  "domain": "D1",
+  "correct": "A",
+  "explanation": "Đáp án đúng: A.\nGiải thích:\nTại sao A đúng: Động cơ chính để tạo một subagent riêng biệt là khi bạn có các quy trình làm việc chuyên biệt (specialized workflows) diễn ra thường xuyên. Việc thiết lập subagent giúp đóng gói sẵn system prompt chuyên sâu, giới hạn quyền hạn công cụ (để đảm bảo an toàn/nguyên tắc đặc quyền tối thiểu) và tối ưu hóa việc chọn mô hình phù hợp cho tác vụ đó.\nTại sao các đáp án khác sai:\nB: Câu hỏi bộc phát một lần hoàn toàn có thể xử lý trực tiếp bằng phiên Claude Code thông thường mà không cần tốn công cấu hình subagent.\nC & D: Đều mô tả việc ưu tiên cấu hình chung/tổng quát cho mọi tác vụ — điều này đi ngược lại mục đích ra đời của subagent (vốn dùng cho các tác vụ phân hóa chuyên sâu).",
+  "vi": {
+   "q": "Bạn đang xác định khi nào nên đưa vào một project subagent so với dựa vào khả năng chung của Claude Code. Kịch bản nào biện minh trực tiếp nhất cho một subagent chuyên dụng?",
+   "o": {
+    "A": "Nhóm có một tác vụ chuyên biệt lặp lại, chẳng hạn rà soát schema cơ sở dữ liệu, đòi hỏi một system prompt tập trung, quyền công cụ hẹp và lựa chọn mô hình cụ thể trong nhiều phiên.",
+    "B": "Nhóm có một câu hỏi ad hoc một lần sẽ không lặp lại và không cần system prompt tập trung, quyền công cụ hẹp hay lựa chọn mô hình riêng.",
+    "C": "Nhóm không có tác vụ chuyên biệt lặp lại nào và chỉ dùng Claude Code cho công việc đa dụng rời rạc không biện minh cho system prompt hay phạm vi công cụ riêng.",
+    "D": "Nhóm muốn mọi tương tác với Claude Code dùng cùng một system prompt chung, không có chuyên biệt hóa theo tác vụ, quyền công cụ hẹp hay lựa chọn mô hình riêng."
+   }
+  }
+ },
+ {
+  "number": 35,
+  "question": "You are identifying signals that a deployment should re-enter design rather than continue iterating in place. Which signal most directly indicates the need for a new design cycle?",
+  "options": {
+   "A": "A minor copy edit is requested in a customer-facing string within the existing UI, which can be handled as a localized content change without altering component responsibilities or contracts.",
+   "B": "A dashboard alert threshold needs a small numerical adjustment to reduce false-positive noise, which can be handled as an operational configuration change without a new design cycle.",
+   "C": "A runbook step requires a clarification edit to improve on-call guidance accuracy, which can be handled as a documentation update without changes to component responsibilities or core contracts.",
+   "D": "The system's current architecture cannot meet the new requirements without changes to component responsibilities or core contracts."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D.\nGiải thích:\nTại sao D đúng: Việc thay đổi nhiệm vụ của các thành phần hệ thống hoặc giao ước/giao thức cốt lõi (core contracts/APIs) tác động trực tiếp đến cấu trúc nền tảng của hệ thống. Khi các yêu cầu mới vượt quá khả năng chịu đựng của kiến trúc hiện tại, việc tiếp tục tinh chỉnh nhỏ tại chỗ (iteration) sẽ gây ra rủi ro lớn và nợ kỹ thuật (technical debt), đòi hỏi hệ thống phải quay lại bước thiết kế kiến trúc (design phase).\nTại sao các đáp án khác sai:\nA, B, C: Đều là các thay đổi nhỏ về cấu hình, nội dung giao diện hoặc tài liệu hướng dẫn vận hành. Những chỉnh sửa này hoàn toàn có thể thực hiện thông qua việc tinh chỉnh thông thường (iterating in place) mà không cần thiết kế lại hệ thống.",
+  "vi": {
+   "q": "Bạn đang xác định các tín hiệu cho thấy một triển khai nên quay lại giai đoạn thiết kế thay vì tiếp tục lặp tại chỗ. Tín hiệu nào chỉ ra trực tiếp nhất nhu cầu về một chu kỳ thiết kế mới?",
+   "o": {
+    "A": "Có yêu cầu chỉnh sửa nhỏ nội dung chữ trong một chuỗi hướng đến khách hàng trên UI hiện có, có thể xử lý như thay đổi nội dung cục bộ mà không đổi trách nhiệm hay hợp đồng của thành phần.",
+    "B": "Một ngưỡng cảnh báo trên dashboard cần điều chỉnh số nhỏ để giảm nhiễu false-positive, có thể xử lý như thay đổi cấu hình vận hành mà không cần chu kỳ thiết kế mới.",
+    "C": "Một bước trong runbook cần chỉnh sửa làm rõ để cải thiện độ chính xác hướng dẫn on-call, có thể xử lý như cập nhật tài liệu mà không đổi trách nhiệm thành phần hay hợp đồng cốt lõi.",
+    "D": "Kiến trúc hiện tại của hệ thống không thể đáp ứng các yêu cầu mới nếu không thay đổi trách nhiệm thành phần hoặc hợp đồng cốt lõi."
+   }
+  }
+ },
+ {
+  "number": 36,
+  "question": "You are rolling out monitoring for a Claude-based deployment and must complete the specification steps before instrumenting the deployment. Which two steps must be completed BEFORE instrumenting the deployment to emit metrics and traces? (Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Define the metrics and the slices the deployment will monitor across normal and adversarial traffic.",
+   "B": "Tune the alert thresholds based on observed normal-state distributions to reduce false positives.",
+   "C": "Define the service-level objectives (SLOs) and the error budgets the deployment will be held to.",
+   "D": "Build the dashboards that surface metrics across slices at the cadence the team operates on.",
+   "E": "Document the dashboards, alerts, and runbooks for the on-call rotation that will respond."
+  },
+  "domain": "D1",
+  "correct": "A,C",
+  "explanation": "Đáp án đúng: A, C.\nGiải thích:\nTại sao A & C đúng: Trước khi viết mã phát dữ liệu (instrumentation), bạn phải biết cần đo lường cái gì (định nghĩa metrics & slices ở A) và mục tiêu đo lường là gì (xác định SLOs & Error Budgets ở C). Đây là các bước thiết kế/định nghĩa bắt buộc phải có trước để lập trình viên biết chính xác cần chèn mã theo dõi ở đâu và thu thập tham số nào.\nTại sao các đáp án khác sai:\nB: Tinh chỉnh ngưỡng cảnh báo (alert thresholds) chỉ có thể thực hiện sau khi hệ thống đã chạy và thu thập được dữ liệu thực tế.\nD & E: Việc xây dựng dashboard, cài đặt rule cảnh báo và viết tài liệu bàn giao chỉ thực hiện sau khi mã đo lường đã hoạt động và đang gửi dữ liệu về hệ thống.",
+  "vi": {
+   "q": "Bạn đang triển khai giám sát cho một triển khai dựa trên Claude và phải hoàn thành các bước đặc tả trước khi đo lường (instrument) triển khai. Hai bước nào phải hoàn thành TRƯỚC KHI instrument triển khai để phát ra metric và trace? (Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Xác định các metric và các lát cắt (slice) mà triển khai sẽ giám sát trên lưu lượng bình thường và đối kháng.",
+    "B": "Tinh chỉnh các ngưỡng cảnh báo dựa trên phân bố trạng thái bình thường quan sát được để giảm false positive.",
+    "C": "Xác định các mục tiêu mức dịch vụ (SLO) và ngân sách lỗi (error budget) mà triển khai sẽ phải đáp ứng.",
+    "D": "Xây dựng các dashboard hiển thị metric theo các lát cắt với nhịp vận hành của nhóm.",
+    "E": "Lập tài liệu dashboard, cảnh báo và runbook cho nhóm on-call sẽ ứng phó."
+   }
+  }
+ },
+ {
+  "number": 37,
+  "question": "You are integrating Claude Code into a team workflow and must complete the design and configuration steps before piloting the integrated workflow with a small group. Which two steps must be completed BEFORE piloting the integrated workflow? (Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Document the integrated workflow with handoff criteria, permission boundaries, and on-call runbooks.",
+   "B": "Identify the workflow steps where AI-assisted tooling adds value and where human authority must remain.",
+   "C": "Negotiate the workflow change with affected teams and obtain formal sign-off from each manager.",
+   "D": "Iterate the integrated workflow based on pilot findings before broader rollout to the team.",
+   "E": "Configure the project-scope MCP servers, permissions, subagents, and persistent project context."
+  },
+  "domain": "D1",
+  "correct": "B,E",
+  "explanation": "Đáp án đúng: B, E.\nGiải thích:\nTại sao B & E đúng:\nB (Thiết kế luồng công việc): Bạn cần xác định ranh giới rõ ràng về trách nhiệm (nơi nào AI hỗ trợ và nơi nào con người giữ quyền quyết định/kiểm duyệt) trước khi cho nhóm nhỏ dùng thử để tránh rủi ro vi phạm quy trình hoặc mất kiểm soát.\nE (Cấu hình kỹ thuật): Để giai đoạn thử nghiệm (pilot) diễn ra suôn sẻ, hạ tầng kỹ thuật trực tiếp của dự án (MCP servers, permissions, subagents, CLAUDE.md/context) phải được thiết lập xong.\nTại sao các đáp án khác sai:\nA & C: Việc xuất bản tài liệu hoàn chỉnh chính thức hoặc xin phê duyệt toàn bộ từ tất cả các bên liên quan thường chỉ thực hiện khi chuẩn bị triển khai chính thức trên diện rộng (full rollout), sau khi đã có dữ liệu thực tế từ đợt pilot.\nD: Việc \"tinh chỉnh dựa trên kết quả thử nghiệm\" diễn ra trong và sau giai đoạn pilot, không thể thực hiện trước khi pilot bắt đầu.",
+  "vi": {
+   "q": "Bạn đang tích hợp Claude Code vào quy trình làm việc của nhóm và phải hoàn thành các bước thiết kế và cấu hình trước khi chạy thử (pilot) quy trình tích hợp với một nhóm nhỏ. Hai bước nào phải hoàn thành TRƯỚC KHI pilot quy trình tích hợp? (Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Lập tài liệu quy trình tích hợp với tiêu chí bàn giao, ranh giới quyền và runbook on-call.",
+    "B": "Xác định các bước quy trình mà công cụ hỗ trợ AI tạo giá trị và nơi thẩm quyền của con người phải được giữ lại.",
+    "C": "Thương lượng thay đổi quy trình với các nhóm bị ảnh hưởng và nhận ký duyệt chính thức từ từng quản lý.",
+    "D": "Lặp lại quy trình tích hợp dựa trên các phát hiện từ pilot trước khi triển khai rộng cho nhóm.",
+    "E": "Cấu hình các MCP server phạm vi project, quyền, subagent và ngữ cảnh project bền vững."
+   }
+  }
+ },
+ {
+  "number": 38,
+  "question": "You are preparing a HIPAA-eligible deployment for a healthcare customer. Which configuration supports HIPAA compliance using Anthropic-offered tools?",
+  "options": {
+   "A": "Claude Free with no contractual addendum, since consumer products meet HIPAA requirements out of the box.",
+   "B": "Claude Enterprise with a signed Business Associate Agreement, Zero Data Retention enabled, and audit logging configured for compliance tracking.",
+   "C": "Disabling all audit logging so that no PHI is recorded in any log store, on the assumption that the absence of logs satisfies HIPAA requirements without a signed BAA.",
+   "D": "An ad-hoc personal Claude account used by individual clinicians for PHI-related tasks, with no Business Associate Agreement, no Zero Data Retention, and no audit logging configured."
+  },
+  "domain": "D1",
+  "correct": "A,D",
+  "explanation": "Đáp án đúng: A, D.\nGiải thích:\nTại sao A & D đúng: Trong Hồ sơ ghi nhận quyết định kiến trúc (ADR - Architectural Decision Record) tiêu chuẩn:\nA: Quyết định kiến trúc không phải là cố định vĩnh viễn; nó cần có người chịu trách nhiệm (owner) và thời gian định kỳ xem xét lại nếu các giả định ban đầu không còn đúng.\nD: Việc nêu rõ các phương án đã cân nhắc (alternatives considered) cùng tiêu chí đánh giá giúp người đọc hiểu lý do tại sao phương án hiện tại lại được chọn, tăng tính minh bạch và thuyết phục.\nTại sao các đáp án khác sai:\nB: Phân phối tài liệu đại trà cho cùng một diễn đàn bất kể phạm vi/đối tượng sẽ gây nhiễu thông tin và tốn thời gian không cần thiết.\nC: Bỏ qua các phương án bị bác bỏ làm mất đi ngữ cảnh quan trọng, dẫn đến nguy cơ các nhóm sau này lặp lại chính những lựa chọn sai lầm đó.\nE: Việc bắt buộc dùng một template quá cứng nhắc cho mọi loại quyết định (từ nhỏ đến lớn) gây ra thủ tục rườm rà (bureaucracy) không cần thiết.",
+  "vi": {
+   "q": "Bạn đang chuẩn bị một triển khai đủ điều kiện HIPAA cho một khách hàng y tế. Cấu hình nào hỗ trợ tuân thủ HIPAA bằng các công cụ do Anthropic cung cấp?",
+   "o": {
+    "A": "Claude Free không có phụ lục hợp đồng, vì sản phẩm tiêu dùng đáp ứng yêu cầu HIPAA ngay từ đầu.",
+    "B": "Claude Enterprise với Business Associate Agreement (BAA) đã ký, bật Zero Data Retention và cấu hình audit logging để theo dõi tuân thủ.",
+    "C": "Vô hiệu hóa mọi audit logging để không có PHI nào được ghi trong bất kỳ kho log nào, với giả định rằng việc không có log đáp ứng HIPAA mà không cần BAA đã ký.",
+    "D": "Một tài khoản Claude cá nhân ad hoc được từng bác sĩ lâm sàng dùng cho các tác vụ liên quan PHI, không có BAA, không có Zero Data Retention và không có audit logging."
+   }
+  }
+ },
+ {
+  "number": 39,
+  "question": "You are listing characteristics of strong architectural-decision communication. Which two characteristics belong on the list? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Ownership and review cadence for revisiting the decision when conditions or assumptions change.",
+   "B": "Distribution to a standing review forum with mandatory attendance from senior engineering leaders.",
+   "C": "Omission of rejected alternatives to keep the decision document focused and concise for readers.",
+   "D": "Alternatives considered along with the criteria that were used to evaluate each alternative.",
+   "E": "Use of a consistent template across the team to standardize the visual presentation of decisions."
+  },
+  "domain": "D1",
+  "correct": "A,D",
+  "explanation": "Đáp án đúng: A, D.\nA — Đúng: Phương án “Ownership and review cadence for revisiting the decision when conditions or assumptions change.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Distribution to a standing review forum regardless of decision scope or audience.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Omission of rejected alternatives to keep the document concise.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “Alternatives considered along with the criteria that were used to evaluate each alternative.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nE — Sai: Không chọn “Use of a consistent template that all decision authors follow across the organization.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
+  "vi": {
+   "q": "Bạn đang liệt kê các đặc điểm của việc truyền đạt quyết định kiến trúc hiệu quả. Hai đặc điểm nào thuộc danh sách? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Người chịu trách nhiệm và nhịp rà soát để xem lại quyết định khi điều kiện hoặc giả định thay đổi.",
+    "B": "Phân phối tới một diễn đàn rà soát thường trực với sự tham dự bắt buộc của các lãnh đạo kỹ thuật cấp cao.",
+    "C": "Bỏ qua các phương án bị loại để tài liệu quyết định tập trung và ngắn gọn cho người đọc.",
+    "D": "Các phương án đã cân nhắc cùng các tiêu chí được dùng để đánh giá từng phương án.",
+    "E": "Dùng một mẫu (template) nhất quán trong nhóm để chuẩn hóa cách trình bày trực quan của các quyết định."
+   }
+  }
+ },
+ {
+  "number": 40,
+  "question": "You are integrating Claude Code into a workflow that runs against a production database. Which guardrail design most directly preserves safety on data-modifying operations?",
+  "options": {
+   "A": "Allow Claude Code to write directly to the production database without subagent scoping, read-only credential defaults, or human confirmation gates on data-modifying operations.",
+   "B": "Configure the database MCP server with a fully privileged credential that can perform any read or write operation, and allow all operations to proceed without explicit human confirmation.",
+   "C": "Disable all logging and auditing on database operations through the MCP server to reduce alert noise, removing the observability needed to detect unintended data modifications.",
+   "D": "Configure the database MCP server with a read-only credential by default, restrict the subagent's tool list to read-only operations, and require explicit human confirmation on any operation that would modify data."
+  },
+  "domain": "D1",
+  "correct": "D",
+  "explanation": "Đáp án đúng: D.\nGiải thích:\nTại sao D đúng: Áp dụng nguyên tắc đặc quyền tối thiểu (Least Privilege) và kiểm soát an toàn nghiêm ngặt đối với môi trường sản xuất bằng cách:\nMặc định chỉ cấp quyền đọc (read-only).\nGiới hạn các công cụ của subagent không cho tự ý thực hiện câu lệnh chỉnh sửa (INSERT, UPDATE, DELETE).\nYêu cầu có sự xác nhận của con người (Human-in-the-loop) trước khi chạy bất kỳ lệnh làm thay đổi dữ liệu nào.\nTại sao các đáp án khác sai:\nA & B: Cấp quyền ghi trực tiếp hoặc quyền tối đa cho AI trên database sản xuất là cực kỳ nguy hiểm, dễ dẫn đến rủi ro mất dữ liệu hoặc sự cố hệ thống do thao tác ngoài ý muốn.\nC: Tắt logging/auditing làm mất khả năng truy vết và kiểm soát an ninh hệ thống.",
+  "vi": {
+   "q": "Bạn đang tích hợp Claude Code vào một quy trình chạy trên cơ sở dữ liệu production. Thiết kế guardrail nào bảo toàn an toàn trực tiếp nhất cho các thao tác sửa đổi dữ liệu?",
+   "o": {
+    "A": "Cho phép Claude Code ghi trực tiếp vào cơ sở dữ liệu production mà không có phạm vi subagent, thông tin xác thực chỉ-đọc mặc định hay cổng xác nhận của con người đối với các thao tác sửa đổi dữ liệu.",
+    "B": "Cấu hình MCP server cơ sở dữ liệu với thông tin xác thực đầy đủ đặc quyền có thể thực hiện mọi thao tác đọc hoặc ghi, và cho phép mọi thao tác tiến hành mà không cần xác nhận tường minh của con người.",
+    "C": "Vô hiệu hóa mọi logging và kiểm toán trên các thao tác cơ sở dữ liệu qua MCP server để giảm nhiễu cảnh báo, loại bỏ khả năng quan sát cần thiết để phát hiện các sửa đổi dữ liệu ngoài ý muốn.",
+    "D": "Cấu hình MCP server cơ sở dữ liệu với thông tin xác thực chỉ-đọc theo mặc định, giới hạn danh sách công cụ của subagent ở các thao tác chỉ-đọc và yêu cầu xác nhận tường minh của con người cho mọi thao tác có thể sửa đổi dữ liệu."
+   }
+  }
+ },
+ {
+  "number": 41,
+  "question": "You are building an evaluation pipeline for a Claude-based deployment and must complete the specification steps before running the deployment against the dataset. Which two steps must be completed BEFORE running the deployment against the evaluation dataset? (Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Publish the aggregated metrics to a dashboard and gate releases on threshold checks.",
+   "B": "Curate and label the evaluation dataset to match the defined slices.",
+   "C": "Review failure cases with subject matter experts to refine the scoring rubric.",
+   "D": "Define the metrics and slices the framework will report across representative, edge, and adversarial cases.",
+   "E": "Score the deployment outputs against the reference labels and compute aggregate metrics."
+  },
+  "domain": "D1",
+  "correct": "B,D",
+  "explanation": "Đáp án đúng: B, D.\nGiải thích:\nTại sao B & D đúng: Đây là các bước chuẩn bị (preparation/specification) bắt buộc phải có trước khi chạy đánh giá:\nD: Phải xác định trước đo lường bằng chỉ số nào (metrics) và phân loại dữ liệu ra sao (slices).\nB: Phải chuẩn bị xong tập dữ liệu đánh giá cùng nhãn chuẩn (reference labels/ground truth) tương ứng với các phân đoạn đó.\nTại sao các đáp án khác sai:\nE: Việc chấm điểm và tính toán chỉ số chỉ xảy ra trong/sau khi đã chạy hệ thống trên tập dữ liệu.\nA & C: Phân tích lỗi với chuyên gia và xuất bản kết quả lên dashboard là các bước xử lý sau khi cuộc đánh giá đã hoàn tất.",
+  "vi": {
+   "q": "Bạn đang xây dựng pipeline đánh giá cho một triển khai dựa trên Claude và phải hoàn thành các bước đặc tả trước khi chạy triển khai trên tập dữ liệu. Hai bước nào phải hoàn thành TRƯỚC KHI chạy triển khai trên tập dữ liệu đánh giá? (Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Công bố các metric tổng hợp lên dashboard và chặn các bản phát hành dựa trên kiểm tra ngưỡng.",
+    "B": "Tuyển chọn và gán nhãn tập dữ liệu đánh giá cho khớp với các lát cắt (slice) đã định nghĩa.",
+    "C": "Rà soát các trường hợp thất bại cùng chuyên gia lĩnh vực (SME) để tinh chỉnh thang chấm điểm (rubric).",
+    "D": "Xác định các metric và lát cắt mà framework sẽ báo cáo trên các trường hợp đại diện, biên và đối kháng.",
+    "E": "Chấm điểm các đầu ra của triển khai so với nhãn tham chiếu và tính các metric tổng hợp."
+   }
+  }
+ },
+ {
+  "number": 42,
+  "question": "You are rolling out a standardized Claude Code configuration to an engineering team and must complete the planning steps before piloting the configuration.\nWhich two steps must be completed BEFORE piloting the configuration with a small group of engineers?\n(Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Define the project-scope baseline covering Model Context Protocol (MCP) servers, permission rules, and subagents.",
+   "B": "Onboard every engineer in the organization to the new configuration through mandatory training sessions.",
+   "C": "Roll out the stabilized configuration to additional teams with documentation and a defined support channel",
+   "D": "Identify the team workflows, security boundaries, and which decisions belong to managed configuration versus project scope.",
+   "E": "Iterate the configuration based on the pilot findings and stabilize the baseline before broader rollout."
+  },
+  "domain": "D1",
+  "correct": "A,D",
+  "explanation": "Đáp án đúng: A, D.\nGiải thích:\nTại sao A & D đúng: Đây là hai bước chuẩn bị và thiết kế cốt lõi bắt buộc phải hoàn thành trước khi cho nhóm nhỏ dùng thử (pilot):\nD (Lập kế hoạch & Kiến trúc): Xác định luồng công việc, ranh giới an toàn/bảo mật, và phân chia phân cấp cấu hình (Managed Config vs. Project Scope).\nA (Cấu hình kỹ thuật): Thiết lập trước bản baseline thực tế về MCP servers, permissions và subagents cho dự án để nhóm pilot có môi trường sẵn sàng trải nghiệm.\nTại sao các đáp án khác sai:\nB: Việc onboard toàn bộ kỹ sư toàn công ty ngay từ đầu làm mất đi bản chất của một đợt thử nghiệm quy mô nhỏ (pilot).\nC & E: Mở rộng cho các nhóm khác hay tinh chỉnh/ổn định hóa cấu hình dựa trên kết quả thử nghiệm chỉ diễn ra trong và sau giai đoạn pilot, không thể thực hiện trước khi pilot bắt đầu.",
+  "vi": {
+   "q": "Bạn đang triển khai một cấu hình Claude Code chuẩn hóa cho một nhóm kỹ sư và phải hoàn thành các bước lập kế hoạch trước khi chạy thử (pilot) cấu hình.\nHai bước nào phải hoàn thành TRƯỚC KHI pilot cấu hình với một nhóm nhỏ kỹ sư?\n(Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Xác định đường cơ sở (baseline) phạm vi project bao gồm các MCP server, quy tắc quyền và subagent.",
+    "B": "Onboard mọi kỹ sư trong tổ chức vào cấu hình mới thông qua các buổi đào tạo bắt buộc.",
+    "C": "Triển khai cấu hình đã ổn định cho các nhóm khác kèm tài liệu và kênh hỗ trợ được định nghĩa.",
+    "D": "Xác định các quy trình làm việc của nhóm, ranh giới bảo mật và những quyết định nào thuộc cấu hình managed so với phạm vi project.",
+    "E": "Lặp lại cấu hình dựa trên các phát hiện từ pilot và ổn định baseline trước khi triển khai rộng."
+   }
+  }
+ },
+ {
+  "number": 43,
+  "question": "A healthcare organization is evaluating two Claude-powered AI architectures for a clinical documentation assistant. Architecture X produces higher output quality scores but costs $0.18 per documentation session and averages 4.2 seconds per response. Architecture Y scores slightly lower on quality metrics but costs $0.09 per session and averages 2.1 seconds per response. The stated SLA requires responses under 3 seconds, and the annual volume is projected at 2 million documentation sessions.\nWhich evaluation approach correctly applies business value pillar analysis to this decision?",
+  "options": {
+   "A": "Select Architecture Y based solely on the 50% cost reduction, since solution cost is the most important value pillar in healthcare budget-constrained environments.",
+   "B": "Select Architecture X because the higher quality scores justify the cost premium, and any SLA gap can be addressed through infrastructure optimization after deployment.",
+   "C": "Eliminate Architecture X on SLA grounds, then evaluate Architecture Y against the efficiency and solution cost pillars by calculating annual cost difference and assessing whether the quality delta materially impacts clinical workflow productivity.",
+   "D": "Recommend a hybrid approach using Architecture X for complex cases and Architecture Y for routine cases, without additional analysis, since this preserves quality where it matters most."
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nGiải thích:\nTại sao C đúng:\nTiêu chí cứng (Hard constraint): Kiến trúc X mất 4.2 giây/phản hồi, vi phạm SLA bắt buộc (dưới 3 giây), do đó bị loại bỏ ngay lập tức.\nPhân tích giá trị doanh nghiệp: Sau khi chỉ còn Kiến trúc Y đáp ứng kỹ thuật/SLA, hệ thống đánh giá theo các trụ cột giá trị: tính toán tiết kiệm chi phí ($0.09/phiên × 2 triệu = $180,000/năm) và đánh giá tác động thực tế của việc giảm nhẹ chất lượng đối với năng suất lâm sàng.\nTại sao các đáp án khác sai:\nA: Bỏ qua việc đánh giá tuân thủ SLA là thiếu sót nghiêm trọng trong kỹ thuật kiến trúc.\nB: Bỏ qua vi phạm SLA cứng để ưu tiên điểm chất lượng là không hợp lý.\nD: Kiến trúc X vẫn vi phạm SLA ở các trường hợp phức tạp, nên không thể đưa vào giải pháp hybrid khi SLA là yêu cầu bắt buộc cho toàn bộ hệ thống.",
+  "vi": {
+   "q": "Một tổ chức y tế đang đánh giá hai kiến trúc AI dựa trên Claude cho một trợ lý lập hồ sơ lâm sàng. Kiến trúc X cho điểm chất lượng đầu ra cao hơn nhưng tốn 0,18 USD mỗi phiên lập hồ sơ và trung bình 4,2 giây mỗi phản hồi. Kiến trúc Y có điểm chất lượng thấp hơn đôi chút nhưng tốn 0,09 USD mỗi phiên và trung bình 2,1 giây mỗi phản hồi. SLA quy định phản hồi dưới 3 giây, và khối lượng hằng năm dự kiến là 2 triệu phiên lập hồ sơ.\nCách đánh giá nào áp dụng đúng phân tích trụ cột giá trị kinh doanh cho quyết định này?",
+   "o": {
+    "A": "Chọn Kiến trúc Y chỉ dựa trên việc giảm 50% chi phí, vì chi phí giải pháp là trụ cột giá trị quan trọng nhất trong môi trường y tế bị hạn chế ngân sách.",
+    "B": "Chọn Kiến trúc X vì điểm chất lượng cao hơn biện minh cho phần chi phí cao hơn, và mọi chênh lệch SLA có thể được xử lý bằng tối ưu hạ tầng sau khi triển khai.",
+    "C": "Loại Kiến trúc X vì lý do SLA, sau đó đánh giá Kiến trúc Y theo các trụ cột hiệu quả và chi phí giải pháp bằng cách tính chênh lệch chi phí hằng năm và đánh giá liệu chênh lệch chất lượng có tác động đáng kể đến năng suất quy trình lâm sàng hay không.",
+    "D": "Đề xuất phương pháp lai dùng Kiến trúc X cho các ca phức tạp và Kiến trúc Y cho các ca thường quy, không cần phân tích thêm, vì cách này giữ chất lượng ở nơi quan trọng nhất."
+   }
+  }
+ },
+ {
+  "number": 44,
+  "question": "You are explaining the precedence of Claude Code configuration scopes to the team. Which precedence ordering, from highest to lowest, is correct?",
+  "options": {
+   "A": "Local > managed > user > command-line arguments > project",
+   "B": "Project > user > managed > local > command-line arguments",
+   "C": "Managed > command-line arguments > local > project > user",
+   "D": "User > project > local > command-line arguments > managed"
+  },
+  "domain": "D1",
+  "correct": "C",
+  "explanation": "Đáp án đúng: C.\nGiải thích:\nThứ tự ưu tiên của các phạm vi cấu hình trong Claude Code được áp dụng từ cao xuống thấp như sau:\nManaged (Cấu hình quản lý từ doanh nghiệp/tổ chức): Ghi đè mọi thiết lập khác để đảm bảo tính an toàn và chính sách tuân thủ.\nCommand-line arguments (Tham số dòng lệnh): Các cờ (flags) truyền trực tiếp khi khởi chạy lệnh sẽ đè cấu hình tệp cục bộ.\nLocal (Cấu hình tệp cục bộ / tệp cài đặt dự án cá nhân): Áp dụng riêng cho thư mục/phiên làm việc hiện tại.\nProject (Cấu hình dự án dùng chung): Các thiết lập lưu trong tệp cấu hình của dự án (như .claude.json hoặc cấu hình chia sẻ trong repo).\nUser (Cấu hình người dùng toàn cục): Cấu hình chung cho tài khoản người dùng trên máy (~/.claude.json), có độ ưu tiên thấp nhất.",
+  "vi": {
+   "q": "Bạn đang giải thích thứ tự ưu tiên (precedence) của các phạm vi cấu hình Claude Code cho nhóm. Thứ tự ưu tiên nào, từ cao nhất đến thấp nhất, là đúng?",
+   "o": {
+    "A": "Local > managed > user > đối số dòng lệnh > project",
+    "B": "Project > user > managed > local > đối số dòng lệnh",
+    "C": "Managed > đối số dòng lệnh > local > project > user",
+    "D": "User > project > local > đối số dòng lệnh > managed"
+   }
+  }
+ },
+ {
+  "number": 45,
+  "question": "A Claude architect is leading the discovery phase for a new AI-powered customer service solution. Which two activities are characteristic of structured discovery and requirement gathering for a Claude-based deployment? (Select two.)",
+  "options": {
+   "A": "Facilitating stakeholder workshops to surface latency, accuracy, and compliance constraints before scoping begins.",
+   "B": "Selecting the Claude model tier based on the architect's prior project experience before stakeholder input is collected.",
+   "C": "Generating an initial prototype and iterating based on user reaction rather than written requirements.",
+   "D": "Documenting explicit success criteria and failure thresholds that will gate production deployment.",
+   "E": "Deferring constraint documentation until the integration design phase to avoid scope creep."
+  },
+  "domain": "D1",
+  "correct": "A,D",
+  "explanation": "Đáp án đúng: A, D.\nGiải thích:\nTại sao A & D đúng: Trong giai đoạn khám phá và xác định yêu cầu chuẩn hóa:\nA: Việc trao đổi sớm với các bên liên quan để làm rõ các giới hạn về độ trễ (latency), độ chính xác (accuracy) và tuân thủ (compliance) là cần thiết để định hình đúng phạm vi dự án.\nD: Việc thiết lập sẵn các tiêu chí thành công (success criteria) và ngưỡng thất bại (failure thresholds) giúp tạo cổng kiểm soát chất lượng rõ ràng cho việc phát hành sản phẩm.\nTại sao các đáp án khác sai:\nB: Chọn mô hình và hạ tầng trước khi có yêu cầu là đi ngược lại quy trình thiết kế kiến trúc chuẩn.\nC & E: Việc trì hoãn lấy ý kiến hoặc hoãn ghi nhận các ràng buộc kỹ thuật đến sau sprint 1 sẽ dễ dẫn đến việc làm lại (rework) và đi sai hướng kiến trúc ban đầu.",
+  "vi": {
+   "q": "Một kiến trúc sư Claude đang dẫn dắt giai đoạn khám phá (discovery) cho một giải pháp chăm sóc khách hàng mới dùng AI. Hai hoạt động nào đặc trưng cho khám phá và thu thập yêu cầu có cấu trúc cho một triển khai dựa trên Claude? (Chọn hai.)",
+   "o": {
+    "A": "Điều phối các workshop với stakeholder để làm lộ ra các ràng buộc về độ trễ, độ chính xác và tuân thủ trước khi bắt đầu xác định phạm vi.",
+    "B": "Chọn tầng mô hình Claude dựa trên kinh nghiệm dự án trước của kiến trúc sư trước khi thu thập ý kiến stakeholder.",
+    "C": "Tạo prototype ban đầu và lặp theo phản ứng của người dùng thay vì theo yêu cầu bằng văn bản.",
+    "D": "Ghi lại các tiêu chí thành công tường minh và ngưỡng thất bại sẽ chặn (gate) việc triển khai production.",
+    "E": "Hoãn việc ghi lại ràng buộc đến giai đoạn thiết kế tích hợp để tránh scope creep."
+   }
+  }
+ },
+ {
+  "number": 46,
+  "question": "You are classifying token-management tactics by where each tactic applies in the request lifecycle: 'Input Preparation,' 'Prompt Construction,' or 'Output Handling.'",
+  "options": {
+   "A": "Persist the validated output for downstream consumption and audit",
+   "B": "Order the prompt sections so cacheable content sits before per-request content",
+   "C": "Summarize prior conversation history when full history is no longer needed",
+   "D": "Validate the model's structured output against the expected schema",
+   "E": "Move stable repeated content into a cacheable prefix at the head of the prompt",
+   "F": "Trim retrieved passages to spans relevant to the user's question"
+  },
+  "domain": "D1",
+  "type": "match",
+  "choices": [
+   "Input Preparation",
+   "Prompt Construction",
+   "Output Handling"
+  ],
+  "answers": {
+   "A": "Output Handling",
+   "B": "Prompt Construction",
+   "C": "Input Preparation",
+   "D": "Output Handling",
+   "E": "Prompt Construction",
+   "F": "Input Preparation"
+  },
+  "correct": "A=Output Handling, B=Prompt Construction, C=Input Preparation, D=Output Handling, E=Prompt Construction, F=Input Preparation",
+  "explanation": "Đáp án phân loại chi tiết:\nA. Persist the validated output for downstream consumption and audit\n👉 Output Handling (Lưu trữ đầu ra đã kiểm duyệt cho các bước sau và kiểm toán)\nB. Order the prompt sections so cacheable content sits before per-request content\n👉 Prompt Construction (Sắp xếp các phần prompt để nội dung có thể cache nằm trước nội dung biến đổi theo yêu cầu)\nC. Summarize prior conversation history when full history is no longer needed\n👉 Input Preparation (Tóm tắt lịch sử trò chuyện khi không còn cần toàn bộ dữ liệu cũ)\nD. Validate the model's structured output against the expected schema\n👉 Output Handling (Xác thực đầu ra có cấu trúc của mô hình so với schema dự kiến)\nE. Move stable repeated content into a cacheable prefix at the head of the prompt\n👉 Prompt Construction (Đưa nội dung cố định lặp lại vào phần đầu prompt dưới dạng tiền tố có thể cache)\nF. Trim retrieved passages to spans relevant to the user's question\n👉 Input Preparation (Cắt gọt các đoạn văn bản truy xuất được để chỉ giữ lại phần liên quan đến câu hỏi)",
+  "vi": {
+   "q": "Bạn đang phân loại các chiến thuật quản lý token theo vị trí mỗi chiến thuật áp dụng trong vòng đời yêu cầu: 'Input Preparation' (chuẩn bị đầu vào), 'Prompt Construction' (xây dựng prompt) hoặc 'Output Handling' (xử lý đầu ra).",
+   "o": {
+    "A": "Lưu trữ đầu ra đã xác thực cho việc sử dụng hạ nguồn và kiểm toán",
+    "B": "Sắp xếp các phần prompt để nội dung có thể cache nằm trước nội dung theo từng yêu cầu",
+    "C": "Tóm tắt lịch sử hội thoại trước đó khi không còn cần toàn bộ lịch sử",
+    "D": "Xác thực đầu ra có cấu trúc của mô hình theo schema mong đợi",
+    "E": "Chuyển nội dung ổn định, lặp lại vào tiền tố có thể cache ở đầu prompt",
+    "F": "Cắt các đoạn truy xuất xuống các đoạn liên quan đến câu hỏi của người dùng"
+   }
+  }
+ },
+ {
+  "number": 47,
+  "question": "A customer support team has proposed delegating customer refund decisions to a Claude-driven workflow with no human review for refunds under 50 USD. The team's reasoning is that small refunds are low-risk and human review would erase the efficiency gain. Which Delegation-competency principle should guide your response?",
+  "options": {
+   "A": "Delegation should always include human review on every decision the workflow produces.",
+   "B": "Delegation scope should reflect the type of risk involved, not the transaction size alone.",
+   "C": "Delegation scope should be set primarily by maximizing efficiency gains across the workflow.",
+   "D": "Delegation should be avoided entirely wherever financial transactions occur in the workflow."
+  },
+  "domain": "D1",
+  "correct": "B",
+  "explanation": "Đáp án đúng: B.\nGiải thích:\nTại sao B đúng: Việc đánh giá rủi ro để giao quyền tự động hóa (Delegation competency) không thể chỉ dựa vào một ngưỡng định lượng đơn giản (như số tiền < $50). Hệ thống phải xem xét các loại rủi ro mang tính bản chất (nature of risk) — ví dụ: rủi ro lạm dụng hệ thống, gian lận lặp đi lặp lại, hoặc tác động đến tài khoản khách hàng. Do đó, quyết định giao quyền phải phản ánh bản chất/mức độ rủi ro tổng thể.\nTại sao các đáp án khác sai:\nA & D: Quá cứng nhắc, phủ nhận hoàn toàn lợi ích của tự động hóa và không thực tế trong các hệ thống quy mô lớn.\nC: Tối ưu hóa hiệu quả tự động hóa mà bỏ qua quản trị rủi ro sẽ dẫn đến lỗ hổng an ninh và thiệt hại tài chính.",
+  "vi": {
+   "q": "Một nhóm hỗ trợ khách hàng đề xuất ủy quyền các quyết định hoàn tiền cho khách hàng cho một workflow do Claude điều khiển, không có rà soát của con người với các khoản hoàn tiền dưới 50 USD. Lập luận của nhóm là các khoản hoàn tiền nhỏ có rủi ro thấp và việc rà soát của con người sẽ xóa đi lợi ích hiệu quả. Nguyên tắc nào của năng lực Delegation (ủy quyền) nên định hướng phản hồi của bạn?",
+   "o": {
+    "A": "Việc ủy quyền luôn phải có rà soát của con người cho mọi quyết định mà workflow tạo ra.",
+    "B": "Phạm vi ủy quyền nên phản ánh loại rủi ro liên quan, không chỉ riêng quy mô giao dịch.",
+    "C": "Phạm vi ủy quyền nên được đặt chủ yếu bằng cách tối đa hóa lợi ích hiệu quả trong workflow.",
+    "D": "Nên tránh hoàn toàn việc ủy quyền ở bất cứ nơi nào có giao dịch tài chính trong workflow."
+   }
+  }
+ },
+ {
+  "number": 48,
+  "question": "You are identifying inefficiency in a Claude Code workflow where each engineer manually re-explains the project's conventions and architecture in every session. Which adjustment most directly removes this inefficiency?",
+  "options": {
+   "A": "Forbid the use of Claude Code on the project entirely to avoid the session-initialization overhead, accepting that the team loses all AI-assisted development productivity for this codebase.",
+   "B": "Capture the project's conventions and architecture in a project-scoped CLAUDE.md (or equivalent persistent project-context file) committed to the repository, so each session loads it automatically.",
+   "C": "Tell each engineer to retype the project conventions and architecture context more quickly at the start of each session, reducing time lost without eliminating the repeated manual effort.",
+   "D": "Remove all documented project conventions and architectural standards so engineers have nothing to re-explain at session start, accepting the loss of consistency and shared coding standards."
+  },
+  "domain": "D1",
+  "correct": "B",
+  "explanation": "Đáp án đúng: B.\nGiải thích:\nTại sao B đúng: Tệp CLAUDE.md đặt ở thư mục gốc của repository đóng vai trò là nguồn ngữ cảnh cố định (persistent context file). Claude Code sẽ tự động đọc tệp này mỗi khi bắt đầu phiên mới, giúp tự động truyền tải các quy chuẩn coding, kiến trúc, và chỉ dẫn vận hành mà không cần con người phải nhắc lại thủ công.\nTại sao các đáp án khác sai:\nA, C, D: Không phải là giải pháp kỹ thuật hợp lý (C cấm đoán loại bỏ công cụ, C giữ nguyên điểm bất hợp lý, D phá bỏ hoàn toàn quy chuẩn của dự án).",
+  "vi": {
+   "q": "Bạn đang xác định sự thiếu hiệu quả trong một workflow Claude Code nơi mỗi kỹ sư phải tự giải thích lại thủ công các quy ước và kiến trúc của project trong mỗi phiên. Điều chỉnh nào loại bỏ trực tiếp nhất sự thiếu hiệu quả này?",
+   "o": {
+    "A": "Cấm hoàn toàn việc dùng Claude Code trong project để tránh chi phí khởi tạo phiên, chấp nhận việc nhóm mất toàn bộ năng suất phát triển có AI hỗ trợ cho codebase này.",
+    "B": "Ghi lại các quy ước và kiến trúc của project vào một CLAUDE.md phạm vi project (hoặc file ngữ cảnh project bền vững tương đương) được commit vào repository, để mỗi phiên tự động tải nó.",
+    "C": "Bảo mỗi kỹ sư gõ lại các quy ước và ngữ cảnh kiến trúc của project nhanh hơn ở đầu mỗi phiên, giảm thời gian mất đi mà không loại bỏ được công sức thủ công lặp lại.",
+    "D": "Xóa mọi quy ước project và tiêu chuẩn kiến trúc đã được ghi tài liệu để kỹ sư không còn gì phải giải thích lại ở đầu phiên, chấp nhận mất tính nhất quán và các tiêu chuẩn code chung."
+   }
+  }
+ },
+ {
+  "number": 49,
+  "question": "The compliance team has authored a regulatory disclosure procedure that must be applied identically across customer service, sales, and onboarding workflows. Which two design decisions should you include? (Select two.) Each correct answer presents part of the solution.",
+  "options": {
+   "A": "Package the procedure as a Claude Skill owned directly by the compliance team.",
+   "B": "Embed the procedure text into each workflow's system prompt at integration time.",
+   "C": "Store the procedure in a shared retrieval corpus accessible to each workflow independently.",
+   "D": "Have each workflow team rewrite the procedure for its own context.",
+   "E": "Reference the same Claude Skill from all three workflow integrations."
+  },
+  "domain": "D1",
+  "correct": "A,E",
+  "explanation": "Đáp án đúng: A, E.\nGiải thích:\nTại sao A & E đúng: Để đảm bảo quy trình được áp dụng đồng nhất (identically) và dễ dàng cập nhật/quản trị:\nA: Việc đóng gói quy trình thành một Claude Skill do chính đội ngũ tuân thủ sở hữu sẽ giúp đảm bảo tính chính xác, đúng chuẩn pháp lý và là nơi duy nhất quản lý nguồn tri thức này (single source of truth).\nE: Cả 3 quy trình (Customer Service, Sales, Onboarding) chỉ cần tham chiếu (reference) tới cùng một Skill này. Khi có thay đổi về quy định, đội tuân thủ chỉ cần cập nhật Skill một lần duy nhất, tất cả các hệ thống sẽ tự động cập nhật theo mà không bị lệch chuẩn.\nTại sao các đáp án khác sai:\nB & D: Nhúng cứng (embed) vào từng system prompt hoặc để từng nhóm tự viết lại sẽ dẫn đến tình trạng phân tán thông tin, bất đồng bộ khi quy định thay đổi và khó kiểm soát tuân thủ.\nC: Lưu trữ trong tập dữ liệu truy xuất (RAG) không đảm bảo tính thực thi chính xác từng bước như một Skill/Tool được định nghĩa rõ ràng.",
+  "vi": {
+   "q": "Nhóm tuân thủ đã soạn một quy trình công bố thông tin theo quy định phải được áp dụng giống hệt nhau trong các workflow chăm sóc khách hàng, bán hàng và onboarding. Hai quyết định thiết kế nào bạn nên đưa vào? (Chọn hai.) Mỗi đáp án đúng trình bày một phần của giải pháp.",
+   "o": {
+    "A": "Đóng gói quy trình thành một Claude Skill do nhóm tuân thủ trực tiếp sở hữu.",
+    "B": "Nhúng văn bản quy trình vào system prompt của từng workflow tại thời điểm tích hợp.",
+    "C": "Lưu quy trình trong một kho truy xuất dùng chung mà mỗi workflow truy cập độc lập.",
+    "D": "Để mỗi nhóm workflow tự viết lại quy trình cho ngữ cảnh của mình.",
+    "E": "Tham chiếu cùng một Claude Skill từ cả ba tích hợp workflow."
+   }
+  }
+ },
+ {
+  "number": 50,
+  "question": "You are compiling continuity practices that span the deployment lifecycle. Which two practices belong on the list? (Select two.) Each correct answer presents a complete solution.",
+  "options": {
+   "A": "Maintain a stakeholder register and notify the listed parties at every phase transition event.",
+   "B": "Carry the evaluation framework and reference set forward across iterations rather than rebuilding each time.",
+   "C": "Archive every phase deliverable in long-term storage to preserve a record of what was produced.",
+   "D": "Capture lessons learned at the end of each phase and surface them as inputs to the next phase.",
+   "E": "Lock decisions made in early phases to prevent revisiting them as later phases begin."
+  },
+  "domain": "D1",
+  "correct": "B,D",
+  "explanation": "Đáp án đúng: B, D.\nGiải thích:\nTại sao B & D đúng: Tính liên tục trong vòng đời triển khai hệ thống AI tập trung vào việc tái sử dụng tài nguyên đánh giá và học hỏi liên tục:\nB (Liên tục về mặt kỹ thuật/đánh giá): Giữ lại và phát triển tiếp khung đánh giá cùng bộ dữ liệu chuẩn (reference set) qua các phiên bản giúp duy trì tiêu chuẩn đo lường nhất quán và tiết kiệm tài nguyên.\nD (Liên tục về mặt quy trình): Thu thập bài học kinh nghiệm sau mỗi giai đoạn và chuyển giao làm đầu vào cho giai đoạn sau giúp hệ thống và quy trình ngày càng hoàn thiện hơn.\nTại sao các đáp án khác sai:\nA & C: Là các hoạt động quản lý dự án/hồ sơ hành chính thông thường, không mang tính cốt lõi đóng góp vào tính liên tục của giải pháp AI.\nE: Cố định quyết định và không cho phép xem xét lại khi hoàn cảnh thay đổi đi ngược lại nguyên tắc linh hoạt (agility) và quản trị kiến trúc hiện đại (ADR).",
+  "vi": {
+   "q": "Bạn đang tổng hợp các thực hành liên tục (continuity) xuyên suốt vòng đời triển khai. Hai thực hành nào thuộc danh sách? (Chọn hai.) Mỗi đáp án đúng trình bày một giải pháp hoàn chỉnh.",
+   "o": {
+    "A": "Duy trì sổ đăng ký stakeholder và thông báo cho các bên được liệt kê ở mọi sự kiện chuyển pha.",
+    "B": "Mang khung đánh giá và bộ tham chiếu đi tiếp qua các lần lặp thay vì xây lại mỗi lần.",
+    "C": "Lưu trữ mọi sản phẩm bàn giao của từng pha vào kho dài hạn để giữ hồ sơ về những gì đã được tạo ra.",
+    "D": "Ghi lại các bài học kinh nghiệm cuối mỗi pha và đưa chúng thành đầu vào cho pha tiếp theo.",
+    "E": "Khóa các quyết định đã đưa ra ở các pha đầu để ngăn việc xem xét lại chúng khi các pha sau bắt đầu."
+   }
+  }
+ }
+]

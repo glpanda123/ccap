@@ -377,7 +377,7 @@
     var DOMAIN_LIST = config.domainList || Array.from(new Set(questions.map(function(q){ return q.domain; }))).sort();
 
     var QUESTIONS_RAW = questions.map(function(q){
-      return { id: q.number, domain: q.domain, question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || '', vi: q.vi || {} };
+      return { id: q.number, domain: q.domain, question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || '', vi: q.vi || {}, type: q.type || '', choices: q.choices || [], answers: q.answers || {} };
     });
 
     var DOMAIN_COUNTS = {};
@@ -396,39 +396,75 @@
       currentPage: 1
     };
 
-    function buildShuffledSet(){
-      var qShuffled = shuffle(QUESTIONS_RAW);
-      return qShuffled.map(function(q){
-        var letters = Object.keys(q.options);
-        var shuffledLetters = shuffle(letters);
-        var newOptions = [];
-        var newLetterLabels = ['A', 'B', 'C', 'D'];
-        shuffledLetters.forEach(function(origLetter, idx){
-          var newLetter = newLetterLabels[idx];
-          newOptions.push({ display: newLetter, text: q.options[origLetter], isCorrect: origLetter === q.correct, orig: origLetter });
-        });
-        var vi = q.vi || {};
+    // "A" or "A,E" -> ['A','E']. Multi-answer questions have more than one.
+    function correctLetters(q){
+      return String(q.correct || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    }
+
+    function isMatch(q){ return q.type === 'match'; }
+    function isMulti(q){ return !isMatch(q) && q.correctCount > 1; }
+
+    // Shuffling re-letters the options (A, B, C...). Match-type questions are never
+    // shuffled: their rows are lettered statements that the explanation refers to.
+    function buildOne(q, shuffleOptions){
+      var letters = Object.keys(q.options);
+      var order = (shuffleOptions && !isMatch(q)) ? shuffle(letters) : letters;
+      var labels = 'ABCDEFGH';
+      var correct = correctLetters(q);
+      var newOptions = order.map(function(origLetter, idx){
         return {
-          id: q.id, domain: q.domain, question: q.question, explanation: q.explanation,
-          question_vi: vi.q || '', explanation_vi: vi.e || '', options_vi: vi.o || {},
-          options: newOptions
+          display: (shuffleOptions && !isMatch(q)) ? labels.charAt(idx) : origLetter,
+          text: q.options[origLetter],
+          isCorrect: isMatch(q) ? false : correct.indexOf(origLetter) !== -1,
+          answer: isMatch(q) ? q.answers[origLetter] : null,
+          orig: origLetter
         };
       });
+      var vi = q.vi || {};
+      return {
+        id: q.id, domain: q.domain, question: q.question, explanation: q.explanation,
+        question_vi: vi.q || '', explanation_vi: vi.e || '', options_vi: vi.o || {},
+        type: q.type, choices: q.choices, correctCount: correct.length,
+        options: newOptions
+      };
+    }
+
+    function buildShuffledSet(){
+      return shuffle(QUESTIONS_RAW).map(function(q){ q.correctCount = correctLetters(q).length; return buildOne(q, true); });
     }
 
     function buildOrderedSet(){
-      return QUESTIONS_RAW.map(function(q){
-        var letters = Object.keys(q.options);
-        var newOptions = letters.map(function(origLetter){
-          return { display: origLetter, text: q.options[origLetter], isCorrect: origLetter === q.correct, orig: origLetter };
-        });
-        var vi = q.vi || {};
-        return {
-          id: q.id, domain: q.domain, question: q.question, explanation: q.explanation,
-          question_vi: vi.q || '', explanation_vi: vi.e || '', options_vi: vi.o || {},
-          options: newOptions
-        };
-      });
+      return QUESTIONS_RAW.map(function(q){ q.correctCount = correctLetters(q).length; return buildOne(q, false); });
+    }
+
+    // A pending selection is a letter (single), an array of letters (multi) or a
+    // {optionLetter: choice} map (match). "Has any answer" is what counts as answered.
+    function hasSelection(sel){
+      if (!sel) return false;
+      if (Array.isArray(sel)) return sel.length > 0;
+      if (typeof sel === 'object') return Object.keys(sel).length > 0;
+      return true;
+    }
+
+    function selectionLabel(q, sel){
+      if (Array.isArray(sel)) return sel.join(', ');
+      if (typeof sel === 'object') return Object.keys(sel).length + '/' + q.options.length + ' rows';
+      return sel;
+    }
+
+    function pickedList(sel){
+      if (Array.isArray(sel)) return sel;
+      return sel ? [sel] : [];
+    }
+
+    function gradeSelection(q, sel){
+      if (!hasSelection(sel)) return false;
+      if (isMatch(q)) {
+        return q.options.every(function(o){ return sel[o.display] === o.answer; });
+      }
+      var picked = pickedList(sel);
+      var want = q.options.filter(function(o){ return o.isCorrect; }).map(function(o){ return o.display; });
+      return picked.length === want.length && want.every(function(l){ return picked.indexOf(l) !== -1; });
     }
 
     function buildQuestionSet(){
@@ -527,7 +563,7 @@
         var trackInner, pctLabel;
 
         if (!state.submitted) {
-          var selectedCount = domainQs.filter(function(q){ return state.selections[q.id]; }).length;
+          var selectedCount = domainQs.filter(function(q){ return hasSelection(state.selections[q.id]); }).length;
           var pctSelected = total > 0 ? Math.round((selectedCount / total) * 100) : 0;
           trackInner = '<div class="dstat-fill" style="width:' + pctSelected + '%;background:' + barColor + ';"></div>';
           pctLabel = selectedCount + '/' + total + ' selected';
@@ -614,20 +650,23 @@
 
         var statusClass, statusText;
         if (state.submitted) {
-          if (answer && answer.picked) {
+          if (answer && hasSelection(answer.picked)) {
             statusClass = answer.correct ? 'submitted-correct' : 'submitted-incorrect';
             statusText = answer.correct ? '✓ Correct' : '✗ Incorrect';
           } else {
             statusClass = 'submitted-incorrect';
             statusText = '— Not answered';
           }
-        } else if (pendingPick) {
+        } else if (hasSelection(pendingPick)) {
           statusClass = 'pending';
-          statusText = 'Selected: ' + pendingPick;
+          statusText = 'Selected: ' + selectionLabel(q, pendingPick);
         } else {
           statusClass = 'unanswered';
           statusText = 'Unanswered';
         }
+        var hintText = isMatch(q) ? 'Choose one answer for every row'
+          : (isMulti(q) ? 'Select ' + q.correctCount : '');
+        if (hintText && !state.submitted) statusText += ' · ' + hintText;
 
         var qhead = document.createElement('div');
         qhead.className = 'qhead';
@@ -662,21 +701,60 @@
         var optsWrap = document.createElement('div');
         optsWrap.className = 'options';
 
+        var pickedNow = state.submitted ? pickedList(answer ? answer.picked : null) : pickedList(pendingPick);
+
         q.options.forEach(function(opt){
+          if (isMatch(q)) {
+            var rowSel = state.submitted ? (answer && answer.picked ? answer.picked[opt.display] : null) : (pendingPick || {})[opt.display];
+            var row = document.createElement('div');
+            row.className = 'match-row';
+            var label = document.createElement('div');
+            label.className = 'match-label';
+            label.innerHTML = '<span class="letter">' + opt.display + '</span><span class="otext">' + escapeHtml(opt.text) + '</span>';
+            row.appendChild(label);
+            var group = document.createElement('div');
+            group.className = 'match-choices';
+            q.choices.forEach(function(choice){
+              var cb = document.createElement('button');
+              cb.type = 'button';
+              cb.className = 'match-choice';
+              cb.textContent = choice;
+              if (state.submitted) {
+                if (choice === rowSel && choice === opt.answer) cb.classList.add('correct-pick');
+                else if (choice === rowSel) cb.classList.add('wrong-pick');
+                else if (choice === opt.answer) cb.classList.add('reveal-correct');
+              } else {
+                if (choice === rowSel) cb.classList.add('selected-pending');
+                cb.onclick = function(){ handleMatchSelect(q.id, opt.display, choice); };
+              }
+              group.appendChild(cb);
+            });
+            row.appendChild(group);
+            optsWrap.appendChild(row);
+            var rowVi = (q.options_vi || {})[opt.orig];
+            if (rowVi) {
+              var rowViBox = document.createElement('div');
+              rowViBox.className = 'opt-vi';
+              rowViBox.textContent = rowVi;
+              optsWrap.appendChild(rowViBox);
+            }
+            return;
+          }
+
           var optBtn = document.createElement('button');
           optBtn.className = 'opt';
           optBtn.type = 'button';
 
+          var isPicked = pickedNow.indexOf(opt.display) !== -1;
           if (state.submitted) {
-            var pickedLetter = answer ? answer.picked : null;
-            if (opt.display === pickedLetter && opt.isCorrect) {
+            if (isPicked && opt.isCorrect) {
               optBtn.classList.add('correct-pick');
-            } else if (opt.display === pickedLetter && !opt.isCorrect) {
+            } else if (isPicked && !opt.isCorrect) {
               optBtn.classList.add('wrong-pick');
             } else if (opt.isCorrect) {
               optBtn.classList.add('reveal-correct');
             }
-          } else if (pendingPick === opt.display) {
+          } else if (isPicked) {
             optBtn.classList.add('selected-pending');
           }
 
@@ -703,7 +781,7 @@
         if (state.submitted) {
           var fb = document.createElement('div');
           fb.className = 'feedback show ' + (answer && answer.correct ? 'correct' : 'incorrect');
-          var verdictText = (answer && answer.picked)
+          var verdictText = (answer && hasSelection(answer.picked))
             ? (answer.correct ? '✓ Correct' : '✗ Not quite')
             : '✗ Not answered';
           fb.innerHTML =
@@ -719,8 +797,19 @@
       });
     }
 
+    function findQuestion(qid){
+      return state.order.filter(function(q){ return q.id === qid; })[0];
+    }
+
     function handleSelect(qid, pickedDisplay){
-      if (state.selections[qid] === pickedDisplay) {
+      var q = findQuestion(qid);
+      if (q && isMulti(q)) {
+        var cur = pickedList(state.selections[qid]).slice();
+        var at = cur.indexOf(pickedDisplay);
+        if (at !== -1) cur.splice(at, 1); else cur.push(pickedDisplay);
+        cur.sort();
+        if (cur.length) state.selections[qid] = cur; else delete state.selections[qid];
+      } else if (state.selections[qid] === pickedDisplay) {
         delete state.selections[qid];
       } else {
         state.selections[qid] = pickedDisplay;
@@ -728,9 +817,16 @@
       render();
     }
 
+    function handleMatchSelect(qid, rowLetter, choice){
+      var cur = Object.assign({}, state.selections[qid] || {});
+      if (cur[rowLetter] === choice) delete cur[rowLetter]; else cur[rowLetter] = choice;
+      if (Object.keys(cur).length) state.selections[qid] = cur; else delete state.selections[qid];
+      render();
+    }
+
     function submitExam(){
       var tot = currentTotal();
-      var unansweredCount = state.order.filter(function(q){ return !state.selections[q.id]; }).length;
+      var unansweredCount = state.order.filter(function(q){ return !hasSelection(state.selections[q.id]); }).length;
       if (unansweredCount > 0) {
         var proceed = window.confirm(
           'You have ' + unansweredCount + ' unanswered question(s) out of ' + tot + '. ' +
@@ -742,8 +838,7 @@
       var answers = {};
       state.order.forEach(function(q){
         var picked = state.selections[q.id] || null;
-        var correct = picked ? q.options.filter(function(o){ return o.display === picked; })[0].isCorrect : false;
-        answers[q.id] = { picked: picked, correct: correct };
+        answers[q.id] = { picked: picked, correct: gradeSelection(q, picked) };
       });
 
       state.answers = answers;
@@ -755,7 +850,7 @@
 
     function updateScorebar(){
       var tot = currentTotal();
-      var selectedCount = Object.keys(state.selections).length;
+      var selectedCount = state.order.filter(function(q){ return hasSelection(state.selections[q.id]); }).length;
       var values = Object.keys(state.answers).map(function(k){ return state.answers[k]; });
       var correctCount = values.filter(function(a){ return a.correct; }).length;
 

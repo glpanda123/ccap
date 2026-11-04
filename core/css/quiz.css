@@ -262,3 +262,17 @@ body.quiz-exam footer.summary p{margin:0;color:var(--muted);font-size:0.88rem;}
   body.quiz-exam .stat{font-size:0.78rem;}
   body.quiz-exam .reset{padding:7px 11px;font-size:0.78rem;}
 }
+
+/* Multi-line stems/explanations (e.g. CAA-P) and match-type (yes/no, category) rows. */
+body.quiz-exam .qtext,body.quiz-exam .feedback .explain{white-space:pre-line;}
+body.quiz-exam .match-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:space-between;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);}
+body.quiz-exam .match-label{display:flex;gap:10px;align-items:flex-start;flex:1 1 320px;min-width:0;font-size:0.9rem;}
+body.quiz-exam .match-label .letter{font-weight:700;color:var(--accent);flex:none;}
+body.quiz-exam .match-choices{display:flex;flex-wrap:wrap;gap:6px;}
+body.quiz-exam .match-choice{font:inherit;font-size:0.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;}
+body.quiz-exam .match-choice:hover{background:var(--surface-hover);}
+body.quiz-exam .match-choice.selected-pending{border-color:var(--accent);background:var(--highlight);font-weight:600;}
+body.quiz-exam .match-choice.correct-pick{border-color:var(--green);background:var(--green-bg);color:var(--feedback-correct-text);font-weight:600;}
+body.quiz-exam .match-choice.wrong-pick{border-color:var(--red);background:var(--red-bg);color:var(--feedback-incorrect-text);font-weight:600;}
+body.quiz-exam .match-choice.reveal-correct{border-color:var(--green);border-style:dashed;}
+body.quiz-exam.quiz-exam .qcard.answered .match-choice{cursor:default;}
