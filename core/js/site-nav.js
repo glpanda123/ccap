@@ -42,6 +42,12 @@
       if (isActive) initialLabel = label;
       var activeClass = isActive ? ' active' : '';
 
+      // A cert can point its quiz tab straight at one exam: CERT_NAV.directQuiz = 'exam'.
+      if (tab.id === 'quiz' && nav.directQuiz && window.CERT_ID) {
+        var qp = 'quiz.html?cert=' + encodeURIComponent(window.CERT_ID) + '&quiz=' + encodeURIComponent(nav.directQuiz);
+        var qhref = indexPath === '' ? '../../core/' + qp : qp;
+        return '<a class="tab-btn' + activeClass + '" data-tab="quiz" data-label="' + label + '" href="' + qhref + '">' + tab.label + '</a>';
+      }
       if (isLocal) {
         return '<button type="button" class="tab-btn' + activeClass + '" data-tab="' + tab.id + '" data-label="' + label + '">' + tab.label + '</button>';
       }

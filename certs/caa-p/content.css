@@ -145,3 +145,18 @@ table.objs td{font-size:0.8rem;}
   .dpill{flex:1 1 0;min-width:0;padding:8px 0;text-align:center;font-size:0.85rem;}
   .dpill .dname{display:none;}
 }
+
+/* Mobile: domain chips share equal widths (2 columns) */
+@media (max-width:700px){
+  .weights{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .weight-chip{min-width:0;width:auto;padding:9px 10px;font-size:0.82rem;}
+  .weight-chip small{font-size:0.66rem;line-height:1.25;}
+}
+
+/* Mobile: wide tables scroll inside themselves instead of stretching the page */
+@media (max-width:700px){
+  table.cheat{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.cheat.official td,table.cheat.official th{min-width:120px;}
+  table.objs td,table.objs th{min-width:120px;}
+  table.objs td:first-child,table.objs th:first-child{min-width:44px;}
+}
