@@ -24,7 +24,7 @@
       <b>1) Dotted-underline words</b> — glossary terms. Hover (or tap) to see the Vietnamese meaning.<br>
       <b>2) VI badge</b> — click it to show a Vietnamese explanation under the paragraph; click again to hide it.
     </div>
-    <p>The five domains below group the questions by topic. They are <b>not</b> official exam weights — the numbers show how many questions in the two banks fall into each:</p>
+    <p>The Lesson tab groups the questions into five <b>topic areas</b> (numbers = questions in the two banks). The official blueprint has 7 domains with real weights — see below. Both views cover the same material:</p>
     <div class="weights"><div class="weight-chip w1">D1 · 14 Q<small>Solution Architecture &amp; Patterns</small></div><div class="weight-chip w2">D2 · 23 Q<small>Claude Code, MCP &amp; Configuration</small></div><div class="weight-chip w3">D3 · 30 Q<small>Safety, Security &amp; Compliance</small></div><div class="weight-chip w4">D4 · 22 Q<small>Evaluation, Operations &amp; Optimization</small></div><div class="weight-chip w5">D5 · 24 Q<small>Stakeholders, Lifecycle &amp; Communication</small></div></div>
     <div class="callout">
       <p class="glossary-zone" style="margin:0;">Strategy: the exam rewards <b>judgment between plausible options</b>. The right answer is usually the specific, measurable, mechanism-level one (enforce at the retrieval layer, narrow allow-list, ADR with all fields) while the distractors are absolute, skip a step, or pair a control with the wrong risk. Each principle links to the exact questions it explains.</p>
@@ -65,6 +65,65 @@
       </ul>
     </div>
   </div>
+
+  <h2 class="section-title" id="exam">🎫 The exam at a glance</h2>
+  <p class="section-desc">Facts from the Study Guide and tips deck in <code>reference/</code>. The exam tests <b>design decisions and trade-offs</b>, not configuration trivia.</p>
+  <div class="glance"><div class="glance-card"><div class="big">63</div><div class="lbl">standalone items</div><div class="sm glossary-zone">Multiple-choice + multiple-response; each item says how many answers to pick. No long scenarios. <span class="vi-icon" data-vi="63 câu độc lập, chọn 1 hoặc nhiều đáp án (đề ghi rõ chọn mấy), không có scenario dài.">VI</span></div></div><div class="glance-card"><div class="big">120</div><div class="lbl">minutes</div><div class="sm glossary-zone">≈ 1 min 54 s per item. <span class="vi-icon" data-vi="120 phút, trung bình ≈ 1 phút 54 giây mỗi câu.">VI</span></div></div><div class="glance-card"><div class="big">720</div><div class="lbl">to pass</div><div class="sm glossary-zone">Scaled 100–1,000 — NOT 72% correct. Domain percentages are informational only. <span class="vi-icon" data-vi="Điểm quy đổi 100–1.000, đậu ở 720 — KHÔNG phải đúng 72%. Tỷ lệ theo domain chỉ để tham khảo.">VI</span></div></div><div class="glance-card"><div class="big">$175</div><div class="lbl">per attempt</div><div class="sm glossary-zone">Pearson VUE, online (OnVUE) or test center. No prerequisite. <span class="vi-icon" data-vi="US$175 mỗi lần, thi qua Pearson VUE online hoặc tại test center. Không có điều kiện tiên quyết.">VI</span></div></div><div class="glance-card"><div class="big">12</div><div class="lbl">months valid</div><div class="sm glossary-zone">On-time renewal is a free, non-proctored assessment; lapsed = full retake. <span class="vi-icon" data-vi="Hiệu lực 12 tháng; gia hạn đúng hạn là bài đánh giá miễn phí, không giám thị; để hết hạn = thi lại toàn bộ.">VI</span></div></div></div>
+
+  <h2 class="section-title" id="official">📊 Official domains &amp; weights</h2>
+  <p class="section-desc glossary-zone">The real blueprint has <b>7 domains</b> (items ≈ weight × 63). <b>Integration (D3) is the largest.</b> Some items span domains, so every constraint must hold at once — skip no domain. The Lesson tab groups the same material into 5 topic areas; this table shows where each official domain lives.</p>
+  <table class="cheat official">
+    <tr><th>Domain</th><th>Name</th><th>Weight · items</th><th>Where to study in the Lesson tab</th></tr>
+<tr><td><b>D1</b></td><td class="glossary-zone">Solution design &amp; architecture</td><td>17% · ≈ 11</td><td class="glossary-zone">Lesson D1 + D5 (value pillars)</td></tr>
+<tr><td><b>D2</b></td><td class="glossary-zone">Claude models, prompting &amp; context engineering</td><td>13% · ≈ 8</td><td class="glossary-zone">Lesson D1 (prompting) + D4 (model choice, caching)</td></tr>
+<tr><td><b>D3</b></td><td class="glossary-zone">Integration</td><td>19% · ≈ 12</td><td class="glossary-zone">Lesson D1 (protocols, RAG) + D2 (MCP, tools) + D3 (RBAC, identity)</td></tr>
+<tr><td><b>D4</b></td><td class="glossary-zone">Evaluation, testing &amp; optimization</td><td>16% · ≈ 10</td><td class="glossary-zone">Lesson D4</td></tr>
+<tr><td><b>D5</b></td><td class="glossary-zone">Governance, safety &amp; risk management</td><td>14% · ≈ 9</td><td class="glossary-zone">Lesson D3</td></tr>
+<tr><td><b>D6</b></td><td class="glossary-zone">Stakeholder communication &amp; lifecycle management</td><td>14% · ≈ 9</td><td class="glossary-zone">Lesson D5</td></tr>
+<tr><td><b>D7</b></td><td class="glossary-zone">Developer productivity &amp; operational enablement</td><td>7% · ≈ 4</td><td class="glossary-zone">Lesson D2 (Claude Code)</td></tr>
+  </table>
+
+  <h2 class="section-title" id="routine">⏱️ Read one item in 2 minutes</h2>
+  <div class="tip-block"><ol>
+<li class="glossary-zone"><b>Read the ask.</b> Read the last sentence and how many answers to pick first. <span class="vi-icon" data-vi="Đọc câu cuối và số đáp án cần chọn trước.">VI</span></li>
+<li class="glossary-zone"><b>Mark constraints.</b> SLA, regulation, data boundary, stated priority. <span class="vi-icon" data-vi="Đánh dấu ràng buộc: SLA, quy định, ranh giới dữ liệu, ưu tiên đã nêu.">VI</span></li>
+<li class="glossary-zone"><b>Eliminate.</b> Drop every option that breaks a hard constraint. <span class="vi-icon" data-vi="Loại mọi phương án vi phạm ràng buộc cứng.">VI</span></li>
+<li class="glossary-zone"><b>Compare the rest.</b> On the stated priority, cost and simplicity. <span class="vi-icon" data-vi="So các phương án còn lại theo ưu tiên đã nêu, chi phí và độ đơn giản.">VI</span></li>
+<li class="glossary-zone"><b>Over 2 minutes?.</b> Best guess, flag it, move on. <span class="vi-icon" data-vi="Quá 2 phút? Chọn tạm, flag, đi tiếp.">VI</span></li>
+  </ol>
+  <p class="glossary-zone" style="margin:10px 0 0;color:var(--muted);font-size:0.86rem;">Pace checkpoints: item 21 ≈ 40 min · item 42 ≈ 80 min · item 63 ≈ 110 min. <span class="vi-icon" data-vi="Mốc để tự kiểm tra tốc độ: câu 21 ≈ 40 phút, câu 42 ≈ 80 phút, câu 63 ≈ 110 phút.">VI</span></p></div>
+
+  <h2 class="section-title" id="path">🧭 Your study path</h2>
+  <div class="tip-block"><ol>
+<li class="glossary-zone"><b>Take a full mock once.</b> 63 items in 120 minutes under real exam conditions (use the question map and timer). 72% is a readiness signal, not your score. <span class="vi-icon" data-vi="Làm trọn một đề 63 câu/120 phút như thi thật. 72% chỉ là tín hiệu sẵn sàng, không phải điểm thật.">VI</span></li>
+<li class="glossary-zone"><b>Classify every miss.</b> Knowledge gap, misread, or distractor trap. Review lucky guesses too. <span class="vi-icon" data-vi="Phân loại mỗi câu sai: hổng kiến thức, đọc nhầm, hay dính bẫy đáp án nhiễu. Xem lại cả câu đoán may.">VI</span></li>
+<li class="glossary-zone"><b>Study by topic.</b> Weakest topics first; write why each wrong option is wrong. <span class="vi-icon" data-vi="Học theo chủ đề yếu nhất trước; viết ra vì sao từng đáp án sai là sai.">VI</span></li>
+<li class="glossary-zone"><b>Retake a few days later.</b> Check that the old error patterns are gone. <span class="vi-icon" data-vi="Làm lại sau vài ngày để kiểm tra các kiểu lỗi cũ đã hết chưa.">VI</span></li>
+  </ol>
+  <p class="glossary-zone" style="margin:10px 0 0;">Where to start depends on your background:</p>
+  <table class="cheat" style="margin-top:8px;"><tr><th>You are…</th><th>Focus on</th></tr>
+<tr><td class="glossary-zone"><b>Not using Claude at work yet</b></td><td class="glossary-zone">D1–D3 (official): where Claude fits and how to design. <span class="vi-icon" data-vi="Chưa dùng Claude trong công việc → tập trung D1–D3: Claude phù hợp ở đâu, thiết kế thế nào.">VI</span></td></tr>
+<tr><td class="glossary-zone"><b>Using Claude daily (chat, code)</b></td><td class="glossary-zone">D1, D3, D5: from using Claude to designing systems. <span class="vi-icon" data-vi="Dùng Claude hằng ngày → D1, D3, D5: từ người dùng sang thiết kế hệ thống.">VI</span></td></tr>
+<tr><td class="glossary-zone"><b>Built with the API or agents</b></td><td class="glossary-zone">D3–D5: security, evals, guardrails — the common misses. <span class="vi-icon" data-vi="Đã build với API/agent → D3–D5: bảo mật, đánh giá, guardrail — nơi hay sai nhất.">VI</span></td></tr>
+<tr><td class="glossary-zone"><b>Already took a mock</b></td><td class="glossary-zone">The 5 trap patterns (Tip tab) and booking the exam. <span class="vi-icon" data-vi="Đã làm đề thử → xem 5 mẫu bẫy ở tab Tip và đặt lịch thi.">VI</span></td></tr>
+  </table></div>
+
+  <h2 class="section-title" id="logistics">🗓️ Booking, retakes &amp; dates</h2>
+  <div class="tip-block"><ul>
+<li class="glossary-zone"><b>Retakes.</b> Wait 14 → 30 → 90 days between attempts; at most 4 attempts per rolling 12 months; every attempt is charged. <span class="vi-icon" data-vi="Thi lại: chờ 14 → 30 → 90 ngày; tối đa 4 lần trong 12 tháng cuốn chiếu; lần nào cũng tính phí.">VI</span></li>
+<li class="glossary-zone"><b>Reschedule / cancel.</b> The Study Guide says ≥ 24 h ahead; the Pearson VUE page quoted in the tips deck says ≥ 48 h. A later change or a no-show forfeits the fee — plan for 48 h. The ID name must match exactly. Switching between online and test center = cancel, then book anew. <span class="vi-icon" data-vi="Đổi/hủy lịch: Study Guide ghi trước ≥ 24 giờ, trang Pearson VUE trích trong bài tips ghi ≥ 48 giờ. Đổi muộn hoặc vắng mặt sẽ mất phí — nên tính 48 giờ. Tên trên giấy tờ phải khớp chính xác. Đổi giữa thi online và test center = hủy rồi đặt lịch mới.">VI</span></li>
+<li class="glossary-zone"><b>Exam content change — 7 Dec 2026.</b> Per the tips deck (Pearson VUE, accessed 28 Oct 2026): updated exam guide released 17 Nov; latest first attempt that still leaves one retake ≈ 22 Nov (6 Dec minus the 14-day wait); last day of current content 6 Dec; new content from 7 Dec. Verify these dates on Pearson VUE before booking. <span class="vi-icon" data-vi="Thay đổi nội dung thi — 7/12/2026: theo bài tips (Pearson VUE, truy cập 28/10/2026): hướng dẫn thi cập nhật phát hành 17/11; lần thi đầu muộn nhất còn chừa một lần thi lại ≈ 22/11 (6/12 trừ 14 ngày chờ); ngày cuối của nội dung hiện tại 6/12; nội dung mới từ 7/12. Hãy kiểm tra lại các mốc ngày này trên Pearson VUE trước khi đặt lịch.">VI</span></li>
+<li class="glossary-zone"><b>Partner offer.</b> The deck notes that FPT exams are currently free: Global Premier partners get 100% off until 31 Dec 2026, retakes included, by registering with a company email. Confirm with your company before relying on it. <span class="vi-icon" data-vi="Ưu đãi đối tác: bài tips nêu thi qua FPT hiện miễn phí — đối tác Global Premier được giảm 100% đến 31/12/2026, gồm cả thi lại, khi đăng ký bằng email công ty. Hãy xác nhận với công ty trước khi dựa vào ưu đãi này.">VI</span></li>
+  </ul></div>
+
+  <h2 class="section-title" id="kit">📁 Reference kit</h2>
+  <p class="section-desc">Material in <code>certs/caa-p/reference/</code> (compiled by HungTD59). Study first, then practice.</p>
+  <div class="tip-block"><ul>
+<li class="glossary-zone"><b>CCAR-P Study Guide (.md)</b> — Bilingual EN–VI: exam overview, 7 domains / 38 objectives, cross-domain traps, 25 golden rules. Read domain by domain before answering items.</li>
+<li class="glossary-zone"><b>Explanatory Interactive Study (.html.md)</b> — 120 item patterns across 7 domains: answer first, then see why the right option wins and which golden rules apply.</li>
+<li class="glossary-zone"><b>Interactive Quiz (.html.md)</b> — 120 items with explanations; filter by domain; random sets of 20 or 60.</li>
+<li class="glossary-zone"><b>Exam Simulation (.html.md)</b> — 63 items · 120 minutes · no feedback until submit; a blueprint-weighted random set or the original mock set.</li>
+  </ul></div>
 </section>
 
 <section class="tab-panel" data-tab="lesson" id="tab-lesson">
@@ -373,6 +432,18 @@
     <tr><td class="glossary-zone">Present to execs + engineers</td><td class="glossary-zone">Decision &amp; outcomes &amp; trade-offs first, technical rationale after <span class="vi-icon" data-vi="Trình bày cho lãnh đạo + kỹ sư → quyết định, kết quả, đánh đổi trước; kỹ thuật sau">VI</span></td></tr>
     <tr><td class="glossary-zone">Document a decision for audit/onboarding</td><td class="glossary-zone">ADR (context, decision, alternatives, consequences, date, authors) <span class="vi-icon" data-vi="Ghi quyết định cho kiểm toán/onboarding → ADR">VI</span></td></tr>
     <tr><td class="glossary-zone">Which steps come BEFORE pilot / instrument / experiment?</td><td class="glossary-zone">Define/identify steps first; analysis, rollout, iteration come after <span class="vi-icon" data-vi="Bước nào trước pilot / instrument / thí nghiệm? → bước xác định/định nghĩa trước; phân tích, nhân rộng, lặp sau">VI</span></td></tr>
+    <tr><td class="glossary-zone">A rule must ALWAYS / NEVER hold in Claude Code</td><td class="glossary-zone">Hooks or permission settings — CLAUDE.md is only guidance <span class="vi-icon" data-vi="Quy tắc luôn/không bao giờ được vi phạm trong Claude Code → hook hoặc permission; CLAUDE.md chỉ là hướng dẫn">VI</span></td></tr>
+    <tr><td class="glossary-zone">Org-wide Claude Code rollout</td><td class="glossary-zone">Managed settings + approved plugin marketplace + scoped permissions <span class="vi-icon" data-vi="Triển khai Claude Code toàn tổ chức → managed settings + marketplace plugin được duyệt + permission theo phạm vi">VI</span></td></tr>
+    <tr><td class="glossary-zone">Agent holds tools staff never need (refund, delete account)</td><td class="glossary-zone">Remove them entirely — not log, confirm, or a bigger model <span class="vi-icon" data-vi="Agent có tool nhân viên không cần (hoàn tiền, xóa tài khoản) → gỡ hẳn, không phải log/xác nhận/model lớn hơn">VI</span></td></tr>
+    <tr><td class="glossary-zone">Stated priority: accuracy first, latency second</td><td class="glossary-zone">Keep accuracy: reject −38% latency if it costs 2% accuracy <span class="vi-icon" data-vi="Ưu tiên đã nêu: độ chính xác trước, latency sau → giữ độ chính xác, bỏ phương án giảm 38% latency nếu mất 2% chính xác">VI</span></td></tr>
+    <tr><td class="glossary-zone">Requirement is per category / region / language</td><td class="glossary-zone">Measure per slice — a 96% aggregate can hide a failing type <span class="vi-icon" data-vi="Yêu cầu theo từng nhóm/vùng/ngôn ngữ → đo theo slice; 96% tổng thể có thể che một nhóm đang hỏng">VI</span></td></tr>
+    <tr><td class="glossary-zone">Prompt caching never hits</td><td class="glossary-zone">Exact prefix: move date / user name to the tail (tools → system → messages) <span class="vi-icon" data-vi="Prompt caching không bao giờ trúng → prefix phải khớp chính xác: đưa ngày/tên user xuống cuối">VI</span></td></tr>
+    <tr><td class="glossary-zone">Non-urgent bulk work</td><td class="glossary-zone">Message Batches API (asynchronous, cheaper) <span class="vi-icon" data-vi="Việc hàng loạt không gấp → Message Batches API (bất đồng bộ, rẻ hơn)">VI</span></td></tr>
+    <tr><td class="glossary-zone">Retrieved fragments lose their governing section</td><td class="glossary-zone">Chunk by section/clause and prepend the heading path before embedding <span class="vi-icon" data-vi="Đoạn retrieve mất mục chi phối → chunk theo mục/điều khoản và gắn đường dẫn tiêu đề trước khi embed">VI</span></td></tr>
+    <tr><td class="glossary-zone">Shared procedure copied into many prompts</td><td class="glossary-zone">One owned, versioned Skill referenced by every workflow <span class="vi-icon" data-vi="Quy trình dùng chung bị chép vào nhiều prompt → một Skill có chủ sở hữu, có version, mọi workflow cùng tham chiếu">VI</span></td></tr>
+    <tr><td class="glossary-zone">High acceptance rate but experts override the AI</td><td class="glossary-zone">Scope gap: check inputs experts use that the AI never sees <span class="vi-icon" data-vi="Tỷ lệ chấp nhận cao nhưng chuyên gia vẫn ghi đè → khoảng trống phạm vi: kiểm tra đầu vào mà chuyên gia dùng nhưng AI không thấy">VI</span></td></tr>
+    <tr><td class="glossary-zone">A new model version is released</td><td class="glossary-zone">Retest with the existing eval suite; pin versions; revisit via a new ADR <span class="vi-icon" data-vi="Có phiên bản model mới → test lại bằng bộ eval hiện có; ghim version; xem lại quyết định bằng ADR mới">VI</span></td></tr>
+    <tr><td class="glossary-zone">Pattern selection</td><td class="glossary-zone">Pattern ladder: augmented LLM → chaining → routing → parallel → orchestrator-workers → evaluator-optimizer → agent → multi-agent — stop at the first fit <span class="vi-icon" data-vi="Chọn pattern → thang pattern, dừng ở bậc đầu tiên phù hợp">VI</span></td></tr>
   </table>
 
   <div class="callout warn" style="margin-top:16px;">
@@ -380,12 +451,219 @@
   </div>
 
   <h2 class="section-title" id="tips">💡 Tip &amp; Tricks Ôn Thi CAA-P</h2>
-  <p class="section-desc">Mẹo làm bài rút ra từ cách ra đề của hai bộ Practice Exam.</p>
+  <p class="section-desc">Mẹo làm bài rút ra từ hai bộ Practice Exam và tài liệu tham khảo (Study Guide + tips deck của HungTD59).</p>
+
+  <div class="tip-block">
+    <h3>🪤 5 mẫu bẫy gây sai nhiều nhất</h3>
+    <ul>
+<li><b>Từ tuyệt đối</b> — “always”, “every”, “regardless”, “most capable”, “most recent” thường là bẫy — trừ khi một ràng buộc cứng biện minh cho chúng (ví dụ review mọi quyết định tiền bạc).</li>
+<li><b>Phần thêm “nghe hợp lý”</b> — Chọn đúng đáp án đầu, rồi chọn thêm một đáp án chỉ “nghe có lý”. Hãy tự hỏi: “đúng, hay chỉ hợp lý?”. Câu chọn 2 thường là hai nửa của cùng một cách sửa (Skill có chủ sở hữu + mọi workflow tham chiếu Skill đó; OAuth theo user + actor attribution).</li>
+<li><b>Phát hiện ≠ Chặn</b> — Log, SIEM, dashboard chỉ phát hiện; classifier, schema, grounding và RBAC trước retrieval mới thực sự chặn.</li>
+<li><b>Sai thứ tự bước</b> — Yêu cầu, metric, slice, SLO, giả thuyết đi TRƯỚC khi chạy; dashboard, runbook, bản ghi kết quả đi SAU.</li>
+<li><b>Tiết kiệm làm giảm chất lượng</b> — Cache prefix ổn định và các đoạn lặp lại, cắt phần truy xuất thừa — đừng cắt nội dung theo cách làm giảm độ chính xác.</li>
+    </ul>
+  </div>
+
+  <div class="tip-block">
+    <h3>🛡️ Detect ≠ Block</h3>
+    <table class="cheat">
+<tr><td><b>Chỉ phát hiện (Detect only)</b></td><td>Log, SIEM · Review định kỳ · Dashboard, cảnh báo · Hỏi người dùng xác nhận → bạn thấy vấn đề sau khi nó đã xảy ra.</td></tr>
+<tr><td><b>Thực sự chặn (Actually block)</b></td><td>Output classifier, scoped refusal · Schema validation · RBAC trước retrieval · Gỡ capability không cần thiết → vấn đề không lọt qua được. Nhớ: prompt không phải là một control.</td></tr>
+    </table>
+  </div>
+
+  <div class="tip-block">
+    <h3>📐 Specify first, execute later</h3>
+    <table class="cheat"><tr><th>Chủ đề</th><th>Làm TRƯỚC (đặc tả)</th><th>Làm SAU</th></tr>
+<tr><td><b>Chọn model</b></td><td>Yêu cầu → ứng viên</td><td>Test trên mẫu đại diện → model nhẹ nhất đạt chuẩn</td></tr>
+<tr><td><b>Đánh giá (Evaluate)</b></td><td>Metric + slice → dataset có nhãn theo slice</td><td>Chạy eval → dashboard, review</td></tr>
+<tr><td><b>Vận hành (Operate)</b></td><td>Metric + slice → SLO + error budget</td><td>Instrument → dashboard, runbook</td></tr>
+<tr><td><b>Thí nghiệm (Experiment)</b></td><td>Giả thuyết + chỉ số chính → power + cỡ mẫu</td><td>Chạy đủ cỡ mẫu → quyết định, không dừng sớm</td></tr>
+    </table>
+  </div>
+
+  <div class="tip-block">
+    <h3>🏆 25 Golden Rules</h3>
+    <ol>
+<li class="glossary-zone">Eliminate options that break a hard constraint (SLA, compliance, stated priority) first. <span class="vi-icon" data-vi="Loại trước các phương án vi phạm ràng buộc cứng (SLA, compliance, ưu tiên đã nêu).">VI</span></li>
+<li class="glossary-zone">Least privilege: remove unneeded capability instead of logging or confirming it. <span class="vi-icon" data-vi="Least privilege: gỡ bỏ capability không cần thiết thay vì ghi log hay hỏi xác nhận.">VI</span></li>
+<li class="glossary-zone">Measure before acting: sample, isolate one variable, then fix the root cause. <span class="vi-icon" data-vi="Đo lường trước khi hành động: lấy mẫu, cô lập một biến, rồi sửa nguyên nhân gốc.">VI</span></li>
+<li class="glossary-zone">Specification before execution: metrics, slices, SLOs and hypothesis come first. <span class="vi-icon" data-vi="Đặc tả trước, thực thi sau: metric, slice, SLO và giả thuyết phải có trước.">VI</span></li>
+<li class="glossary-zone">Per-slice requirements need per-slice measurement; aggregates hide failures. <span class="vi-icon" data-vi="Yêu cầu theo slice thì phải đo theo slice; con số tổng che giấu chỗ hỏng.">VI</span></li>
+<li class="glossary-zone">Accuracy-neutral optimizations first: cache stable prefixes and repeated content. <span class="vi-icon" data-vi="Ưu tiên tối ưu không ảnh hưởng độ chính xác: cache prefix ổn định và nội dung lặp lại.">VI</span></li>
+<li class="glossary-zone">Stable content first, dynamic content last, so the prefix can be cached. <span class="vi-icon" data-vi="Nội dung ổn định đặt trước, nội dung động đặt sau, để prefix được cache.">VI</span></li>
+<li class="glossary-zone">Fixed, dependent steps -&gt; workflow; open-ended steps -&gt; agent. <span class="vi-icon" data-vi="Bước cố định, phụ thuộc nhau -&gt; workflow; bước mở, không đoán trước -&gt; agent.">VI</span></li>
+<li class="glossary-zone">Decompose bloated agents by domain before adding routers or more models. <span class="vi-icon" data-vi="Tách agent bị phình theo domain trước khi thêm router hay thêm model.">VI</span></li>
+<li class="glossary-zone">Progressive discovery (tool search, Skills on demand) beats loading everything. <span class="vi-icon" data-vi="Progressive discovery (tool search, Skill nạp khi cần) tốt hơn nạp tất cả từ đầu.">VI</span></li>
+<li class="glossary-zone">Identity done right: per-user scoped tokens, secrets server-side, RBAC before retrieval. <span class="vi-icon" data-vi="Danh tính làm đúng: token theo user có giới hạn scope, secret ở phía server, RBAC trước retrieval.">VI</span></li>
+<li class="glossary-zone">Grounding: source-only answers, required citations and a verification step. <span class="vi-icon" data-vi="Grounding: chỉ trả lời từ nguồn, bắt buộc trích dẫn và có bước kiểm chứng.">VI</span></li>
+<li class="glossary-zone">Humans review high-impact or irreversible actions, not every step. <span class="vi-icon" data-vi="Con người review hành động tác động lớn hoặc không thể đảo ngược, không phải mọi bước.">VI</span></li>
+<li class="glossary-zone">Layer guardrails (input, prompt, output, schema); temperature and logs are not guardrails. <span class="vi-icon" data-vi="Xếp lớp guardrail (input, prompt, output, schema); temperature và log không phải guardrail.">VI</span></li>
+<li class="glossary-zone">Choose the lightest model that meets the quality bar on a representative sample. <span class="vi-icon" data-vi="Chọn model nhẹ nhất đạt ngưỡng chất lượng trên mẫu đại diện.">VI</span></li>
+<li class="glossary-zone">Direct API for stateless calls, MCP for portability, agent-to-agent for stateful long tasks. <span class="vi-icon" data-vi="API trực tiếp cho lệnh gọi stateless, MCP để dùng chung giữa nhiều client, agent-to-agent cho task dài có trạng thái.">VI</span></li>
+<li class="glossary-zone">Structure-aware chunking and retrieval matched to data shape and query pattern. <span class="vi-icon" data-vi="Chunking theo cấu trúc tài liệu và retrieval khớp với hình dạng dữ liệu và kiểu truy vấn.">VI</span></li>
+<li class="glossary-zone">Observability: correlation IDs, per-span tokens/latency, model version on every turn. <span class="vi-icon" data-vi="Observability: correlation ID, token/latency theo từng span, version model ở mỗi lượt.">VI</span></li>
+<li class="glossary-zone">Compliance needs contracts and configuration (BAA, ZDR, DPA, audit), not prompts. <span class="vi-icon" data-vi="Compliance cần hợp đồng và cấu hình (BAA, ZDR, DPA, audit), không phải prompt.">VI</span></li>
+<li class="glossary-zone">Fairness: agreement with humans and approval parity do not prove fairness. <span class="vi-icon" data-vi="Công bằng: khớp với quyết định của con người và tỷ lệ duyệt ngang nhau không chứng minh được công bằng.">VI</span></li>
+<li class="glossary-zone">Lead with decision, outcome and trade-offs; tailor depth to each audience. <span class="vi-icon" data-vi="Mở đầu bằng quyết định, kết quả và trade-off; điều chỉnh độ sâu theo từng đối tượng.">VI</span></li>
+<li class="glossary-zone">ADRs record alternatives and trade-offs; scope changes get transparent options. <span class="vi-icon" data-vi="ADR ghi lại phương án thay thế và trade-off; thay đổi phạm vi phải kèm các lựa chọn minh bạch.">VI</span></li>
+<li class="glossary-zone">One owned, versioned source (Skill, template) referenced by every consumer. <span class="vi-icon" data-vi="Một nguồn duy nhất có chủ sở hữu và version (Skill, template), được mọi nơi sử dụng tham chiếu.">VI</span></li>
+<li class="glossary-zone">Org-wide Claude Code: managed settings + approved plugin marketplace + scoped permissions. <span class="vi-icon" data-vi="Claude Code toàn tổ chức: managed settings + plugin marketplace đã duyệt + permission giới hạn phạm vi.">VI</span></li>
+<li class="glossary-zone">Discovery turns vague asks into constraints, success criteria and failure thresholds. <span class="vi-icon" data-vi="Discovery biến yêu cầu mơ hồ thành ràng buộc, tiêu chí thành công và ngưỡng thất bại.">VI</span></li>
+    </ol>
+  </div>
+
+  <div class="tip-block">
+    <h3>🔀 Quy tắc quyết định liên domain &amp; bẫy thường gặp</h3>
+    <ul>
+<li class="glossary-zone"><b>Hard-constraint elimination first:</b> anything breaking the SLA, regulation, data boundary or stated priority is out — cost, convenience and "fix after launch" never outrank it. <span class="vi-icon" data-vi="Loại theo ràng buộc cứng trước tiên: mọi phương án vi phạm SLA, quy định, ranh giới dữ liệu hay ưu tiên đã nêu đều bị loại — chi phí, tiện lợi và &quot;sửa sau khi ra mắt&quot; không bao giờ vượt trên nó.">VI</span></li>
+<li class="glossary-zone"><b>Least privilege and enforcement beat observation:</b> <b>remove</b> unneeded capability rather than log or confirm it; prefer classifiers, scoped refusals, schema validation and retrieval RBAC over logs, SIEM or periodic review. <span class="vi-icon" data-vi="Least privilege và kiểm soát thực thi thắng quan sát: gỡ bỏ capability không cần thay vì log hay hỏi xác nhận; ưu tiên classifier, từ chối theo phạm vi, schema validation và RBAC ở retrieval hơn log, SIEM hay review định kỳ.">VI</span></li>
+<li class="glossary-zone"><b>Root cause and measurement first:</b> sample, find what changed, isolate one variable, reproduce — not blanket fixes (<b>lower temperature, biggest/newest model, bigger context, rewrite everything, shut it down</b>). <span class="vi-icon" data-vi="Nguyên nhân gốc và đo lường trước: lấy mẫu, tìm cái đã đổi, cô lập một biến, tái hiện — không sửa đại trà (hạ temperature, model lớn nhất/mới nhất, context lớn hơn, viết lại hết, tắt hệ thống).">VI</span></li>
+<li class="glossary-zone"><b>Specification before execution:</b> requirements + candidate before the sample; metrics/slices + labeled dataset before the eval run; hypothesis + MDE before the experiment; SLOs + slices before instrumenting. Dashboards, runbooks, decisions and write-ups come after. <span class="vi-icon" data-vi="Đặc tả trước, thực thi sau: yêu cầu + ứng viên trước khi chạy mẫu; metric/slice + dataset có nhãn trước khi chạy eval; giả thuyết + MDE trước thí nghiệm; SLO + slice trước khi gắn instrumentation. Dashboard, runbook, quyết định và báo cáo đến sau.">VI</span></li>
+<li class="glossary-zone"><b>Per-slice beats aggregate</b> whenever the requirement is per category, region, language, tenant or group; the eval population must match the deployment population. <span class="vi-icon" data-vi="Theo slice thắng con số tổng khi yêu cầu được nêu theo nhóm, vùng, ngôn ngữ, tenant hay nhóm người; tập đánh giá phải khớp với tập người dùng thực tế.">VI</span></li>
+<li class="glossary-zone"><b>Absolutes and near-duplicates:</b> "always/regardless/every/never/most recent" usually mark distractors — unless a hard constraint justifies them (review <b>every</b> consequential financial decision). For look-alike options, find the one differing word ("generally" vs "every", "before the model" vs "after the response"). <span class="vi-icon" data-vi="Từ tuyệt đối và phương án na ná nhau: &quot;always/regardless/every/never/most recent&quot; thường là dấu hiệu distractor — trừ khi ràng buộc cứng biện minh (review mọi quyết định tài chính quan trọng). Với phương án gần giống nhau, tìm đúng một từ khác biệt (&quot;generally&quot; vs &quot;every&quot;, &quot;trước model&quot; vs &quot;sau response&quot;).">VI</span></li>
+<li class="glossary-zone"><b>Right reason, simplest design:</b> reject correct choices with wrong justifications; prefer augmented LLM → workflow → agent → multi-agent, zero-shot before CoT, direct API before extra agents — each step up needs a stated reason. <span class="vi-icon" data-vi="Đúng lý do, thiết kế đơn giản nhất: loại lựa chọn đúng nhưng lập luận sai; ưu tiên augmented LLM → workflow → agent → multi-agent, zero-shot trước CoT, API trực tiếp trước khi thêm agent — mỗi bậc nâng lên đều cần lý do rõ ràng.">VI</span></li>
+<li class="glossary-zone"><b>Prompts are not controls; read for the negation:</b> security, privacy and hard rules live in code, infrastructure, contracts and configuration. In "which are gaps?" items, good practices written as findings (TLS, redacted logs, scoped OAuth) are controls, not gaps. <span class="vi-icon" data-vi="Prompt không phải biện pháp kiểm soát; đọc kỹ phủ định: bảo mật, quyền riêng tư và luật cứng nằm trong code, hạ tầng, hợp đồng và cấu hình. Trong câu &quot;đâu là lỗ hổng?&quot;, thực hành tốt được viết như phát hiện (TLS, log đã redact, OAuth giới hạn scope) là kiểm soát, không phải lỗ hổng.">VI</span></li>
+<li class="glossary-zone"><b>Unsupported rigor and select-N:</b> reject "sample too small / pilot too short / survey unrepresentative" when the stem gives no evidence. Pick exactly N; select-two answers are often <b>two halves of one fix</b> (Skill owned + referenced; per-user OAuth + actor attribution). <span class="vi-icon" data-vi="Chặt chẽ thiếu căn cứ và chọn đủ N: loại &quot;mẫu nhỏ / pilot ngắn / khảo sát không đại diện&quot; khi đề không đưa bằng chứng. Chọn đúng N đáp án; câu chọn hai thường là hai nửa của một cách sửa (Skill được sở hữu + được tham chiếu; OAuth theo user + actor attribution).">VI</span></li>
+    </ul>
+  </div>
+
+  <div class="tip-block">
+    <h3>🔁 Cách review một đề thi thử</h3>
+    <ol>
+<li>Làm đề một lần trong điều kiện thật (120 phút, không tra cứu).</li>
+<li>Phân loại mỗi câu sai: <b>hổng kiến thức</b>, <b>đọc nhầm</b> hay <b>dính bẫy đáp án nhiễu</b>; xem lại cả câu đoán may.</li>
+<li>Viết ra vì sao từng đáp án sai là sai (đặc biệt từ khóa khác biệt: “generally” vs “every”, “before the model” vs “after the response”).</li>
+<li>Học theo chủ đề yếu nhất trước — trong ví dụ của deck, 2 chủ đề đầu đã chiếm 12/25 câu sai.</li>
+<li>Làm lại sau vài ngày để xem các kiểu lỗi cũ đã hết chưa; lặp lại checklist 38 objective mỗi tuần.</li>
+    </ol>
+  </div>
+
+  <h2 class="section-title" id="objectives">🎯 38 objectives — key rule &amp; common trap</h2>
+  <p class="section-desc">Per official domain: what each objective tests, the rule to apply, and the trap to avoid. Click VI for the Vietnamese version of the key rule.</p>
+  <div class="tip-block">
+    <h3>D1 · Solution design &amp; architecture (17%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>1.1</td><td class="glossary-zone">When to use Claude</td><td class="glossary-zone">Language + judgment; start from a business problem and outcome; capture latency, cost, compliance limits. <span class="vi-icon" data-vi="Dùng cho ngôn ngữ + phán đoán; bắt đầu từ bài toán kinh doanh và kết quả; ghi ràng buộc latency/chi phí/tuân thủ.">VI</span></td><td class="glossary-zone">Claude “replaces” an index, rules engine or sub-50 ms scoring</td></tr>
+      <tr><td>1.2</td><td class="glossary-zone">Layered architecture</td><td class="glossary-zone">Pre: OCR, PII redaction · Model · Post: schema, system of record; authz before retrieval; async queues; exact math in code. <span class="vi-icon" data-vi="Pre: OCR, che PII · Model · Post: schema, system of record; phân quyền trước retrieval; hàng đợi async; tính chính xác nằm trong code.">VI</span></td><td class="glossary-zone">Tax math in the prompt; logs with raw IDs; UI-only authz</td></tr>
+      <tr><td>1.3</td><td class="glossary-zone">Choosing a pattern</td><td class="glossary-zone">Fixed steps → workflow/chaining; categories → routing; independent → parallel; open-ended → agent. Stop at the first fit. <span class="vi-icon" data-vi="Bước cố định → workflow/chaining; nhóm input → routing; độc lập → song song; mở → agent. Dừng ở bậc đầu tiên phù hợp.">VI</span></td><td class="glossary-zone">“Agents are more accurate”; right pattern, wrong reason</td></tr>
+      <tr><td>1.4</td><td class="glossary-zone">Multi-agent, subagents</td><td class="glossary-zone">Clear goal, format and scope per subagent; return condensed findings; multi-agent only for parallelism or context isolation. <span class="vi-icon" data-vi="Mỗi subagent có mục tiêu, định dạng, phạm vi rõ; trả kết quả cô đọng; multi-agent chỉ khi cần song song hoặc cô lập context.">VI</span></td><td class="glossary-zone">Unlimited spawning; every subagent gets all tools + history</td></tr>
+      <tr><td>1.5</td><td class="glossary-zone">Decomposing a bloated agent</td><td class="glossary-zone">Overlapping tools + distinct domains → split by domain before adding a router; separate deterministic from model steps. <span class="vi-icon" data-vi="Tool chồng lấp + nhiều domain → tách theo domain trước khi thêm router; tách bước deterministic khỏi bước model.">VI</span></td><td class="glossary-zone">Add a router or a bigger model before splitting</td></tr>
+      <tr><td>1.6</td><td class="glossary-zone">Value pillars and SLAs</td><td class="glossary-zone">Efficiency · productivity · transformation · solution cost · performance SLA; the SLA is a hard gate — eliminate, then compare. <span class="vi-icon" data-vi="Năm trụ cột giá trị; SLA là cổng cứng — loại trước rồi mới so sánh.">VI</span></td><td class="glossary-zone">Cost-only choices; “fix the SLA after deployment”</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D2 · Claude models, prompting &amp; context (13%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>2.1</td><td class="glossary-zone">Model selection</td><td class="glossary-zone">Quality bar, latency, volume → candidate → representative sample → lightest that passes; high volume + clear labels → Haiku. <span class="vi-icon" data-vi="Ngưỡng chất lượng, latency, khối lượng → ứng viên → mẫu đại diện → model nhẹ nhất đạt chuẩn; khối lượng lớn + nhãn rõ → Haiku.">VI</span></td><td class="glossary-zone">“Most capable is always right”; “pick the newest version”</td></tr>
+      <tr><td>2.2</td><td class="glossary-zone">System prompts</td><td class="glossary-zone">Role, task, constraints, out-of-scope + fixed refusal, format; XML tags; output feeding a system → structured output + schema. <span class="vi-icon" data-vi="Vai trò, nhiệm vụ, ràng buộc, ngoài phạm vi + câu từ chối cố định, định dạng; XML tag; output cho hệ thống khác → structured output + schema.">VI</span></td><td class="glossary-zone">Keep contradictory instructions; add “use your best judgment”</td></tr>
+      <tr><td>2.3</td><td class="glossary-zone">Prompting techniques</td><td class="glossary-zone">Start zero-shot; format errors → few-shot; reasoning errors → CoT; long documents: document first, question last, quote first. <span class="vi-icon" data-vi="Bắt đầu zero-shot; lỗi định dạng → few-shot; lỗi suy luận → CoT; tài liệu dài: tài liệu trước, câu hỏi sau, trích dẫn trước khi trả lời.">VI</span></td><td class="glossary-zone">CoT for simple routing; repeating the question</td></tr>
+      <tr><td>2.4</td><td class="glossary-zone">Context engineering</td><td class="glossary-zone">Context is a budget: summarize history, trim passages, put cacheable content first; validate output and persist for audit. <span class="vi-icon" data-vi="Context là ngân sách: tóm tắt lịch sử, cắt đoạn, đặt phần cache được lên trước; validate output và lưu để audit.">VI</span></td><td class="glossary-zone">“Use a bigger context window”</td></tr>
+      <tr><td>2.5</td><td class="glossary-zone">Caching and Skills</td><td class="glossary-zone">Static first, dynamic last + prompt caching (exact prefix); shared procedures → one owned Skill, loaded when relevant. <span class="vi-icon" data-vi="Tĩnh trước, động sau + prompt caching (prefix khớp chính xác); quy trình dùng chung → một Skill có chủ sở hữu.">VI</span></td><td class="glossary-zone">Date or user name at the top; copying procedures into prompts</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D3 · Integration (19% — the largest)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>3.1</td><td class="glossary-zone">Tools, least privilege</td><td class="glossary-zone">Remove unneeded tools; keep tools tied to real tasks (even rare ones); needed but risky → narrow it + human checkpoint. <span class="vi-icon" data-vi="Gỡ tool không cần; giữ tool gắn với task thật (kể cả hiếm dùng); cần nhưng rủi ro → thu hẹp + checkpoint con người.">VI</span></td><td class="glossary-zone">Log or confirm instead of remove; keep tools “just in case”</td></tr>
+      <tr><td>3.2</td><td class="glossary-zone">Security and identity</td><td class="glossary-zone">Secrets server-side, scoped per-user OAuth, RBAC at retrieval, actor in tool-call logs; match each fix to its finding. <span class="vi-icon" data-vi="Secret phía server, OAuth theo user có scope, RBAC ở retrieval, actor trong log gọi tool; khớp từng biện pháp với từng phát hiện.">VI</span></td><td class="glossary-zone">Credentials in the prompt; RBAC only at the rendering layer</td></tr>
+      <tr><td>3.3</td><td class="glossary-zone">Performance, latency</td><td class="glossary-zone">Follow the stated priority (often accuracy first, latency second); latency: trim top-k to passages that hold answers + cache the prompt. <span class="vi-icon" data-vi="Theo ưu tiên đã nêu (thường độ chính xác trước, latency sau); giảm latency: giảm top-k + cache prompt.">VI</span></td><td class="glossary-zone">“38% less latency is worth 2% less accuracy”</td></tr>
+      <tr><td>3.4</td><td class="glossary-zone">Observability</td><td class="glossary-zone">Correlation IDs across agents/tools, model version per turn, tokens and latency per span; quality needs sampled scoring. <span class="vi-icon" data-vi="Correlation ID xuyên agent/tool, version model mỗi lượt, token và latency theo span; chất lượng cần chấm điểm mẫu.">VI</span></td><td class="glossary-zone">Treating redacted logs as a gap</td></tr>
+      <tr><td>3.5</td><td class="glossary-zone">RAG pipeline</td><td class="glossary-zone">Chunk by section + heading path; attach metadata; re-index when documents or the embedding model change. <span class="vi-icon" data-vi="Chunk theo mục + đường dẫn tiêu đề; gắn metadata; re-index khi tài liệu hoặc embedding model đổi.">VI</span></td><td class="glossary-zone">Fixed 256-token chunks; raising top-k from 5 to 50</td></tr>
+      <tr><td>3.6</td><td class="glossary-zone">Retrieval strategy</td><td class="glossary-zone">Dense: paraphrase · sparse/BM25: IDs, error codes · hybrid: both · SQL: filter and aggregate · metadata: tenant, date, access. <span class="vi-icon" data-vi="Dense: diễn đạt khác · sparse/BM25: mã định danh, mã lỗi · hybrid: cả hai · SQL: lọc và tổng hợp · metadata: tenant, ngày, quyền.">VI</span></td><td class="glossary-zone">Dense-only; random sampling</td></tr>
+      <tr><td>3.7</td><td class="glossary-zone">API, MCP, agent-to-agent</td><td class="glossary-zone">Direct API: stateless, low latency; MCP: reuse across clients; A2A: long stateful tasks; managed vs self-host: the data boundary. <span class="vi-icon" data-vi="API trực tiếp: stateless, latency thấp; MCP: dùng lại giữa các client; A2A: tác vụ dài có trạng thái; managed vs self-host: ranh giới dữ liệu.">VI</span></td><td class="glossary-zone">Choosing by team experience or by encryption in transit</td></tr>
+      <tr><td>3.8</td><td class="glossary-zone">Many tools</td><td class="glossary-zone">60+ tools → progressive discovery: a small starting set, the rest loaded on demand (Tool Search, deferred tools). <span class="vi-icon" data-vi="60+ tool → khám phá lũy tiến: bộ nhỏ ban đầu, phần còn lại tải theo nhu cầu (Tool Search, deferred tools).">VI</span></td><td class="glossary-zone">Bigger context; fixed static tool groups</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D4 · Evaluation, testing &amp; optimization (16%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>4.1</td><td class="glossary-zone">Metrics and slices</td><td class="glossary-zone">Measure per slice when the requirement is per group; p95 for SLAs; cost per task; groundedness, safety, injection success rate. <span class="vi-icon" data-vi="Đo theo slice khi yêu cầu theo từng nhóm; p95 cho SLA; chi phí mỗi tác vụ; groundedness, an toàn, tỷ lệ injection thành công.">VI</span></td><td class="glossary-zone">“96% overall passes, ship it”</td></tr>
+      <tr><td>4.2</td><td class="glossary-zone">Eval design</td><td class="glossary-zone">Metrics + slices + labeled dataset before the run; cover every population; adversarial + integration; score with code, a judge, or experts. <span class="vi-icon" data-vi="Metric + slice + dataset có nhãn trước khi chạy; bao phủ mọi nhóm; kiểm thử đối kháng + tích hợp; chấm bằng code, LLM-judge hoặc chuyên gia.">VI</span></td><td class="glossary-zone">Dashboards before the dataset; evals on a single user group</td></tr>
+      <tr><td>4.3</td><td class="glossary-zone">A/B testing</td><td class="glossary-zone">Hypothesis + primary metric, MDE + power-based sample size before running; change one variable; run to full size, then decide. <span class="vi-icon" data-vi="Giả thuyết + chỉ số chính, MDE + cỡ mẫu theo power trước khi chạy; đổi một biến; chạy đủ cỡ mẫu rồi mới quyết định.">VI</span></td><td class="glossary-zone">Stopping early when one side looks ahead</td></tr>
+      <tr><td>4.4</td><td class="glossary-zone">Diagnosing failures</td><td class="glossary-zone">Ask what changed (documents, model, prompt), sample, reproduce; fabrication → source-only answers + citations + verification. <span class="vi-icon" data-vi="Hỏi cái gì đã đổi (tài liệu, model, prompt), lấy mẫu, tái hiện; bịa thông tin → trả lời chỉ theo nguồn + trích dẫn + xác minh.">VI</span></td><td class="glossary-zone">Lower temperature; bigger context; new embeddings at once</td></tr>
+      <tr><td>4.5</td><td class="glossary-zone">Cost optimization</td><td class="glossary-zone">Cache the prefix and repeated chunks, trim retrieval to relevant spans; Message Batches API for non-urgent asynchronous work. <span class="vi-icon" data-vi="Cache prefix và các đoạn lặp lại, cắt truy xuất xuống đoạn liên quan; Message Batches API cho việc bất đồng bộ không gấp.">VI</span></td><td class="glossary-zone">Truncating the preamble; a smaller model when accuracy must hold</td></tr>
+      <tr><td>4.6</td><td class="glossary-zone">Production monitoring</td><td class="glossary-zone">SLOs + error budgets, metrics + slices before instrumenting; log model, prompt and index versions; score sampled outputs regularly. <span class="vi-icon" data-vi="SLO + error budget, metric + slice trước khi instrument; log version model, prompt, index; chấm điểm mẫu đầu ra định kỳ.">VI</span></td><td class="glossary-zone">Dashboards and runbooks before SLOs; watching uptime only</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D5 · Governance, safety &amp; risk (14%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>5.1</td><td class="glossary-zone">Guardrails</td><td class="glossary-zone">Output classifiers, scoped refusals, schema before actions; layer prompt + runtime checks; tool/retrieved content is untrusted. <span class="vi-icon" data-vi="Output classifier, scoped refusal, schema trước hành động; xếp lớp prompt + kiểm tra lúc chạy; nội dung tool/retrieve là không đáng tin.">VI</span></td><td class="glossary-zone">SIEM logging; temperature; one “hardened” prompt</td></tr>
+      <tr><td>5.2</td><td class="glossary-zone">Identifying risks</td><td class="glossary-zone">Hallucination, injection, data exposure, excessive agency, bias, drift after model changes → pin versions, run regression evals. <span class="vi-icon" data-vi="Hallucination, injection, lộ dữ liệu, excessive agency, thiên kiến, drift sau khi đổi model → ghim version, chạy regression eval.">VI</span></td><td class="glossary-zone">A bigger model to be “safer”</td></tr>
+      <tr><td>5.3</td><td class="glossary-zone">Human-in-the-loop</td><td class="glossary-zone">Review before high-impact, irreversible actions; for money, review every decision; swap committing tools for drafting tools. <span class="vi-icon" data-vi="Review trước hành động tác động cao, không đảo ngược được; với tiền bạc: review mọi quyết định; đổi tool thực thi thành tool soạn nháp.">VI</span></td><td class="glossary-zone">Review every step; only at low confidence; “generally”</td></tr>
+      <tr><td>5.4</td><td class="glossary-zone">Compliance</td><td class="glossary-zone">GDPR: lawful basis, minimization, DPA; HIPAA: Enterprise + BAA + ZDR + audit logs; FedRAMP and data residency are hard gates. <span class="vi-icon" data-vi="GDPR: cơ sở pháp lý, tối thiểu hóa, DPA; HIPAA: Enterprise + BAA + ZDR + audit log; FedRAMP và data residency là cổng cứng.">VI</span></td><td class="glossary-zone">Privacy through the prompt; personal accounts for PHI</td></tr>
+      <tr><td>5.5</td><td class="glossary-zone">Fairness, transparency</td><td class="glossary-zone">Matching experts can inherit their bias; approval parity ≠ error parity; tell users AI is involved and give a path to a human. <span class="vi-icon" data-vi="Khớp với chuyên gia có thể thừa hưởng thiên kiến của họ; cân bằng phê duyệt ≠ cân bằng lỗi; báo người dùng có AI và có đường tới con người.">VI</span></td><td class="glossary-zone">“94% match is fair enough”</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D6 · Stakeholder communication &amp; lifecycle (14%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>6.1</td><td class="glossary-zone">Discovery, requirements</td><td class="glossary-zone">Ask who, what triggers it, what good looks like, which limits; workshops + success criteria; split functional / non-functional. <span class="vi-icon" data-vi="Hỏi ai, kích hoạt khi nào, thế nào là tốt, giới hạn nào; workshop + tiêu chí thành công; tách chức năng / phi chức năng.">VI</span></td><td class="glossary-zone">Waiting for a full spec; prototype before constraints are known</td></tr>
+      <tr><td>6.2</td><td class="glossary-zone">Stakeholder communication</td><td class="glossary-zone">Executives: decision, outcomes, trade-offs first; package by reader; ADR = context, decision, alternatives, trade-offs. <span class="vi-icon" data-vi="Lãnh đạo: quyết định, kết quả, đánh đổi trước; đóng gói theo người đọc; ADR = bối cảnh, quyết định, phương án, đánh đổi.">VI</span></td><td class="glossary-zone">Approving an ADR without alternatives; tech deep dive first</td></tr>
+      <tr><td>6.3</td><td class="glossary-zone">Scope and feedback</td><td class="glossary-zone">Scope grows → state impact, offer options; high acceptance ≠ correct: check inputs experts use that the AI never sees. <span class="vi-icon" data-vi="Scope tăng → nêu tác động, đưa lựa chọn; tỷ lệ chấp nhận cao ≠ đúng: kiểm tra đầu vào mà chuyên gia dùng nhưng AI không thấy.">VI</span></td><td class="glossary-zone">“Scope is locked”; moving the deadline unilaterally</td></tr>
+      <tr><td>6.4</td><td class="glossary-zone">Handoff</td><td class="glossary-zone">Architecture overview, ADRs, component diagrams, runbooks, on-call playbook, known limitations. <span class="vi-icon" data-vi="Tổng quan kiến trúc, ADR, sơ đồ thành phần, runbook, playbook on-call, hạn chế đã biết.">VI</span></td><td class="glossary-zone">Retrospectives, release notes, design history</td></tr>
+      <tr><td>6.5</td><td class="glossary-zone">Lifecycle continuity</td><td class="glossary-zone">Carry the eval framework and reference set forward; new model → retest with the existing evals; revisit decisions via a new ADR. <span class="vi-icon" data-vi="Mang khung đánh giá và bộ tham chiếu đi tiếp; model mới → test lại bằng eval hiện có; xem lại quyết định bằng ADR mới.">VI</span></td><td class="glossary-zone">Keeping old decisions “for consistency”</td></tr>
+    </table>
+  </div>
+  <div class="tip-block">
+    <h3>D7 · Developer productivity &amp; operational enablement (7%)</h3>
+    <table class="cheat objs"><tr><th>#</th><th>Objective</th><th>Key rule</th><th>Common trap</th></tr>
+      <tr><td>7.1</td><td class="glossary-zone">Managing Claude Code</td><td class="glossary-zone">Managed settings + managed plugin marketplace; hierarchy managed &gt; CLI &gt; local &gt; shared &gt; user; Bash: narrow allow + explicit deny (deny → ask → allow); 60+ MCP tools → Tool Search. <span class="vi-icon" data-vi="Managed settings + marketplace plugin được quản lý; thứ bậc managed &gt; CLI &gt; local &gt; shared &gt; user; Bash: allow hẹp + deny tường minh (deny → ask → allow); 60+ tool MCP → Tool Search.">VI</span></td><td class="glossary-zone">Shared repos; audits after the fact; open Bash for everyone</td></tr>
+      <tr><td>7.2</td><td class="glossary-zone">Documentation and review</td><td class="glossary-zone">CLAUDE.md is guidance; must-always rules → hooks, permissions; subagents read the code, then normal review; AI PRs still get review. <span class="vi-icon" data-vi="CLAUDE.md chỉ là hướng dẫn; quy tắc bắt buộc → hook, permission; subagent đọc code rồi qua review bình thường; PR do AI tạo vẫn phải review.">VI</span></td><td class="glossary-zone">Skip review under 50 lines; capitals in CLAUDE.md</td></tr>
+      <tr><td>7.3</td><td class="glossary-zone">Debugging and operations</td><td class="glossary-zone">Gather evidence and reproduce the root cause before changing; read-only log/trace tools, narrow fixes with on-call approval + audit. <span class="vi-icon" data-vi="Thu thập bằng chứng và tái hiện nguyên nhân gốc trước khi sửa; tool log/trace chỉ-đọc, sửa hẹp có on-call duyệt + audit.">VI</span></td><td class="glossary-zone">Broad admin credentials “for speed”</td></tr>
+    </table>
+  </div>
+
+  <div class="tip-block">
+    <h3>✅ Self-check: 38 objectives</h3>
+    <p style="margin:0 0 8px;font-size:0.88rem;">Tick a box when you can explain that objective without looking at your notes. Score ≥ 30 → book the exam; 20–29 → study the tables above; &lt; 20 → re-read the Study Guide. Redo weekly.</p>
+    <ul class="checklist">
+<li><input type="checkbox"> <b>1.1</b> When to use Claude</li>
+<li><input type="checkbox"> <b>1.2</b> Layered architecture</li>
+<li><input type="checkbox"> <b>1.3</b> Choosing a pattern</li>
+<li><input type="checkbox"> <b>1.4</b> Multi-agent, subagents</li>
+<li><input type="checkbox"> <b>1.5</b> Decomposing a bloated agent</li>
+<li><input type="checkbox"> <b>1.6</b> Value pillars and SLAs</li>
+<li><input type="checkbox"> <b>2.1</b> Model selection</li>
+<li><input type="checkbox"> <b>2.2</b> System prompts</li>
+<li><input type="checkbox"> <b>2.3</b> Prompting techniques</li>
+<li><input type="checkbox"> <b>2.4</b> Context engineering</li>
+<li><input type="checkbox"> <b>2.5</b> Caching and Skills</li>
+<li><input type="checkbox"> <b>3.1</b> Tools, least privilege</li>
+<li><input type="checkbox"> <b>3.2</b> Security and identity</li>
+<li><input type="checkbox"> <b>3.3</b> Performance, latency</li>
+<li><input type="checkbox"> <b>3.4</b> Observability</li>
+<li><input type="checkbox"> <b>3.5</b> RAG pipeline</li>
+<li><input type="checkbox"> <b>3.6</b> Retrieval strategy</li>
+<li><input type="checkbox"> <b>3.7</b> API, MCP, agent-to-agent</li>
+<li><input type="checkbox"> <b>3.8</b> Many tools</li>
+<li><input type="checkbox"> <b>4.1</b> Metrics and slices</li>
+<li><input type="checkbox"> <b>4.2</b> Eval design</li>
+<li><input type="checkbox"> <b>4.3</b> A/B testing</li>
+<li><input type="checkbox"> <b>4.4</b> Diagnosing failures</li>
+<li><input type="checkbox"> <b>4.5</b> Cost optimization</li>
+<li><input type="checkbox"> <b>4.6</b> Production monitoring</li>
+<li><input type="checkbox"> <b>5.1</b> Guardrails</li>
+<li><input type="checkbox"> <b>5.2</b> Identifying risks</li>
+<li><input type="checkbox"> <b>5.3</b> Human-in-the-loop</li>
+<li><input type="checkbox"> <b>5.4</b> Compliance</li>
+<li><input type="checkbox"> <b>5.5</b> Fairness, transparency</li>
+<li><input type="checkbox"> <b>6.1</b> Discovery, requirements</li>
+<li><input type="checkbox"> <b>6.2</b> Stakeholder communication</li>
+<li><input type="checkbox"> <b>6.3</b> Scope and feedback</li>
+<li><input type="checkbox"> <b>6.4</b> Handoff</li>
+<li><input type="checkbox"> <b>6.5</b> Lifecycle continuity</li>
+<li><input type="checkbox"> <b>7.1</b> Managing Claude Code</li>
+<li><input type="checkbox"> <b>7.2</b> Documentation and review</li>
+<li><input type="checkbox"> <b>7.3</b> Debugging and operations</li>
+    </ul>
+  </div>
 
   <div class="tip-block">
     <h3>📚 Nguồn của phần học này</h3>
     <ul>
-      <li>Toàn bộ nội dung được tổng hợp từ <b>2 bộ đề</b> (Practice Exam 1 — 63 câu, Practice Exam 2 — 50 câu), cộng 113 câu. Các domain D1–D5 ở đây là cách nhóm chủ đề theo nội dung câu hỏi, <b>không phải</b> trọng số chính thức của kỳ thi.</li>
+      <li>Phần Lesson được tổng hợp từ <b>2 bộ đề</b> (Practice Exam 1 — 63 câu, Practice Exam 2 — 50 câu, tổng 113 câu), gom thành 5 nhóm chủ đề D1–D5. <b>Blueprint chính thức có 7 domain</b> (xem bảng ở tab How to learn); các mẹo, golden rules và bảng 38 objective bên dưới lấy từ Study Guide và tips deck trong thư mục <code>reference/</code>.</li>
       <li>Mỗi nguyên tắc có chip <b>Q</b> liệt kê số câu liên quan (A = Exam 1, B = Exam 2) để bạn quay lại làm lại đúng câu đó.</li>
     </ul>
   </div>

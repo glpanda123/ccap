@@ -114,3 +114,14 @@ table.cheat tr:nth-child(even) td{background:var(--surface-soft);}
 .qrefs{margin:8px 0 0 34px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.74rem;color:var(--muted);}
 .qref{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-weight:700;text-decoration:none;}
 .qref:hover{border-color:var(--accent);background:var(--highlight);}
+
+/* CAA-P: exam facts, official-domain table, objective tables */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 6px;}
+.glance-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow-sm);}
+.glance-card .big{font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1;}
+.glance-card .lbl{font-size:0.72rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.glance-card .sm{font-size:0.8rem;}
+table.official td:nth-child(3){white-space:nowrap;font-weight:700;}
+table.objs td:first-child{white-space:nowrap;font-weight:700;color:var(--accent);}
+table.objs td{font-size:0.8rem;}
+.tip-block ol li,.tip-block ul li{line-height:1.5;}
