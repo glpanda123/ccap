@@ -10,7 +10,9 @@
       "badge": "63 questions",
       "description": "The first 63-question mock exam: single-choice, select-two/three and yes/no or matching questions, all on scrollable pages with a final score report and Vietnamese explanations.",
       "file": "exam.json",
-      "pageSize": 21
+      "pageSize": 21,
+      "layout": "map",
+      "timeLimitMinutes": 120
     },
     {
       "id": "exam50",
@@ -19,7 +21,9 @@
       "badge": "50 questions",
       "description": "The second mock exam: 50 questions (single-choice, select-two and one category-matching item) with a final score report, Vietnamese explanations and an EN/VN toggle.",
       "file": "exam50.json",
-      "pageSize": 25
+      "pageSize": 25,
+      "layout": "map",
+      "timeLimitMinutes": 90
     }
   ]
 }

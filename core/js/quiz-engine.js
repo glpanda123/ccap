@@ -371,7 +371,9 @@
   }
 
   function runExam(config, questions){
-    var PAGE_SIZE = config.pageSize || 25;
+    var MAP = config.layout === 'map';
+    // Map layout shows one question at a time next to a question-map sidebar.
+    var PAGE_SIZE = MAP ? 1 : (config.pageSize || 25);
     var GRAND_TOTAL = questions.length;
     var domainNames = config.domainNames || {};
     var DOMAIN_LIST = config.domainList || Array.from(new Set(questions.map(function(q){ return q.domain; }))).sort();
@@ -392,6 +394,7 @@
       order: [],
       selections: {},
       answers: {},
+      confirmed: {},
       submitted: false,
       currentPage: 1
     };
@@ -483,8 +486,10 @@
       state.order = filterOrder();
       state.selections = {};
       state.answers = {};
+      state.confirmed = {};
       state.submitted = false;
       state.currentPage = 1;
+      startTimer();
       render();
     }
 
@@ -643,13 +648,14 @@
         card.className = 'qcard';
         card.dataset.qid = q.id;
 
+        var revealed = state.submitted || !!state.confirmed[q.id];
         var pendingPick = state.selections[q.id];
-        var answer = state.submitted ? state.answers[q.id] : null;
+        var answer = revealed ? state.answers[q.id] : null;
 
-        if (state.submitted) card.classList.add('answered');
+        if (revealed) card.classList.add('answered');
 
         var statusClass, statusText;
-        if (state.submitted) {
+        if (revealed) {
           if (answer && hasSelection(answer.picked)) {
             statusClass = answer.correct ? 'submitted-correct' : 'submitted-incorrect';
             statusText = answer.correct ? '✓ Correct' : '✗ Incorrect';
@@ -666,7 +672,7 @@
         }
         var hintText = isMatch(q) ? 'Choose one answer for every row'
           : (isMulti(q) ? 'Select ' + q.correctCount : '');
-        if (hintText && !state.submitted) statusText += ' · ' + hintText;
+        if (hintText && !revealed) statusText += ' · ' + hintText;
 
         var qhead = document.createElement('div');
         qhead.className = 'qhead';
@@ -701,11 +707,11 @@
         var optsWrap = document.createElement('div');
         optsWrap.className = 'options';
 
-        var pickedNow = state.submitted ? pickedList(answer ? answer.picked : null) : pickedList(pendingPick);
+        var pickedNow = revealed ? pickedList(answer ? answer.picked : null) : pickedList(pendingPick);
 
         q.options.forEach(function(opt){
           if (isMatch(q)) {
-            var rowSel = state.submitted ? (answer && answer.picked ? answer.picked[opt.display] : null) : (pendingPick || {})[opt.display];
+            var rowSel = revealed ? (answer && answer.picked ? answer.picked[opt.display] : null) : (pendingPick || {})[opt.display];
             var row = document.createElement('div');
             row.className = 'match-row';
             var label = document.createElement('div');
@@ -719,7 +725,7 @@
               cb.type = 'button';
               cb.className = 'match-choice';
               cb.textContent = choice;
-              if (state.submitted) {
+              if (revealed) {
                 if (choice === rowSel && choice === opt.answer) cb.classList.add('correct-pick');
                 else if (choice === rowSel) cb.classList.add('wrong-pick');
                 else if (choice === opt.answer) cb.classList.add('reveal-correct');
@@ -746,7 +752,7 @@
           optBtn.type = 'button';
 
           var isPicked = pickedNow.indexOf(opt.display) !== -1;
-          if (state.submitted) {
+          if (revealed) {
             if (isPicked && opt.isCorrect) {
               optBtn.classList.add('correct-pick');
             } else if (isPicked && !opt.isCorrect) {
@@ -762,7 +768,7 @@
             '<span class="letter">' + opt.display + '</span>' +
             '<span class="otext">' + escapeHtml(opt.text) + '</span>';
 
-          if (!state.submitted) {
+          if (!revealed) {
             optBtn.onclick = function(){ handleSelect(q.id, opt.display); };
           }
           optsWrap.appendChild(optBtn);
@@ -778,7 +784,7 @@
 
         card.appendChild(optsWrap);
 
-        if (state.submitted) {
+        if (revealed) {
           var fb = document.createElement('div');
           fb.className = 'feedback show ' + (answer && answer.correct ? 'correct' : 'incorrect');
           var verdictText = (answer && hasSelection(answer.picked))
@@ -824,10 +830,10 @@
       render();
     }
 
-    function submitExam(){
+    function submitExam(auto){
       var tot = currentTotal();
       var unansweredCount = state.order.filter(function(q){ return !hasSelection(state.selections[q.id]); }).length;
-      if (unansweredCount > 0) {
+      if (unansweredCount > 0 && auto !== true) {
         var proceed = window.confirm(
           'You have ' + unansweredCount + ' unanswered question(s) out of ' + tot + '. ' +
           'Submit anyway? Unanswered questions will be marked incorrect.'
@@ -841,6 +847,7 @@
         answers[q.id] = { picked: picked, correct: gradeSelection(q, picked) };
       });
 
+      stopTimer();
       state.answers = answers;
       state.submitted = true;
       state.currentPage = 1;
@@ -897,15 +904,145 @@
       }
     }
 
+    // ---------- Map layout: timer, question map, confirm / prev / next ----------
+    var timerId = null, deadline = 0;
+    var timerEl = null, mapEl = null, mapMain = null;
+
+    function fmtClock(ms){
+      var t = Math.max(0, Math.ceil(ms / 1000));
+      var m = Math.floor(t / 60), sec = t % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+
+    function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } }
+
+    function startTimer(){
+      stopTimer();
+      if (!MAP || !config.timeLimitMinutes || !timerEl) return;
+      deadline = Date.now() + config.timeLimitMinutes * 60000;
+      function tick(){
+        var left = deadline - Date.now();
+        timerEl.textContent = '⏱ ' + fmtClock(left);
+        timerEl.classList.toggle('low', left <= 5 * 60000);
+        if (left <= 0) {
+          stopTimer();
+          if (!state.submitted) submitExam(true);
+        }
+      }
+      tick();
+      timerId = setInterval(tick, 500);
+    }
+
+    function currentQuestion(){ return state.order[state.currentPage - 1]; }
+
+    function confirmCurrent(){
+      var q = currentQuestion();
+      if (!q || state.submitted || state.confirmed[q.id]) return;
+      var sel = state.selections[q.id];
+      if (!hasSelection(sel)) return;
+      state.confirmed[q.id] = true;
+      state.answers[q.id] = { picked: sel, correct: gradeSelection(q, sel) };
+      render();
+    }
+
+    function setupMapLayout(){
+      document.body.classList.add('quiz-map');
+      var wrap = document.querySelector('.wrap');
+      mapMain = document.createElement('div');
+      mapMain.className = 'map-main';
+      while (wrap.firstChild) mapMain.appendChild(wrap.firstChild);
+      mapEl = document.createElement('aside');
+      mapEl.className = 'qmap';
+      mapEl.id = 'qmap';
+      wrap.appendChild(mapEl);
+      wrap.appendChild(mapMain);
+
+      var actions = document.querySelector('.header-actions');
+      timerEl = document.createElement('span');
+      timerEl.className = 'exam-timer';
+      timerEl.id = 'examTimer';
+      timerEl.style.display = config.timeLimitMinutes ? '' : 'none';
+      actions.insertBefore(timerEl, actions.firstChild);
+    }
+
+    function renderMap(){
+      var tot = currentTotal();
+      var done = state.order.filter(function(q){ return hasSelection(state.selections[q.id]); }).length;
+      var pct = tot > 0 ? Math.round(done / tot * 100) : 0;
+      var html =
+        '<div class="qmap-head"><span class="qmap-title">Question map</span>' +
+        '<button type="button" class="qmap-collapse" id="qmapCollapse" aria-label="Collapse question map">‹</button></div>' +
+        '<div class="qmap-body">' +
+        '<div class="qmap-progress"><span>PROGRESS</span><span><b>' + done + '</b>/' + tot + '</span></div>' +
+        '<div class="qmap-bar"><div style="width:' + pct + '%"></div></div>' +
+        '<div class="qmap-grid" id="qmapGrid"></div>' +
+        '<div class="qmap-legend">' +
+          '<span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span>' +
+          '<span><i class="lg bad"></i>Wrong</span><span><i class="lg sel"></i>Answered</span>' +
+          '<span><i class="lg"></i>Not done</span></div>' +
+        '<button type="button" class="qmap-submit" id="qmapSubmit"' + (state.submitted || tot === 0 ? ' disabled' : '') + '>⚑ SUBMIT</button>' +
+        '</div>';
+      mapEl.innerHTML = html;
+      var grid = document.getElementById('qmapGrid');
+      state.order.forEach(function(q, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        var cls = 'qmap-n';
+        var revealed = state.submitted || state.confirmed[q.id];
+        var a = state.answers[q.id];
+        if (revealed) cls += (a && hasSelection(a.picked) && a.correct) ? ' ok' : ' bad';
+        else if (hasSelection(state.selections[q.id])) cls += ' sel';
+        if (i + 1 === state.currentPage) cls += ' cur';
+        b.className = cls;
+        b.textContent = i + 1;
+        b.title = 'Question ' + (i + 1);
+        b.onclick = function(){ state.currentPage = i + 1; render(); };
+        grid.appendChild(b);
+      });
+      document.getElementById('qmapSubmit').onclick = function(){ submitExam(); };
+      document.getElementById('qmapCollapse').onclick = function(){ mapEl.classList.toggle('collapsed'); };
+      var cur = grid.querySelector('.cur');
+      if (cur && grid.scrollHeight > grid.clientHeight) cur.scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderActions(){
+      var container = document.getElementById('quizContainer');
+      var q = currentQuestion();
+      if (!q) return;
+      var bar = document.createElement('div');
+      bar.className = 'map-actions';
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.className = 'ma-btn'; prev.textContent = '‹ Prev';
+      prev.disabled = state.currentPage === 1;
+      prev.onclick = function(){ state.currentPage--; render(); };
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'ma-btn'; next.textContent = 'Next ›';
+      next.disabled = state.currentPage === totalPages();
+      next.onclick = function(){ state.currentPage++; render(); };
+      bar.appendChild(prev);
+      bar.appendChild(next);
+      if (!state.submitted && !state.confirmed[q.id]) {
+        var c = document.createElement('button');
+        c.type = 'button'; c.className = 'ma-btn confirm'; c.textContent = '✓ Confirm';
+        c.disabled = !hasSelection(state.selections[q.id]);
+        c.title = 'Check this answer now and lock it';
+        c.onclick = confirmCurrent;
+        bar.appendChild(c);
+      }
+      container.appendChild(bar);
+    }
+
     function render(){
       renderFilterChips();
       renderDomainStats();
       renderPagebar('pagebarTop');
       renderQuestions();
       renderPagebar('pagebarBottom');
+      if (MAP) { renderActions(); renderMap(); }
       updateScorebar();
     }
 
+    if (MAP) setupMapLayout();
     wireCopyAndViDelegation(document.getElementById('quizContainer'));
 
     document.getElementById('submitExamBtn').addEventListener('click', submitExam);

@@ -53,6 +53,8 @@
       title: quiz.title,
       randomSubsetSize: quiz.randomSubsetSize,
       pageSize: quiz.pageSize,
+      layout: quiz.layout,
+      timeLimitMinutes: quiz.timeLimitMinutes,
       domainList: Object.keys(manifest.domains || {}),
       domainNames: manifest.domains || {}
     };
