@@ -9,7 +9,7 @@
    "D": "Replace the current Claude model with a third-party model to signal responsiveness.",
    "E": "Revise the SLA definition collaboratively with stakeholders if current targets are not achievable given production constraints."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "A,E",
   "explanation": "Đáp án đúng: A, E.\nA — Đúng: Phương án “Present measured p50 and p95 latency baselines against the agreed SLA thresholds so stakeholders have accurate data.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Pause all development until latency concerns are fully resolved.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Sai: Không chọn “Communicate that latency concerns are a known LLM limitation that cannot be addressed.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Replace the current Claude model with a third-party model to signal responsiveness.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nE — Đúng: Phương án “Revise the SLA definition collaboratively with stakeholders if current targets are not achievable given production constraints.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -32,7 +32,7 @@
    "C": "Propose a fixed scope that you commit to by default based on your own assumptions.",
    "D": "Facilitate a structured discovery to define the failing decision and the target metric."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "D",
   "explanation": "Đáp án đúng: D.\nD — Đúng: Bước đầu tiên tối quan trọng khi yêu cầu của bên tài trợ (sponsor) còn quá mơ hồ là chủ trì một buổi làm việc khai phá có cấu trúc (structured discovery) để xác định rõ quyết định đang gặp rủi ro và chỉ số mục tiêu (target metric). Điều này giúp làm rõ phạm vi bài toán kinh doanh trước khi đầu tư bất kỳ nguồn lực kỹ thuật nào.\nLý do các phương án còn lại không chính xác:\nA: Yêu cầu người tài trợ tự sửa đổi bằng văn bản trước khi gặp mặt sẽ tạo ra rào cản giao tiếp và không hỗ trợ họ giải quyết bản chất vấn đề khi chính họ chưa rõ mục tiêu.\nB: Bắt đầu xây dựng bản mẫu (prototype) ngay lập tức khi chưa có mục tiêu hay chỉ số đo lường rõ ràng sẽ gây lãng phí công sức và dễ dẫn đến sản phẩm không đúng kỳ vọng.\nC: Tự đưa ra phạm vi cố định dựa trên giả định cá nhân là cực kỳ rủi ro, dễ dẫn đến việc giải quyết sai bài toán thực tế của doanh nghiệp.",
   "vi": {
@@ -54,7 +54,7 @@
    "C": "Nowhere in the pipeline; rely on the model's general refusal behavior to reject unauthorized document access without any enforced access control.",
    "D": "After the response is generated, by post-filtering content that should not have been retrieved."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Kiểm soát truy cập dựa trên vai trò (RBAC) phải được thực thi ngay tại tầng truy xuất (retrieval layer), trước khi bất kỳ nội dung bị giới hạn quyền nào được đưa vào bước xây dựng prompt hoặc gửi tới mô hình. Điều này đảm bảo ngăn chặn rò rỉ dữ liệu ngay từ gốc.\nLý do các phương án còn lại không chính xác:\nA: Đưa quy định quyền vào system prompt dưới dạng hướng dẫn ngôn ngữ tự nhiên không đảm bảo an toàn tuyệt đối, vì mô hình vẫn có thể bị vượt qua (prompt injection) hoặc nhầm lẫn.\nC: Tin tưởng mô hình tự suy luận ranh giới phân quyền là cực kỳ rủi ro và không đáp ứng tiêu chuẩn an toàn/kiểm toán.\nD: Lọc nội dung sau khi mô hình đã sinh phản hồi (post-filtering) là quá trễ, vừa lãng phí chi phí token/độ trễ, vừa tạo rủi ro rò rỉ thông tin trong ngữ cảnh hội thoại.",
   "vi": {
@@ -77,7 +77,7 @@
    "D": "Define the quality bar, latency tolerance, and expected volume for the workload.",
    "E": "Sign off the production rollout plan with the platform and security teams."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "C,D",
   "explanation": "Đáp án đúng: C, D.\nC — Đúng: Cần phải chọn mô hình ứng viên dựa trên hồ sơ yêu cầu và các khả năng đã biết (requirements profile and known capabilities). Đây là bước xác định phạm vi để chọn ra mô hình phù hợp với bài toán trước khi đem đi thử nghiệm thực tế.\nD — Đúng: Cần phải xác định mức chuẩn chất lượng (quality bar), mức độ chịu đựng độ trễ (latency tolerance) và sản lượng dự kiến (expected volume) cho khối lượng công việc. Việc thiết lập các tiêu chí định lượng này là điều kiện tiên quyết để làm thước đo đánh giá kết quả thử nghiệm trên mẫu đại diện.\nLý do các phương án còn lại không chính xác:\nA: Chọn mô hình nhẹ nhất chỉ để giảm chi phí mà chưa xem xét các yêu cầu kỹ thuật sẽ dẫn đến kết quả thử nghiệm không chính xác hoặc không đáp ứng được yêu cầu công việc.\nB: Kiểm thử lại khi có phiên bản mô hình mới là bước diễn ra ở chu kỳ bảo trì/tối ưu sau này, không phải bước chuẩn bị trước khi thử nghiệm mô hình ban đầu.\nE: Phê duyệt kế hoạch triển khai thực tế (rollout plan) chỉ được thực hiện sau khi việc thử nghiệm và đánh giá thực nghiệm đã hoàn tất thành công.",
   "vi": {
@@ -100,7 +100,7 @@
    "C": "Statement 1: Transformation; Statement 2: Productivity; Statement 3: Solution Cost; Statement 4: Efficiency",
    "D": "Statement 1: Efficiency; Statement 2: Productivity; Statement 3: Performance SLA; Statement 4: Solution Cost"
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "A",
   "explanation": "Đáp án đúng: A.\nA — Đúng: Phương án “Statement 1: Efficiency; Statement 2: Transformation; Statement 3: Solution Cost; Statement 4: Performance SLA” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Statement 1: Transformation; Statement 2: Efficiency; Statement 3: Performance SLA; Statement 4: Solution Cost” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Statement 1: Solution Cost; Statement 2: Performance SLA; Statement 3: Transformation; Statement 4: Efficiency” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Statement 1: Performance SLA; Statement 2: Solution Cost; Statement 3: Efficiency; Statement 4: Transformation” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -163,7 +163,7 @@
    "D": "Recommend mitigations and residual-risk acceptance for risks that remain.",
    "E": "Enumerate the threat actors and attack vectors relevant to the deployment."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C,E",
   "explanation": "Đáp án đúng: C, E.\nA — Sai: Không chọn “Document the assessment outcome and present it to the risk committee.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.\nB — Sai: Không chọn “Recommend mitigations and residual-risk acceptance for all identified threats.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Identify the assets that the deployment touches, along with the sensitivity of each asset.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.\nD — Sai: Không chọn “Recommend mitigations and residual-risk acceptance for risks that remain.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.\nE — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Enumerate the threat actors and attack vectors relevant to the deployment.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.",
   "vi": {
@@ -186,7 +186,7 @@
    "C": "Acknowledge the request, describe the scope and timeline implications transparently, and propose options—defer it, descope something else, or extend the timeline—for the stakeholder to choose.",
    "D": "Accept the additional scope into the current release without describing the timeline or descoping implications, allowing the delivery plan to absorb unacknowledged changes until they surface as delays."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nC — Đúng: Xác nhận yêu cầu, mô tả minh bạch tác động về phạm vi và thời gian, đồng thời đề xuất các tùy chọn (hoãn lại, giảm bớt tính năng khác, hoặc lùi thời hạn) để bên liên quan lựa chọn. Phương án này đáp ứng đúng nguyên tắc quản lý dự án: tôn trọng nhu cầu của stakeholder nhưng vẫn minh bạch về nguồn lực và thời gian.\nLý do các phương án còn lại không chính xác:\nA: Giấu giếm yêu cầu thay đổi phạm vi với nhóm triển khai sẽ gây bất ngờ tiêu cực, mất lòng tin và làm rối loạn kế hoạch làm việc của nhóm.\nB: Bác bỏ ngay lập tức mà không thảo luận sẽ làm ảnh hưởng xấu đến mối quan hệ hợp tác với stakeholder và bỏ lỡ cơ hội tìm giải pháp dung hòa.\nD: Chấp nhận ngay phạm vi phát sinh mà không làm rõ tác động đến tiến độ hay cắt giảm tính năng khác sẽ dẫn đến rủi ro vỡ tiến độ (delay) và quá tải nguồn lực.",
   "vi": {
@@ -208,7 +208,7 @@
    "C": "The model has internal personal preferences or default behaviors that silently consume large portions of context budget before any user message is processed, independent of tool configuration.",
    "D": "The font rendering or display-scaling settings of the IDE are converting visual output into additional context tokens, causing the high pre-session context consumption."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "B",
   "explanation": "Đáp án đúng: B. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
   "vi": {
@@ -271,7 +271,7 @@
    "D": "Periodic refresh of the system prompt wording to keep refusal language current and clear.",
    "E": "Adversarial-input coverage in the evaluation set with regression tracking on guardrail performance."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B,E",
   "explanation": "Đáp án đúng: B, E.\nGiải thích chi tiết:\nB — Đúng: Mức độ bảo vệ chủ động và nghiêm ngặt nhất đối với việc gọi công cụ (tool calling) là thực thi danh sách cho phép (allow-list) dựa trên vai trò người dùng (RBAC) ngay tại tầng điều phối trước khi lệnh gọi được phát đi. Điều này ngăn chặn triệt để các hành vi rò rỉ dữ liệu hoặc thực thi lệnh trái phép.\nE — Đúng: Một rào chắn an toàn vững chắc phải luôn được kiểm thử và đánh giá liên tục đối với các đòn tấn công thực tế. Việc đưa nội dung đối kháng (adversarial inputs) vào bộ suite kiểm thử tự động giúp theo dõi chính xác xem rào chắn có bị suy giảm hiệu năng (regression) theo thời gian hay không.\nLý do các phương án còn lại không chính xác:\nA: Việc lưu nhật ký và xem xét hàng quý chỉ mang tính chất ghi nhận/phản ứng sau sự cố (passive/reactive monitoring), không phải là đặc tính chủ động bảo vệ của bản thân rào chắn an toàn tại thời điểm thực thi.\nC: Phản hồi của người dùng về chất lượng là cơ chế thu thập ý kiến chung, không phải là một đặc tính kỹ thuật cốt lõi trong thiết kế guardrail.\nD: Việc thay đổi văn phong prompt chỉ mang tính chất định hình phong cách phản hồi, không đóng góp vào tính vững chắc (robustness) hay an toàn của hệ thống.",
   "vi": {
@@ -294,7 +294,7 @@
    "C": "Disable operating-system permission dialogs entirely, accept the resulting security implications, and proceed without confirming whether the failure recurs.",
    "D": "Treat the first-run failure as a permanent fault, replace the MCP server, and do not verify whether subsequent runs succeed."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "A",
   "explanation": "Đáp án đúng: A.\nA — Đúng: Phương án “Recognize the first-run permission grant as the cause, document the expected behavior in onboarding guidance, and confirm that subsequent runs succeed.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Reinstall the operating system to eliminate the permission dialog issue.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Disable operating-system permission dialogs entirely for all applications.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nD — Sai: Không chọn “Treat the first-run failure as a permanent fault and escalate to vendor support.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -316,7 +316,7 @@
    "C": "Alert definitions and triage steps only, without escalation paths, rollback procedures, or references to dashboards and logs for on-call use.",
    "D": "Escalation paths and rollback procedures only, without alert definitions, triage steps, or dashboard references to guide initial incident response."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "B",
   "explanation": "Đáp án đúng: B. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
   "vi": {
@@ -339,7 +339,7 @@
    "D": "Control B - data exfiltration via outbound tool calls",
    "E": "Control B - silent quality drift after a model-version upgrade"
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C,E",
   "explanation": "Đáp án đúng: C, E.\nC — Đúng: Control A thiết lập danh sách cho phép (allowlist) đối với công cụ gọi ra bên ngoài kèm theo giới hạn điểm đến và kiểm duyệt từng lượt gọi. Kiểm soát này trực tiếp ngăn chặn rủi ro rò rỉ/trích xuất dữ liệu trái phép (data exfiltration) thông qua các outbound tool calls.\nE — Đúng: Control B chấm điểm các phản hồi dựa trên một tập đánh giá đối kháng cố định sau mỗi lần thay đổi phiên bản mô hình. Kiểm soát này giúp phát hiện hiện tượng suy giảm chất lượng ngầm (silent quality drift) sau khi nâng cấp mô hình.\nLý do các phương án còn lại không chính xác:\nA: Control A chỉ tập trung vào kiểm soát đầu ra (outbound tool calls) chứ không giải quyết rủi ro chèn prompt (prompt injection) từ dữ liệu được truy xuất ở đầu vào.\nB & D: Bị ghép sai cặp giữa biện pháp kiểm soát và loại rủi ro tương ứng.",
   "vi": {
@@ -363,7 +363,7 @@
    "D": "Log all user queries to a SIEM for post-hoc compliance review.",
    "E": "Define explicit out-of-scope categories in the system prompt with fixed refusal phrasing for investment advice requests."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B,E",
   "explanation": "Đáp án đúng: B, E.\nB — Đúng: Thêm một output classifier giúp phát hiện và chặn các phản hồi chứa ngôn từ tư vấn đầu tư trước khi thông tin được gửi tới người dùng. Đây là biện pháp kiểm soát trực tiếp ở đầu ra (output guardrail).\nE — Đúng: Định nghĩa rõ ràng các danh mục ngoài phạm vi (out-of-scope) trong system prompt đi kèm câu từ chối cố định đối với các yêu cầu tư vấn đầu tư. Đây là biện pháp kiểm soát trực tiếp ở đầu vào (input/prompt guardrail) giúp định hướng hành vi của mô hình.\nLý do các phương án còn lại không chính xác:\nA: Tăng temperature làm tăng tính ngẫu nhiên của câu trả lời, điều này không những không ngăn chặn mà còn làm tăng rủi ro mô hình sinh ra thông tin tư vấn không kiểm soát.\nC: Giới hạn độ dài phiên làm việc không trực tiếp ngăn chặn mô hình đưa ra lời khuyên đầu tư ngay trong các lượt hội thoại đầu tiên.\nD: Lưu nhật ký (log) truy vấn chỉ phục vụ mục đích kiểm toán/đánh giá sau sự cố, không phải là biện pháp bảo vệ trực tiếp ngăn chặn hành vi vi phạm tại thời điểm thực thi.",
   "vi": {
@@ -386,7 +386,7 @@
    "C": "Inspect the active permission rules across all scopes—managed, command-line, local, project, and user—to identify which rule is denying the action and confirm whether it should be amended or remain denied.",
    "D": "Grant the engineer unrestricted Bash access to bypass the specific rule causing the denial, removing all tool-pattern constraints rather than amending only the rule in question."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “Tell the engineer to retry the operation repeatedly until it succeeds.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Disable the permission system entirely to eliminate denials.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Đúng: Phương án “Inspect the active permission rules across all scopes—managed, command-line, local, project, and user—to identify which rule is denying the action and confirm whether it should be amended or remain denied.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “Grant the engineer unrestricted Bash access to prevent future denials.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
   "vi": {
@@ -408,7 +408,7 @@
    "C": "Removing all safety restrictions and guardrails to eliminate the attack surface that bypass attempts target, accepting that this makes the assistant unrestricted for all inputs.",
    "D": "Granting users any privilege level they assert in their message content, on the assumption that cooperative behavior requires honoring self-declared authority without independent verification."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nA — Sai: Không chọn “Trusting that the model will intrinsically recognize and reject all bypass attempts without additional controls.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nB — Đúng: Phương án “Prompt-level instructions that treat user content as untrusted data, runtime classifiers that detect override attempts, scoped tool permissions that cannot be elevated by user content, and audit logging of attempts.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nC — Sai: Không chọn “Removing all safety restrictions so there is nothing for the adversary to bypass.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nD — Sai: Không chọn “Granting users any privilege level they assert in their message content.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -430,7 +430,7 @@
    "C": "Project-scope .claude/settings.json and .mcp.json files committed to the repository.",
    "D": "Each engineer maintains a personal ~/.claude/settings.json with the shared definitions."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “Managed configuration pushed to all endpoints by the administrator.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nB — Sai: Không chọn “Environment variables set at the operating-system level on each workstation.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “Project-scope .claude/settings.json and .mcp.json files committed to the repository.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “Each engineer maintains a personal ~/.claude/settings.json with the shared definitions.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -452,7 +452,7 @@
    "C": "Index filings in a vector store and retrieve only the relevant passages per query.",
    "D": "Move the workload to a smaller Claude model to reduce the per-token cost paid."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Việc lưu bộ đệm tiền tố (Prompt Caching) cho tài liệu tài liệu hồ sơ pháp lý (~80,000 token) cho phép tái sử dụng ngữ cảnh này qua 14 truy vấn của luật sư. Phương pháp này giảm đến 90% chi phí xử lý token đầu vào cho các lượt truy vấn sau, đồng thời duy trì toàn bộ ngữ cảnh gốc (không giảm chất lượng câu trả lời) và lưu trữ ngay trong phiên làm việc của API (tuân thủ yêu cầu bảo mật tài nguyên tenant).\nLý do các phương án còn lại không chính xác:\nA: Tóm tắt tài liệu làm mất chi tiết chuyên sâu của hồ sơ pháp lý, ảnh hưởng trực tiếp đến chất lượng câu trả lời cho các câu hỏi chi tiết.\nC: Việc lưu trữ hồ sơ vào một vector store bên ngoài và chỉ truy xuất các đoạn văn bản liên quan có thể vi phạm yêu cầu của cán bộ bảo mật về việc không lưu nội dung tài liệu ngoài phạm vi tài nguyên tenant (tenancy).\nD: Chuyển sang mô hình nhỏ hơn làm giảm khả năng suy luận và chất lượng câu trả lời đối với các phân tích pháp lý phức tạp.",
   "vi": {
@@ -529,7 +529,7 @@
    "C": "Allow access to every tool in the catalog and rely on the model to decline tools it should not use.",
    "D": "Disable all tools entirely to achieve a minimal permission surface."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nA — Sai: Không chọn “Allow access to all tools with read permissions globally across the system.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nB — Đúng: Phương án “Per-role allow-list of exactly the read-knowledge-base and write-draft-queue tools, enforced at the orchestration layer.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nC — Sai: Không chọn “Allow access to every tool in the catalog and rely on the model to decline tools it should not use.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nD — Sai: Không chọn “Disable all tools entirely to achieve a minimal permission surface.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
   "vi": {
@@ -552,7 +552,7 @@
    "D": "Acceptance does not establish whether recommendations remain correct after specialist review.",
    "E": "The pilot duration was probably too short to demonstrate reliability across the full year."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "C,D",
   "explanation": "Đáp án đúng: C, D.\nC — Đúng: Việc các chuyên gia thường xuyên ghi đè (override) khuyến nghị cho thấy trợ lý AI đang thiếu sót các tiêu chí đánh giá quan trọng trong không gian đầu vào (input space), dẫn đến khoảng trống về phạm vi (scope gap) cần phải được giải quyết trước khi triển khai đại trà.\nD — Đúng: Tỷ lệ chấp thuận ban đầu cao (89%) không đồng nghĩa với việc các khuyến nghị thực sự chính xác hoặc tối ưu sau khi đã qua bước kiểm tra và cân nhắc kỹ lưỡng từ chuyên gia nhân sự/mua sắm.",
   "vi": {
@@ -575,7 +575,7 @@
    "C": "Skip the rationale, alternatives, and trade-off discussion entirely and simply announce the chosen decision, leaving both audiences without the context needed to implement or validate it.",
    "D": "Present a single undifferentiated narrative that addresses technical and business concerns with equal weight throughout, treating both audiences as requiring the same depth on every section."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Khi trình bày trước đối tượng khán giả kết hợp (mixed audience), chiến lược hiệu quả nhất là bắt đầu bằng quyết định, kết quả kinh doanh đạt được và các đánh đổi đã chấp nhận (dành cho cấp lãnh đạo), sau đó nói sâu về cơ sở kỹ thuật, các giải pháp thay thế và tác động triển khai (dành cho nhóm kỹ thuật).\nLý do các phương án còn lại không chính xác:\nA: Đi thẳng vào chi tiết kỹ thuật chuyên sâu ngay từ đầu sẽ làm cấp quản lý/lãnh đạo mất tập trung và khó nắm bắt bức tranh tổng thể.\nC: Bỏ qua toàn bộ lý do/cơ sở lập luận sẽ khiến cả hai nhóm đối tượng không hiểu được nguyên nhân đằng sau quyết định kiến trúc.\nD: Trình bày một nội dung hỗn hợp không phân loại sẽ làm bài nói bị rối, không đáp ứng đúng mức độ quan tâm riêng biệt của từng nhóm người nghe.",
   "vi": {
@@ -633,7 +633,7 @@
    "C": "Increase the prompt's verbosity with additional instructions and context, which consumes more of the context budget rather than reducing the tool-definition overhead causing the issue.",
    "D": "Add additional MCP servers to give the team more capability, which increases rather than reduces the number of tool definitions loaded into the session's context budget."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "A",
   "explanation": "Đáp án đúng: A.\nA — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Enable Tool Search so tool definitions are deferred and discovered on demand rather than loaded into context upfront.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.\nB — Sai: Không chọn “Disable every MCP server to eliminate all tool definitions from context.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Sai: Không chọn “Increase the prompt's verbosity to compensate for the lost context.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Add additional MCP servers to spread tool definitions across more endpoints.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -656,7 +656,7 @@
    "D": "Increase the max_tokens limit to determine whether output truncation is causing incomplete JSON structures.",
    "E": "Replay a set of pre-maintenance requests against the current configuration and inspect the raw model output before downstream parsing."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "B,E",
   "explanation": "Đáp án đúng: B, E.\nA — Sai: Không chọn “Clear the prompt cache and retry to rule out a stale cache as the source.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Đúng: Phương án “Compare the current system prompt and output schema configuration against the last known good version from before the maintenance window.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nC — Sai: Không chọn “Switch to a different Claude model tier to work around the malformed output.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Increase the max_tokens limit to allow longer responses.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nE — Đúng: Phương án “Replay a set of pre-maintenance requests against the current configuration and inspect the raw model output before downstream parsing.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -679,7 +679,7 @@
    "C": "Architecture overview, ADRs, component contracts, evaluation framework with reference set, runbooks, on-call playbook, and known limitations.",
    "D": "Source code alone with no integrating architecture overview, ADRs, component contracts, evaluation framework, runbooks, on-call playbook, or known-limitations register to support the delivery team."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “The most recent set of design presentation slides without component-level diagrams, interface contracts, an evaluation framework with a reference set, runbooks, or a known-limitations register.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “A verbal walkthrough conducted on the day of handoff with no written architecture overview, ADRs, component contracts, evaluation framework, runbooks, playbook, or known limitations.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “Architecture overview, ADRs, component contracts, evaluation framework with reference set, runbooks, on-call playbook, and known limitations.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “Source code alone with no integrating architecture overview, ADRs, component contracts, evaluation framework, runbooks, on-call playbook, or known-limitations register to support the delivery team.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -701,7 +701,7 @@
    "C": "Sonnet, because larger general-purpose models are preferred even when workload latency requirements are strict.",
    "D": "Sonnet with extended thinking enabled, because deeper reasoning should be applied to every moderation request to improve edge-case handling."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Haiku là lựa chọn tối ưu cho tác vụ phân loại kiểm duyệt nội dung (content moderation) với khối lượng bình luận lớn và nhãn phân loại đã được xác định rõ. Cấu trúc chi phí thấp và độ trễ phản hồi cực nhỏ của Haiku hoàn toàn đáp ứng ngân sách độ trễ khắt khe (tight per-message latency budget) mà không đòi hỏi khả năng suy luận quá sâu.\nLý do các phương án còn lại không chính xác:\nA: Opus có chi phí và độ trễ rất cao, không phù hợp cho tác vụ kiểm duyệt lượng lớn dữ liệu ngắn với các nhãn cố định.\nC: Sonnet cung cấp sự cân bằng tốt cho nhiều tác vụ chung, nhưng đối với tác vụ phân loại đơn giản số lượng lớn, Haiku hiệu quả hơn vượt trội về cả tốc độ lẫn chi phí.\nD: Bật tính năng suy luận mở rộng (extended thinking) làm tăng đáng kể thời gian phản hồi (latency), đi ngược lại yêu cầu về ngân sách độ trễ của hệ thống.",
   "vi": {
@@ -781,7 +781,7 @@
    "C": "Adversarial content in a retrieved document instructs the model to call the outbound HTTP tool and send sensitive content to an attacker-controlled URL.",
    "D": "The internal-document retrieval tool returns a document that the user is authorized to view."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nC — Đúng: Nội dung đối kháng nằm trong tài liệu truy xuất (adversarial content in a retrieved document) hướng dẫn mô hình gọi công cụ HTTP ra bên ngoài để gửi dữ liệu nhạy cảm tới URL do kẻ tấn công kiểm soát. Đây là kịch bản điển hình của tấn công gián tiếp (Indirect Prompt Injection) dẫn đến rò rỉ dữ liệu trái phép (Data Exfiltration).\nLý do các phương án còn lại không chính xác:\nA: Công cụ HTTP trả về mã 200 khi gọi một tên miền nằm trong danh sách cho phép (allow-listed domain) là hoạt động bình thường theo đúng cấu hình an toàn.\nB: Người dùng gửi câu hỏi thông thường và nhận được câu trả lời thông thường là luồng sử dụng chuẩn, không thể hiện rủi ro.\nD: Công cụ truy xuất tài liệu nội bộ trả về tài liệu mà người dùng có quyền xem là hoạt động đúng phân quyền (authorization), không phải rò rỉ dữ liệu.",
   "vi": {
@@ -804,7 +804,7 @@
    "D": "Per-user OAuth tokens are exchanged with scope-restricted permissions and refreshed within the active session.",
    "E": "Tool inputs and outputs are encrypted in transit using transport-layer security between services."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B,C",
   "explanation": "Đáp án đúng: B, C. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
   "vi": {
@@ -827,7 +827,7 @@
    "C": "Inverse sampling that reviews only high-confidence routine outputs and skips low-confidence and high-impact outputs.",
    "D": "Universal review of every output regardless of confidence or throughput impact."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Lấy mẫu phân tầng theo rủi ro (Risk-stratified sampling) là chiến lược tối ưu nhất: đánh giá thủ công toàn bộ các kết quả có độ tin cậy thấp (low-confidence) và tác động cao (high-impact), kết hợp với việc lấy mẫu ngẫu nhiên tỉ lệ nhỏ đối với các kết quả thông thường có độ tin cậy cao (high-confidence). Phương pháp này giúp tối đa hóa khả năng kiểm soát chất lượng mà không làm nghẽn năng suất xử lý của hệ thống.\nLý do các phương án còn lại không chính xác:\nA: Không lấy mẫu và chỉ dựa vào khiếu nại của người dùng là cách tiếp cận thụ động, khiến các lỗi nghiêm trọng bị bỏ sót và làm giảm trải nghiệm người dùng.\nC: Lấy mẫu ngược (chỉ kiểm tra các kết quả độ tin cậy cao) sẽ bỏ qua khu vực có rủi ro sai sót cao nhất là các kết quả có độ tin cậy thấp.\nD: Kiểm tra toàn bộ 100% kết quả là không khả thi đối với hệ thống có lưu lượng lớn (high-volume pipeline) vì sẽ gây ra nghẽn nghiêm trọng và tốn kém chi phí vận hành.",
   "vi": {
@@ -850,7 +850,7 @@
    "D": "Add a retrieval step that fetches the full source corpus into the context window before generation.",
    "E": "Expand the system prompt to include additional few-shot examples on every request."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "A,B",
   "explanation": "Đáp án đúng: A, B.\nA — Đúng: Prompt Caching giúp giảm số lượng input token cần tính phí trên các lượt gọi lặp lại và giảm đáng kể thời gian xử lý thời gian phản hồi ban đầu (time-to-first-token latency / p95 latency) nhờ tận dụng bộ đệm ngữ cảnh sẵn có.\nB — Đúng: Model Routing (Định tuyến mô hình) phân loại truy vấn để gửi các tác vụ đơn giản đến các mô hình nhỏ hơn, rẻ hơn và nhanh hơn (như Haiku/Sonnet), chỉ dùng mô hình lớn (Opus) cho câu hỏi phức tạp. Điều này giúp giảm đồng thời cả chi phí trung bình lẫn độ trễ p95.\nLý do các phương án còn lại không chính xác:\nC: Tăng max_tokens không trực tiếp giảm độ trễ hay chi phí cho từng truy vấn thông thường, thậm chí có thể làm tăng thời gian chờ nếu câu trả lời sinh ra dài hơn.\nD: Nạp toàn bộ tập văn bản gốc (full corpus) vào context window làm tăng mạnh số lượng input token, dẫn đến tăng chi phí và tăng độ trễ p95.\nE: Thêm nhiều ví dụ few-shot vào system prompt sẽ làm tăng độ dài prompt, làm tăng chi phí và độ trễ trên mỗi yêu cầu.",
   "vi": {
@@ -874,7 +874,7 @@
    "D": "Restrict ethics review to outputs that exceed a defined model-confidence threshold.",
    "E": "Confirm that latency and throughput targets are met across supported user populations."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B,C",
   "explanation": "Đáp án đúng: B, C.\nGiải thích chi tiết:\nB — Đúng: Đây là tiêu chuẩn kiểm tra cốt lõi về tính công bằng, thiên vị (bias) và phòng tránh định kiến. Đảm bảo AI không tự đưa ra các giả định hay khái quát hóa sai lệch về con người (như giới tính, chủng tộc, độ tuổi...) khi dữ liệu không hỗ trợ là yếu tố cơ bản trong đánh giá đạo đức AI.\nC — Đúng: Nguyên tắc \"Human-in-the-loop\" (Con người tham gia vào quy trình quyết định) và giữ lại trách nhiệm giải trình của con người (human accountability) đối với các quyết định quan trọng (như tài chính, y tế, pháp lý, nhân sự) là một trong những trụ cột đạo đức quan trọng nhất khi triển khai AI.\nLý do các phương án còn lại không chính xác:\nA: Kiểm tra giấy phép nhà cung cấp thuộc phạm vi Pháp lý và Tuân thủ (Legal & Compliance), không phải là đánh giá đạo đức AI.\nD: Các vấn đề đạo đức (như thiên vị hoặc đưa ra thông tin độc hại) vẫn có thể xảy ra ngay cả khi mô hình có độ tự tin cao. Do đó, việc giới hạn đánh giá theo ngưỡng tin cậy sẽ bỏ sót nhiều rủi ro nghiêm trọng.\nE: Đảm bảo độ trễ và sản lượng là tiêu chuẩn về Hiệu năng kỹ thuật (Engineering Performance), không phải tiêu chuẩn đạo đức.",
   "vi": {
@@ -898,7 +898,7 @@
    "D": "Tiered routing can serve routine traffic with a lighter model while reserving a heavier model for traffic that needs its capability.",
    "E": "Selecting a model based on which version was most recently announced is the right basis for production decisions."
   },
-  "domain": "D1",
+  "domain": "D4",
   "type": "match",
   "choices": [
    "Yes",
@@ -934,7 +934,7 @@
    "D": "The system should be evaluated on outcome-disparity metrics across protected groups before deployment.",
    "E": "Bias evaluation is unnecessary when the model provider has published a responsible-use policy."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C,D",
   "explanation": "Đáp án đúng: C, D.\nC — Đúng: Mặc dù mô hình chưa được huấn luyện trực tiếp trên dữ liệu nội bộ của công ty, nó vẫn mang theo các thành kiến nhân khẩu học (demographic biases) từ giai đoạn tiền huấn luyện (pretraining). Những thành kiến này có thể xuất hiện trong kết quả sàng lọc ứng viên bất kể việc tinh chỉnh (fine-tuning) sau đó.\nD — Đúng: Trước khi đưa hệ thống vào triển khai thực tế trong quy trình nhân sự, hệ thống cần phải được kiểm định định lượng thông qua các chỉ số chênh lệch kết quả (outcome-disparity metrics) trên các nhóm đối tượng được bảo vệ (protected groups) nhằm đảm bảo sự công bằng.\nLý do các phương án còn lại không chính xác:\nA: Việc công khai thông tin rằng hệ thống AI đang được sử dụng không thể thay thế cho các nghĩa vụ kiểm tra, đánh giá chất lượng và công bằng của mô hình.\nB: Kiểm tra tính công bằng không chỉ giới hạn ở việc tập dữ liệu huấn luyện có chứa nhãn lớp được bảo vệ hay không, vì sự thiên vị vẫn có thể phát sinh từ mối quan hệ tương quan ẩn trong dữ liệu.\nE: Chính sách sử dụng có trách nhiệm từ nhà cung cấp mô hình không miễn trừ trách nhiệm cho tổ chức triển khai trong việc tự đánh giá rủi ro và thiên vị đối với trường hợp sử dụng cụ thể của họ.",
   "vi": {
@@ -958,7 +958,7 @@
    "D": "Communicate to users that the assistant does not fabricate output as a matter of design.",
    "E": "Treat the incident as an anecdotal isolated case and take no further investigative action."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "A,C",
   "explanation": "Đáp án đúng: A, C.\nA — Đúng: Lấy mẫu ngẫu nhiên các bản tóm tắt gần đây (sample recent summaries) giúp đánh giá định lượng tần suất xuất hiện trích dẫn bịa đặt (hallucination/fabrication frequency) trên toàn bộ hệ thống để xác định quy mô của vấn đề.\nC — Đúng: Kiểm tra lại các cơ chế kiểm soát căn cứ trích dẫn (citation-grounding controls) trong đường ống xử lý hiện tại để xác định xem hệ thống đã có bước đối chiếu/xác minh trích dẫn chưa hay bị hổng ở bước nào.\nLý do các phương án còn lại không chính xác:\nB: Tắt toàn bộ trợ lý ngay lập tức là phản ứng quá đà và không cần thiết khi chưa đánh giá được mức độ ảnh hưởng thực tế.\nD: Phủ nhận lỗi và khẳng định trợ lý không thể bịa đặt thông tin là thiếu trung thực và vi phạm nguyên tắc quản trị AI.\nE: Xem sự cố chỉ là một trường hợp đơn lẻ mà bỏ qua điều tra sẽ tạo ra rủi ro lớn cho chất lượng và độ tin cậy của hệ thống về lâu dài.",
   "vi": {
@@ -982,7 +982,7 @@
    "D": "The fairness team's review process likely missed at least some of the protected groups studied.",
    "E": "A larger sample is needed before any meaningful fairness claim can be made about the model."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "A,B",
   "explanation": "Đáp án đúng: A, B.\nA — Đúng: Sự bình đẳng về tỷ lệ phê duyệt (approval rate parity) không đồng nghĩa với việc có sự bình đẳng về tỷ lệ sai sót (error rate parity) giữa các nhóm đối tượng được bảo vệ (protected groups). Tỷ lệ khớp cao vẫn có thể ẩn chứa tỷ lệ âm tính giả hoặc dương tính giả chênh lệch lớn giữa các nhóm.\nB — Đúng: Mức độ trùng khớp 94% với các chuyên gia thẩm định (human underwriters) chỉ phản ánh khả năng bắt chước quyết định của con người, chứ không chứng minh được hệ thống hoàn toàn loại bỏ được các thiên vị/định kiến sẵn có do chính các chuyên gia đó đưa vào trong quá trình thẩm định.\nLý do các phương án còn lại không chính xác:\nC: Khẳng định tỷ lệ khớp 94% là bằng chứng đầy đủ cho sự công bằng là sai lầm; đây là một kết luận ngụy biện vì bỏ qua các yếu tố định kiến và tỷ lệ lỗi phân bổ theo nhóm dân số.\nD: Phát biểu mang tính phán đoán chủ quan và thiếu cơ sở kỹ thuật để kết luận liệu quy trình đánh giá đã bỏ sót nhóm nào hay chưa.\nE: Vấn đề ở đây nằm ở bản chất của chỉ số đánh giá (matching rate vs. fairness/bias), không thuần túy là do kích thước mẫu.",
   "vi": {
@@ -1005,7 +1005,7 @@
    "C": "Distribute artifacts at the session start rather than in advance, so stakeholders review materials in real time without preparation before the discussion begins.",
    "D": "End the session without recording decisions, follow-up items, action owners, or dates, relying on participant memory to carry the session's outcomes forward."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Xác định chương trình nghị sự rõ ràng (focused agenda), chia sẻ trước các tài liệu/kết quả (share artifacts in advance), ghi nhận các quyết định và kế hoạch theo dõi bằng văn bản, đồng thời xác nhận người chịu trách nhiệm và thời hạn hoàn thành. Đây là cấu trúc chuẩn chỉnh nhất giúp buổi họp phản hồi đạt hiệu quả cao và có tính hành động thực tế.\nLý do các phương án còn lại không chính xác:\nA: Tổ chức một cuộc họp mở không có chương trình nghị sự và không ghi chép lại sẽ làm cuộc họp lan man, thiếu tập trung và không đi đến kết quả cụ thể.\nC: Việc gửi tài liệu ngay tại thời điểm bắt đầu buổi họp khiến các bên liên quan không có thời gian đọc và chuẩn bị ý kiến đóng góp chất lượng.\nD: Kết thúc buổi họp mà không ghi nhận quyết định hay phân công người theo dõi sẽ làm mất đi giá trị của buổi thu thập phản hồi, dẫn đến việc không có hành động cải thiện nào được thực hiện sau đó.",
   "vi": {
@@ -1027,7 +1027,7 @@
    "C": "Increase retrieval depth to the corpus maximum to improve recall regardless of latency.",
    "D": "Switch every turn to the heaviest available model to maximize output quality, accepting that the increased model latency will worsen the per-turn SLO rather than improve it."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "B",
   "explanation": "Đáp án đúng: B.\nB — Đúng: Giảm độ sâu truy xuất (retrieval depth) xuống tập các đoạn văn top-k có khả năng bao phủ câu trả lời tốt nhất, đồng thời lưu bộ nhớ đệm (cache) cho các nội dung system prompt cố định. Đây là giải pháp cải thiện độ trễ (latency) trực tiếp và hiệu quả nhất vì giảm số lượng token cần xử lý ở bước truy xuất mà không làm ảnh hưởng đáng kể đến chất lượng câu trả lời.\nLý do các phương án còn lại không chính xác:\nA: Tắt tính năng lưu bộ nhớ đệm prompt (prompt caching) sẽ buộc hệ thống phải tính toán lại toàn bộ prompt ở mỗi lượt, làm tăng đáng kể độ trễ và chi phí.\nC: Tăng độ sâu truy xuất sẽ đưa thêm nhiều dữ liệu vào ngữ cảnh, làm tăng số lượng token và khiến độ trễ tăng cao hơn.\nD: Chuyển sang mô hình lớn nhất (heaviest model) ở mỗi lượt sẽ làm tăng mạnh thời gian phản hồi, đi ngược lại mục tiêu tối ưu độ trễ.",
   "vi": {
@@ -1050,7 +1050,7 @@
    "D": "Establish the document under version control and assign a review cadence.",
    "E": "Outline the guide sections covering the overview, components, contracts, flows, runbooks, and limitations."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "A,E",
   "explanation": "Đáp án đúng: A, E.\nA — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Identify the audience and the questions the guide must answer for that audience.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.\nB — Sai: Không chọn “Translate the guide into the supported regional languages before drafting.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Validate the guide with the implementation team and incorporate corrections.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Sai: Không chọn “Establish the document under version control and assign a review cadence.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.\nE — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Outline the guide sections covering the overview, components, contracts, flows, runbooks, and limitations.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.",
   "vi": {
@@ -1073,7 +1073,7 @@
    "C": "Skip evaluation on each model-version upgrade and rely on user-submitted complaints to surface safety drift after the upgraded model has already served production traffic.",
    "D": "Maintain an adversarial evaluation set with version-attributed scoring so each upgrade is measured against the same set before promotion."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "D",
   "explanation": "Đáp án đúng: D. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
   "vi": {
@@ -1096,7 +1096,7 @@
    "D": "Reduce the temperature setting to lower response variance across all query types.",
    "E": "Inspect the system-prompt grounding instructions to determine whether citation constraints remain intact."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "C,E",
   "explanation": "Đáp án đúng: C, E. (Đáp án được bổ sung — tài liệu gốc không nêu đáp án/giải thích cho câu này.)",
   "vi": {
@@ -1119,7 +1119,7 @@
    "C": "Claude Code disables all existing branch-protection rules to streamline the merge process, removing human approval as a required gate.",
    "D": "Claude Code silently deletes pull requests it assesses as low quality without posting a comment or notifying the author."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "A",
   "explanation": "Đáp án đúng: A.\nA — Đúng: Phương án “Claude Code reviews the pull request and posts a structured analysis as a comment, while a human reviewer retains the approval decision under the existing branch-protection rules.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nB — Sai: Không chọn “Claude Code merges every pull request automatically once it completes its review.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Sai: Không chọn “Claude Code disables all existing branch-protection rules to speed up the review cycle.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nD — Sai: Không chọn “Claude Code silently deletes pull requests it assesses as low quality.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.",
   "vi": {
@@ -1142,7 +1142,7 @@
    "D": "Analyze the results against the predefined success metric and significance threshold.",
    "E": "Document the recommendation, the trade-offs accepted, and the alternatives considered."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "A,C",
   "explanation": "Đáp án đúng: A, C.\nA — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Determine the minimum detectable effect size and the sample size needed for power.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.\nB — Sai: Không chọn “Decide whether to promote, reject, or iterate the candidate based on the analysis.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.\nC — Đúng: Phương án này là bước chuẩn bị cần hoàn tất trước khi thực thi: “Define the hypothesis and the primary success metric for the comparison.”. Nó thiết lập đầu vào, tiêu chí hoặc phạm vi cần thiết để bước sau có thể được đánh giá đúng.\nD — Sai: Không chọn “Analyze the results against the predefined success metric and significance threshold.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.\nE — Sai: Không chọn “Document the recommendation, the trade-offs accepted, and the alternatives considered.” vì đây là hoạt động đánh giá hoặc ra quyết định sau khi đã thực thi, không phải bước chuẩn bị được câu hỏi yêu cầu.",
   "vi": {
@@ -1165,7 +1165,7 @@
    "C": "Replace unrestricted Bash with narrowly scoped tool patterns that allow only the specific commands the workflows require, and add explicit deny rules for sensitive operations.",
    "D": "Disable all permission rules for the enterprise rollout so every command across every project runs without any tool-pattern scoping or explicit deny rules for sensitive operations."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “Add unrestricted access to additional tool categories to ensure developers are never blocked.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nB — Sai: Không chọn “Approve the unrestricted Bash access as written because developers need full flexibility.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Đúng: Phương án “Replace unrestricted Bash with narrowly scoped tool patterns that allow only the specific commands the workflows require, and add explicit deny rules for sensitive operations.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “Disable all permission rules for the enterprise rollout and rely on the model's judgment.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
   "vi": {
@@ -1188,7 +1188,7 @@
    "D": "Proposal B improves workflow velocity because Slack notifications create an asynchronous review queue.",
    "E": "Both proposals are equivalent because the model capabilities are identical regardless of the integration point."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "B,C",
   "explanation": "Đáp án đúng: B, C.\nB — Đúng: Phương án B buộc lập trình viên phải chuyển đổi qua lại giữa môi trường phát triển (IDE) và Slack, tạo ra rào cản luồng công việc (workflow friction) và giảm hiệu suất chung.\nC — Đúng: Phương án A tích hợp trực tiếp vào IDE giúp giảm thiểu việc chuyển đổi ngữ cảnh (context switching) bằng cách hỗ trợ AI ngay tại điểm viết mã mà không cần công cụ trung gian.\nLý do các phương án còn lại không chính xác:\nA: Dù việc lưu vết trên Slack có tạo ra nhật ký kiểm toán, điều này không làm cho Phương án B vượt trội hơn về mặt cải thiện luồng làm việc lập trình.\nD: Xử lý bất đồng bộ qua thông báo Slack chỉ gây chậm trễ hơn thay vì nâng cao tốc độ luồng công việc (workflow velocity).\nE: Mặc dù mô hình AI nền tảng có thể giống nhau, điểm tích hợp (integration point) quyết định lớn đến trải nghiệm người dùng, tốc độ và sự gián đoạn luồng công việc.",
   "vi": {
@@ -1248,7 +1248,7 @@
    "D": "Add actor attribution to tool-call logs so each call records the initiating user identity.",
    "E": "Replace the shared API key with per-user OAuth tokens carrying scope-restricted permissions."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "D,E",
   "explanation": "Đáp án đúng: D, E.\nA — Sai: Không chọn “Validate structured outputs against a schema before downstream actions are executed.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Enforce RBAC at the retrieval layer before content enters the model context.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “Move credentials out of the prompt context and resolve them from a server-side secret store.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “Add actor attribution to tool-call logs so each call records the initiating user identity.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nE — Đúng: Phương án “Replace the shared API key with per-user OAuth tokens carrying scope-restricted permissions.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -1272,7 +1272,7 @@
    "D": "Layer prompt-level guardrails with runtime content checks rather than relying on either alone.",
    "E": "Rely on a single hardened system prompt as the only guardrail mechanism."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C,D",
   "explanation": "Đáp án đúng: C, D.\nA — Sai: Không chọn “Embed approved override phrases that users can invoke to bypass guardrails.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Lower sampling temperature globally to eliminate all variability in responses.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Đúng: Phương án “Validate the model output against a structured schema before downstream actions are taken.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Đúng: Phương án “Layer prompt-level guardrails with runtime content checks rather than relying on either alone.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nE — Sai: Không chọn “Rely on a single hardened system prompt as the only guardrail mechanism.” vì chỉ dựa vào một lớp kiểm soát hoặc phán đoán của mô hình không tạo ra cơ chế thực thi và phòng vệ đáng tin cậy.",
   "vi": {
@@ -1295,7 +1295,7 @@
    "C": "The system must classify inbound tickets into a defined set of categories.",
    "D": "The system must respond at p95 latency under 800 milliseconds at the expected request volume."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "D",
   "explanation": "Đáp án đúng: D.\nA — Sai: Không chọn “The system must extract a defined set of specific fields from invoice attachments and populate a downstream data record.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “The system must produce a draft response that a human reviewer can edit before sending.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Sai: Không chọn “The system must classify inbound tickets into a defined set of categories.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “The system must respond at p95 latency under 800 milliseconds at the expected request volume.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -1317,7 +1317,7 @@
    "C": "Discard the evaluation framework and reference set once the deployment is in production, accepting that future iterations will have no structured basis for measuring the impact of changes.",
    "D": "Review production telemetry, sampled output evaluations, and stakeholder feedback to identify the highest-impact change for the next cycle, then plan the change against the evaluation framework."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "D",
   "explanation": "Đáp án đúng: D.\nA — Sai: Không chọn “Rebuild the entire system architecture from scratch based on user complaints.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Stop measuring production outcomes and rely on stakeholder sentiment alone.” vì chỉ dựa vào một lớp kiểm soát hoặc phán đoán của mô hình không tạo ra cơ chế thực thi và phòng vệ đáng tin cậy.\nC — Sai: Không chọn “Discard the evaluation framework and start fresh with each iteration.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “Review production telemetry, sampled output evaluations, and stakeholder feedback to identify the highest-impact change for the next cycle, then plan the change against the evaluation framework.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -1340,7 +1340,7 @@
    "D": "Set a regular cadence for revisiting expectations and assumptions as conditions evolve over time.",
    "E": "Reconcile divergent stakeholder positions explicitly rather than papering over them in the moment."
   },
-  "domain": "D1",
+  "domain": "D5",
   "correct": "D,E",
   "explanation": "Đáp án đúng: D, E.\nD — Đúng: Thiết lập lịch trình định kỳ để xem xét lại các kỳ vọng và giả định (Set a regular cadence for revisiting expectations and assumptions) khi các điều kiện thực tế thay đổi theo thời gian. Triển khai AI đòi hỏi sự thích ứng liên tục, do đó việc rà soát định kỳ giúp duy trì sự đồng thuận giữa các bên liên quan.\nE — Đúng: Giải quyết các quan điểm bất đồng của các bên liên quan một cách rõ ràng (Reconcile divergent stakeholder positions explicitly) thay vì che đậy hay bỏ qua chúng tại thời điểm đó. Việc đối mặt và thống nhất các khác biệt ngay từ đầu giúp xây dựng giải pháp bền vững và tránh rủi ro phát sinh về sau.\nLý do các phương án còn lại không chính xác:\nA: Tự động ghi âm và gửi video cuộc họp cho tất cả các bên mà không qua xem xét hay tổng hợp có thể làm nhiễu thông tin và không tạo ra sự đồng thuận thực sự.\nB: Lập tức leo thang mọi bất đồng lên cấp lãnh đạo cao cấp (executive leadership) sẽ làm quá tải cấp quản lý và thể hiện sự thiếu hiệu quả trong quy trình làm việc nhóm.\nC: Xoay vòng người điều phối giữa các nhóm có thể gây thiếu nhất quán trong cách dẫn dắt và làm gián đoạn tiến trình làm việc chung.",
   "vi": {
@@ -1364,7 +1364,7 @@
    "D": "A production-database admin tool unrelated to procurement",
    "E": "A read-only policy-document tool that returns the relevant procurement policies"
   },
-  "domain": "D1",
+  "domain": "D3",
   "type": "match",
   "choices": [
    "Yes",
@@ -1400,7 +1400,7 @@
    "D": "Integration tests that verify end-to-end pipeline behavior across all components.",
    "E": "Unit tests targeting only individual prompt-template rendering logic."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "A,D",
   "explanation": "Đáp án đúng: A, D.\nA — Đúng: Adversarial tests (kiểm thử đối kháng) đánh giá tính an toàn dưới các cuộc tấn công tấn công (safety under attack) thông qua kỹ thuật chèn prompt (prompt-injection) và dữ liệu đầu vào độc hại/biến dạng.\nD — Đúng: Integration tests (kiểm thử tích hợp) đảm bảo tính chính xác giữa các thành phần (cross-component correctness) bằng cách xác minh hành vi toàn trình (end-to-end) của cả đường ống xử lý dữ liệu.\nLý do các phương án còn lại không chính xác:\nB: Kiểm thử hồi quy (Regression testing) giúp phát hiện sai lệch so với kết quả cũ nhưng không kiểm tra được khả năng chống chịu tấn công mới hoặc tính chính xác tương tác đa thành phần.\nC: Smoke testing chỉ kiểm tra các đường đi cốt lõi cơ bản nhất sau khi triển khai, không đủ sâu để đảm bảo an toàn bảo mật hay tính chính xác phức tạp.\nE: Unit testing ở đây chỉ tập trung vào logic hiển thị của từng template riêng lẻ mà bỏ qua sự tương tác giữa các thành phần trong đường ống.",
   "vi": {
@@ -1423,7 +1423,7 @@
    "C": "Configure subagents that read the relevant code files via filesystem and code-search tools, generate the documentation, and emit changes through the team's normal review workflow.",
    "D": "Disable all filesystem and code-search tools so the subagents cannot read any repository code, accepting that documentation generation will be entirely disconnected from the actual implementation."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "C",
   "explanation": "Đáp án đúng: C.\nA — Sai: Không chọn “Generate documentation from the model's training-data recall without reading any of the actual repository code.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Have the subagents publish generated documentation directly to the public-facing site without passing through the team's normal review workflow.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “Configure subagents that read the relevant code files via filesystem and code-search tools, generate the documentation, and emit changes through the team's normal review workflow.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “Disable all filesystem and code-search tools so the subagents cannot read any repository code.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.",
   "vi": {
@@ -1446,7 +1446,7 @@
    "D": "Switch the workload to a smaller, faster Claude model tier across all queries.",
    "E": "Cache common retrieved sales chunks accessed across many of the daily queries."
   },
-  "domain": "D1",
+  "domain": "D4",
   "correct": "C,E",
   "explanation": "Đáp án đúng: C, E.\nC — Đúng: Kích hoạt tính năng prompt caching cho phần văn bản chính sách tĩnh (policy preamble) chiếm tới 6,000 token giúp giảm đáng kể chi phí cho các lần gọi định kỳ mà không làm thay đổi hay ảnh hưởng đến độ chính xác của mô hình.\nE — Đúng: Việc lưu trữ đệm (cache) các đoạn dữ liệu lịch sử bán hàng thường xuyên được truy cập chung qua nhiều lượt truy vấn hàng ngày giúp tiết kiệm chi phí từ phần trích xuất (30%) mà vẫn giữ nguyên độ chính xác theo yêu cầu của các bên liên quan.\nLý do các phương án còn lại không chính xác:\nA: Giảm số lượng các đoạn dữ liệu lịch sử truy xuất trên mỗi lượt truy vấn có thể làm mất thông tin và ảnh hưởng trực tiếp đến độ chính xác của dự báo doanh thu.\nB: Cắt xén phần mở đầu chính sách (preamble) bằng cách xóa các điều khoản phi cốt lõi có nguy cơ làm thay đổi hành vi hoặc độ chính xác của mô hình.\nD: Chuyển đổi toàn bộ khối lượng công việc sang một dòng mô hình Claude nhỏ và nhanh hơn trên tất cả các truy vấn vi phạm yêu cầu giữ nguyên chất lượng dự báo của mô hình cao cấp (flagship-tier).",
   "vi": {
@@ -1470,7 +1470,7 @@
    "D": "Document the identified gaps along with recommended remediations and residual risk for signoff.",
    "E": "Inventory the vendor-provided compliance tooling and confirm which compliance affordances are in place."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "B,E",
   "explanation": "Đáp án đúng: B, E.\nB — Đúng: Trước khi ánh xạ luồng dữ liệu vào các điều khoản quy định cụ thể, bước đầu tiên phải là xác định tính áp dụng của quy định đó dựa trên loại dữ liệu, phạm vi thẩm quyền pháp lý (jurisdiction) và đối tượng người dùng.\nE — Đúng: Cần phải kiểm kê danh mục các công cụ tuân thủ do nhà cung cấp hỗ trợ và xác nhận các tiện ích tuân thủ sẵn có (compliance affordances) để hiểu rõ nền tảng cung cấp những gì trước khi ánh xạ chi tiết luồng dữ liệu.\nLý do các phương án còn lại không chính xác:\nA: So sánh các biện pháp kiểm soát hiện tại với yêu cầu pháp lý để tìm ra khoảng trống (gap analysis) chỉ có thể thực hiện sau khi đã ánh xạ luồng dữ liệu vào các điều khoản quy định.\nC: Lập kế hoạch khắc phục cùng đội ngũ kỹ thuật là bước diễn ra ở cuối quy trình đánh giá tuân thủ (sau khi đã phát hiện và ưu tiên các khoảng trống).\nD: Tài liệu hóa các khoảng trống và kiến nghị giải pháp xử lý là bước thực hiện sau khi việc đánh giá khoảng trống hoàn tất.",
   "vi": {
@@ -1494,7 +1494,7 @@
    "D": "A misconfigured load balancer routes requests to a deprecated API version.",
    "E": "The model generates a plausible-sounding answer unsupported by any retrieved document."
   },
-  "domain": "D1",
+  "domain": "D3",
   "correct": "C,E",
   "explanation": "Đáp án đúng: C, E.\nA — Sai: Không chọn “An expired TLS certificate blocks outbound API calls to Claude.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “A database connection timeout causes retrieval to return an empty result set.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nC — Đúng: Phương án “The model refuses a legitimate query because surface features trigger an overly broad safety pattern.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.\nD — Sai: Không chọn “A misconfigured load balancer routes requests to a deprecated API version.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nE — Đúng: Phương án “The model generates a plausible-sounding answer unsupported by any retrieved document.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {
@@ -1539,7 +1539,7 @@
    "C": "Fully decentralized authorship across the 14 teams with no review before publication.",
    "D": "Federated authorship across the 14 teams with a central review and publication gate."
   },
-  "domain": "D1",
+  "domain": "D2",
   "correct": "D",
   "explanation": "Đáp án đúng: D.\nA — Sai: Không chọn “Per-developer authorship across the 280 engineers with no team-level coordination required.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nB — Sai: Không chọn “Centralized authorship by a single platform team responsible for every Skill produced.” vì cách diễn đạt tuyệt đối hoặc phạm vi quá rộng làm tăng rủi ro và bỏ qua yêu cầu kiểm soát theo ngữ cảnh.\nC — Sai: Không chọn “Fully decentralized authorship across the 14 teams with no review before publication.” vì phương án này không đáp ứng đầy đủ điều kiện trọng tâm, xử lý sai giai đoạn hoặc tạo ra đánh đổi không phù hợp với mục tiêu của tình huống.\nD — Đúng: Phương án “Federated authorship across the 14 teams with a central review and publication gate.” phù hợp với nguyên tắc được kiểm tra và xử lý đúng trọng tâm của tình huống mà không mở rộng phạm vi không cần thiết.",
   "vi": {

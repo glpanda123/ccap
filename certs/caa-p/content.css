@@ -109,3 +109,8 @@ table.cheat tr:nth-child(even) td{background:var(--surface-soft);}
 .rq-vi-btn.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 .rq-vi-box{display:none;margin-top:6px;padding:8px 10px;border-radius:0 6px 6px 0;border-left:3px solid var(--accent);background:var(--highlight);color:var(--ink);font-size:0.85em;line-height:1.5;}
 .rq-vi-box.show{display:block;}
+
+/* CAA-P: related-question chips under each principle */
+.qrefs{margin:8px 0 0 34px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.74rem;color:var(--muted);}
+.qref{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-weight:700;text-decoration:none;}
+.qref:hover{border-color:var(--accent);background:var(--highlight);}

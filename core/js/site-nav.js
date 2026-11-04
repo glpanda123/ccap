@@ -6,7 +6,9 @@
     { id: 'tip',    label: 'Tip',          hidden: true }   // hidden for MVP — enable in V2.0
   ];
 
-  var VISIBLE_TABS = FIXED_TABS.filter(function(t){ return !t.hidden; });
+  // A cert can opt in to the hidden study tabs with CERT_NAV.tabs = ['learn','lesson','quiz','tip'].
+  var OPT_IN = window.CERT_NAV && window.CERT_NAV.tabs;
+  var VISIBLE_TABS = FIXED_TABS.filter(function(t){ return OPT_IN ? OPT_IN.indexOf(t.id) !== -1 : !t.hidden; });
   window.certTabVisible = function(id){
     return VISIBLE_TABS.some(function(t){ return t.id === id; });
   };

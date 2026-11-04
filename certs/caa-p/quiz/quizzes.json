@@ -1,6 +1,10 @@
 {
   "domains": {
-    "D1": "Professional Exam"
+    "D1": "Solution Architecture & Patterns",
+    "D2": "Claude Code, MCP & Configuration",
+    "D3": "Safety, Security & Compliance",
+    "D4": "Evaluation, Operations & Optimization",
+    "D5": "Stakeholders, Lifecycle & Communication"
   },
   "quizzes": [
     {
