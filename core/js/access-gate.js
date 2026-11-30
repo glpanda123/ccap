@@ -4,9 +4,9 @@
 // The code is case-insensitive: the hash is of the LOWERCASE code and input is lowercased before hashing.
 // To change the code:  printf 'new-code' | sha256sum   (use lowercase) -> paste into CODE_HASH.
 (function(){
-  var CODE_HASH = 'beb07bce80cefaa90525b1269465d51807ecbfe18a51a47f44d78749af2e60bc';
+  var CODE_HASH = 'd2f715d0c23eba7f3da17ed15a4fd755e41ce3a0c19194739e6e39f9c14e3a3d';
   // Fixed key so visitors who already unlocked the site are not asked again.
-  var STORE_KEY = 'cert-access:7caf195ee161';
+  var STORE_KEY = 'cert-access:07aedd33b700';
 
   function unlocked(){
     try{ return localStorage.getItem(STORE_KEY) === '1'; }catch(e){ return false; }
